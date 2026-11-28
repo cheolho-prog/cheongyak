@@ -6,14 +6,23 @@ const STATUS = {
   check: { label: "조건 확인", cls: "b-check" },
   over: { label: "소득 초과", cls: "b-over" },
 };
-const DEFAULT_PROFILE = { householdSize: 1, monthlyIncome: 0, dualIncome: false, kinds: ["임대", "분양"], regions: ["서울", "경기"] };
+const DEFAULT_PROFILE = { householdSize: 1, monthlyIncome: 0, dualIncome: false, onlyEligible: false, kinds: ["임대", "분양"], regions: ["서울", "경기"] };
 
 const state = {
   rules: null,
   data: { notices: [] },
   profile: loadProfile(),
-  filter: { status: "visible", kind: "전체", region: "전체" },
+  filter: loadFilter(),
+  month: null,     // 달력에 보이는 달 (YYYY-MM)
+  selected: null,  // 달력에서 고른 날 (YYYY-MM-DD)
 };
+
+function loadFilter() {
+  const def = { status: "eligible", kind: "전체", region: "전체" };
+  try { return { ...def, ...JSON.parse(localStorage.getItem("filter") || "{}") }; }
+  catch { return def; }
+}
+function saveFilter() { localStorage.setItem("filter", JSON.stringify(state.filter)); }
 
 function loadProfile() {
   try { return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem("profile") || "{}") }; }
@@ -67,8 +76,9 @@ function filtered() {
   return state.data.notices.filter((n) => {
     const st = judge(n);
     n._st = st;
+    if (f.status === "eligible" && st !== "ok" && st !== "free") return false;
     if (f.status === "visible" && st === "over") return false;
-    if (!["visible", "all"].includes(f.status) && st !== f.status) return false;
+    if (!["eligible", "visible"].includes(f.status) && st !== f.status) return false;
     if (f.kind !== "전체" && n.kind !== f.kind) return false;
     if (f.kind === "전체" && n.kind !== "기타" && !p.kinds.includes(n.kind)) return false;
     if (f.region !== "전체" && n.region !== f.region) return false;
@@ -83,7 +93,11 @@ function chipRow(el, key, options) {
     `<button class="chip${state.filter[key] === v ? " on" : ""}" data-key="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
 }
 function renderFilters() {
-  chipRow($("#f-status"), "status", [["visible", "전체"], ["ok", "신청 가능"], ["free", "소득 무관"], ["check", "조건 확인"], ["over", "소득 초과"]]);
+  chipRow($("#f-status"), "status", [["eligible", "✓ 내가 신청 가능"], ["visible", "전체"], ["ok", "소득 기준 충족"], ["free", "소득 무관"], ["check", "조건 확인"], ["over", "소득 초과"]]);
+  const hint = state.filter.status === "eligible" && !state.profile.monthlyIncome
+    ? `<p class="banner">'내 조건' 탭에서 소득을 입력해야 소득 기준 공고를 판정할 수 있습니다. 지금은 소득 무관 공고만 보입니다.</p>` : "";
+  $("#f-hint")?.remove();
+  if (hint) $("#filters").insertAdjacentHTML("beforeend", `<div id="f-hint">${hint}</div>`);
   chipRow($("#f-kind"), "kind", [["전체", "임대+분양"], ["임대", "임대"], ["분양", "분양"]]);
   chipRow($("#f-region"), "region", [["전체", "서울+경기"], ["서울", "서울"], ["경기", "경기"]]);
 }
@@ -127,26 +141,86 @@ function renderList() {
     : `<p class="empty">조건에 맞는 공고가 없습니다.</p>`;
 }
 
+// ---------- 달력 ----------
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function shortTitle(t) {
+  const s = String(t || "")
+    .replace(/\[[^\]]*\]|\([^)]*\)|（[^）]*）/g, " ")
+    .replace(/입주자|예비|모집공고|모집|공고|추가|주택|아파트|공공분양|입주자격완화|동호지정/g, " ")
+    .replace(/\s+/g, " ").trim();
+  return s || t;
+}
+// 달력 칸에 들어갈 아주 짧은 이름 (첫 단어, 최대 5자)
+function tinyTitle(t) {
+  const words = shortTitle(t).split(/[\s,·]+/).filter((w) => w.length >= 2 && !/^\d/.test(w)
+    && !/^(서울특별시|경기도|서울시|년|차|일반)$/.test(w));
+  const first = words[0] || shortTitle(t);
+  return first.slice(0, 5);
+}
+
+// 그날 걸려 있는 일정: 접수 기간(start~end), 마감일, 발표일
+function eventsOn(date, list, withPeriod = true) {
+  const out = [];
+  for (const n of list) {
+    const start = n.applyStart || n.applyEnd;
+    if (n.applyEnd && start <= date && date <= n.applyEnd) {
+      const what = date === n.applyEnd ? "end" : date === start ? "start" : "period";
+      if (withPeriod || what !== "period") out.push({ n, what });
+    }
+    if (n.winnerDate === date) out.push({ n, what: "win" });
+  }
+  const order = { end: 0, start: 1, period: 2, win: 3 };
+  return out.sort((a, b) => order[a.what] - order[b.what]);
+}
+
 function renderCal() {
   const today = todayStr();
-  const events = [];
-  for (const n of filtered()) {
-    if (n.applyStart) events.push([n.applyStart, "접수 시작", n]);
-    if (n.applyEnd) events.push([n.applyEnd, "접수 마감", n]);
-    if (n.winnerDate) events.push([n.winnerDate, "당첨 발표", n]);
+  if (!state.month) state.month = today.slice(0, 7);
+  if (!state.selected) state.selected = today;
+  const [y, m] = state.month.split("-").map(Number);
+  $("#cal-title").textContent = `${y}년 ${m}월`;
+  const list = filtered();
+  const first = new Date(y, m - 1, 1);
+  const startDay = new Date(y, m - 1, 1 - first.getDay());
+  const weeks = Math.ceil((first.getDay() + new Date(y, m, 0).getDate()) / 7);
+  let html = "일월화수목금토".split("").map((d, i) => `<div class="cal-dow${i === 0 ? " sun" : i === 6 ? " sat" : ""}">${d}</div>`).join("");
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(startDay); d.setDate(startDay.getDate() + i);
+    const ds = ymd(d);
+    const evs = eventsOn(ds, list, false);
+    const cls = ["cal-cell", d.getMonth() !== m - 1 && "other", ds === today && "today", ds === state.selected && "sel",
+      d.getDay() === 0 && "sun", d.getDay() === 6 && "sat"].filter(Boolean).join(" ");
+    const chips = evs.slice(0, 3).map((e) =>
+      `<span class="ev ev-${e.what} st-${e.n._st}">${esc(tinyTitle(e.n.title))}</span>`).join("");
+    const more = evs.length > 3 ? `<span class="ev-more">+${evs.length - 3}</span>` : "";
+    html += `<button class="${cls}" data-date="${ds}"><span class="num">${d.getDate()}</span>${chips}${more}</button>`;
   }
-  const upcoming = events.filter((e) => e[0] >= today).sort((a, b) => a[0].localeCompare(b[0]));
-  if (!upcoming.length) { $("#cal").innerHTML = `<p class="empty">다가오는 일정이 없습니다.</p>`; return; }
-  let html = "", last = "";
-  for (const [date, what, n] of upcoming) {
-    if (date !== last) {
-      const d = dday(date);
-      html += `<div class="day">${fmt(date)} <span class="muted small">${d === 0 ? "오늘" : "D-" + d}</span></div>`;
-      last = date;
-    }
-    html += `<div class="event"><span class="what">${what}</span><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title)}</a></div>`;
+  $("#cal-grid").innerHTML = html;
+  renderDay(list);
+}
+
+function renderDay(list) {
+  const date = state.selected;
+  const evs = eventsOn(date, list);
+  const d = dday(date);
+  const rel = d === 0 ? "오늘" : d > 0 ? `D-${d}` : `${-d}일 전`;
+  const groups = [["end", "접수 마감"], ["start", "접수 시작"], ["period", "접수 중"], ["win", "당첨 발표"]];
+  let html = `<div class="day-head">${fmt(date)} <span class="muted small">${rel}</span></div>`;
+  if (!evs.length) html += `<p class="empty small">이날 일정이 없습니다.</p>`;
+  for (const [key, label] of groups) {
+    const items = evs.filter((e) => e.what === key);
+    if (!items.length) continue;
+    html += `<h3>${label} <span class="muted">${items.length}</span></h3>` + items.map((e) => noticeCard(e.n)).join("");
   }
-  $("#cal").innerHTML = html;
+  $("#cal-day").innerHTML = html;
+}
+
+function moveMonth(delta) {
+  const [y, m] = state.month.split("-").map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  state.month = ymd(d).slice(0, 7);
+  renderCal();
 }
 
 function renderProfile() {
@@ -154,6 +228,7 @@ function renderProfile() {
   f.householdSize.value = String(p.householdSize);
   f.monthlyIncomeMan.value = p.monthlyIncome ? Math.round(p.monthlyIncome / 10000) : "";
   f.dualIncome.checked = !!p.dualIncome;
+  f.onlyEligible.checked = !!p.onlyEligible;
   f.querySelectorAll("[name=kind]").forEach((c) => (c.checked = p.kinds.includes(c.value)));
   f.querySelectorAll("[name=region]").forEach((c) => (c.checked = p.regions.includes(c.value)));
   const base = state.rules.incomeTable.values[String(p.householdSize)];
@@ -203,7 +278,7 @@ function b64ToUint8(b64) {
 
 function renderPushProfile() {
   const p = state.profile;
-  $("#profile-json").value = JSON.stringify({ householdSize: p.householdSize, monthlyIncome: p.monthlyIncome, dualIncome: p.dualIncome, kinds: p.kinds, regions: p.regions });
+  $("#profile-json").value = JSON.stringify({ householdSize: p.householdSize, monthlyIncome: p.monthlyIncome, dualIncome: p.dualIncome, onlyEligible: !!p.onlyEligible, kinds: p.kinds, regions: p.regions });
 }
 
 async function refreshPushState() {
@@ -255,10 +330,20 @@ document.addEventListener("click", (e) => {
   if (t.dataset.view) {
     document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b === t));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + t.dataset.view));
+    $("#filters").hidden = !["cal", "list"].includes(t.dataset.view);
     window.scrollTo(0, 0);
     if (t.dataset.view === "push") refreshPushState();
+  } else if (t.dataset.date) {
+    state.selected = t.dataset.date;
+    if (t.dataset.date.slice(0, 7) !== state.month) state.month = t.dataset.date.slice(0, 7);
+    renderCal();
+    $("#cal-day").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (t.id === "cal-prev") { moveMonth(-1);
+  } else if (t.id === "cal-next") { moveMonth(1);
+  } else if (t.id === "cal-today") {
+    state.selected = todayStr(); state.month = state.selected.slice(0, 7); renderCal();
   } else if (t.dataset.key) {
-    state.filter[t.dataset.key] = t.dataset.v; renderFilters(); renderList(); renderCal();
+    state.filter[t.dataset.key] = t.dataset.v; saveFilter(); renderFilters(); renderList(); renderCal();
   } else if (t.dataset.ics) {
     const n = state.data.notices.find((x) => x.id === t.dataset.ics); if (n) downloadIcs(n);
   } else if (t.classList.contains("copy")) {
@@ -278,6 +363,7 @@ $("#profile-form").addEventListener("submit", (e) => {
     householdSize: Number(f.householdSize.value),
     monthlyIncome: Math.max(0, Number(f.monthlyIncomeMan.value || 0)) * 10000,
     dualIncome: f.dualIncome.checked,
+    onlyEligible: f.onlyEligible.checked,
     kinds: kinds.length ? kinds : ["임대", "분양"],
     regions: regions.length ? regions : ["서울", "경기"],
   });

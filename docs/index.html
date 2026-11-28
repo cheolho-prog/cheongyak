@@ -20,21 +20,33 @@
   </header>
 
   <main>
-    <!-- 공고 목록 -->
-    <section id="view-list" class="view active">
-      <div class="filters">
-        <div class="chips" id="f-status"></div>
-        <div class="chips" id="f-kind"></div>
-        <div class="chips" id="f-region"></div>
+    <!-- 달력과 목록이 함께 쓰는 필터 -->
+    <div class="filters" id="filters">
+      <div class="chips" id="f-status"></div>
+      <div class="chip-row"><div class="chips" id="f-kind"></div><div class="chips" id="f-region"></div></div>
+    </div>
+
+    <!-- 달력 -->
+    <section id="view-cal" class="view active">
+      <div class="cal-head">
+        <button class="btn icon" id="cal-prev" aria-label="이전 달">‹</button>
+        <h2 id="cal-title"></h2>
+        <button class="btn icon" id="cal-next" aria-label="다음 달">›</button>
+        <button class="btn small-btn" id="cal-today">오늘</button>
       </div>
-      <p id="list-count" class="muted small"></p>
-      <div id="list"></div>
+      <div class="cal-legend small">
+        <span><i class="lg lg-period"></i>접수 시작</span>
+        <span><i class="lg lg-end"></i>마감일</span>
+        <span><i class="lg lg-win"></i>발표</span>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+      <div id="cal-day"></div>
     </section>
 
-    <!-- 일정 -->
-    <section id="view-cal" class="view">
-      <p class="muted small">목록 탭의 필터가 그대로 적용됩니다. 오늘 이후 일정만 보입니다.</p>
-      <div id="cal"></div>
+    <!-- 공고 목록 -->
+    <section id="view-list" class="view">
+      <p id="list-count" class="muted small"></p>
+      <div id="list"></div>
     </section>
 
     <!-- 내 조건 -->
@@ -51,6 +63,7 @@
           <input name="monthlyIncomeMan" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 350">
         </label>
         <label class="check"><input type="checkbox" name="dualIncome"> 맞벌이</label>
+        <label class="check"><input type="checkbox" name="onlyEligible"> 알림은 신청 가능한 공고만 받기</label>
         <fieldset>
           <legend>관심 유형</legend>
           <label class="check"><input type="checkbox" name="kind" value="임대"> 임대</label>
@@ -102,8 +115,8 @@
   </main>
 
   <nav class="tabs">
-    <button data-view="list" class="active">공고</button>
-    <button data-view="cal">일정</button>
+    <button data-view="cal" class="active">달력</button>
+    <button data-view="list">목록</button>
     <button data-view="profile">내 조건</button>
     <button data-view="push">알림</button>
   </nav>
