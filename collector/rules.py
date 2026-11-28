@@ -32,7 +32,7 @@ def _num(v):
 
 def judge_detail(notice: dict, profile: dict | None, rules: dict) -> tuple[str, list[tuple[str, str]]]:
     p = profile or {}
-    rule = match_rule(notice, rules)  # 저장된 notice["rule"] 대신 매번 다시 맞춘다 (규칙 수정이 바로 반영되도록)
+    rule = match_rule(notice, rules)
     text = f"{notice.get('type', '')} {notice.get('title', '')}"
     reasons: list[tuple[str, str]] = []
     status = "ok"

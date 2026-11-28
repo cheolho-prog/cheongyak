@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from rules import judge, load_rules, match_rule  # noqa: E402
+from rules import judge, load_rules  # noqa: E402
 from sources import SOURCES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,7 +64,6 @@ def base_title(title: str) -> str:
 
 
 def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
-    rules = load_rules()
     notices: dict[str, dict] = {}
     report: dict[str, str] = {}
     for name, fetch in SOURCES.items():
@@ -87,7 +86,6 @@ def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
                 continue
             if not keep(n, today):
                 continue
-            n["rule"] = match_rule(n, rules)
             notices.setdefault(n["id"], n)
     notices = {k: n for k, n in notices.items() if keep(n, today) and relevant_notice(n)}
     # 같은 공고의 원본·정정본이 여러 개면 가장 최근 정정본 하나만 남긴다
@@ -121,16 +119,14 @@ def notify(notices: list[dict], previous: dict, now: dt.datetime) -> None:
             profile = json.loads(os.environ["PROFILE_JSON"])
         except ValueError:
             print("PROFILE_JSON 형식 오류 - 프로필 없이 진행")
-    wanted_kinds = set((profile or {}).get("kinds") or ["임대", "분양"])
-    wanted_regions = set((profile or {}).get("regions") or ["서울", "경기"]) | {"전국"}
-
+    # 공고는 이미 서울·경기, 임대·분양만 모았으므로 자격 판정 결과만으로 알릴 공고를 고른다
     allowed = {"ok"} if (profile or {}).get("onlyEligible") else {"ok", "check"}
+    status = {n["id"]: judge(n, profile, rules) for n in notices}
 
     def relevant(n):
-        return (n["kind"] in wanted_kinds or n["kind"] == "기타") and n["region"] in wanted_regions \
-            and judge(n, profile, rules) in allowed
+        return status[n["id"]] in allowed
 
-    label = {"ok": "신청가능", "check": "확인필요", "no": "대상아님"}
+    label = {"ok": "신청가능", "check": "확인필요"}
     url = app_url()
 
     # 1) 새 공고
@@ -138,7 +134,7 @@ def notify(notices: list[dict], previous: dict, now: dt.datetime) -> None:
         old_ids = {n["id"] for n in previous["notices"]}
         new = [n for n in notices if n["id"] not in old_ids and relevant(n)]
         if new:
-            lines = [f"[{label[judge(n, profile, rules)]}] {n['region']} {n['title']}" for n in new[:4]]
+            lines = [f"[{label[status[n['id']]]}] {n['region']} {n['title']}" for n in new[:4]]
             if len(new) > 4:
                 lines.append(f"외 {len(new) - 4}건")
             send_all(f"새 청약 공고 {len(new)}건", "\n".join(lines), url, "new-" + now.strftime("%Y%m%d%H"))

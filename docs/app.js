@@ -8,7 +8,7 @@ const STATUS = {
 const DEFAULT_PROFILE = {
   age: null, residence: "", marital: "미혼", children: 0, newborn: false, homeless: true, recipient: false,
   householdSize: 1, monthlyIncome: 0, assets: null, carValue: null, parentIncome: null, accountMonths: null,
-  dualIncome: false, onlyEligible: false, kinds: ["임대", "분양"], regions: ["서울", "경기"],
+  dualIncome: false, onlyEligible: false,
 };
 // 이 키들만 GitHub Secret(PROFILE_JSON)에 넣는다
 const PROFILE_KEYS = Object.keys(DEFAULT_PROFILE);
@@ -33,8 +33,11 @@ function loadFilter() {
 function saveFilter() { localStorage.setItem("filter", JSON.stringify(state.filter)); }
 
 function loadProfile() {
-  try { return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem("profile") || "{}") }; }
-  catch { return { ...DEFAULT_PROFILE }; }
+  try {
+    const saved = JSON.parse(localStorage.getItem("profile") || "{}");
+    // 이전 버전에 있던 항목(관심 유형·지역 등)은 버린다
+    return { ...DEFAULT_PROFILE, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in DEFAULT_PROFILE)) };
+  } catch { return { ...DEFAULT_PROFILE }; }
 }
 function saveProfile(p) { localStorage.setItem("profile", JSON.stringify(p)); state.profile = p; }
 
@@ -148,19 +151,22 @@ function judge(n) {
   return { status, reasons };
 }
 
+// 판정은 내 조건·규칙이 바뀔 때만 다시 한다 (화면을 그릴 때마다 하지 않음)
+function judgeAll() {
+  for (const n of state.data.notices) {
+    const j = judge(n);
+    n._st = j.status; n._reasons = j.reasons; n._rule = matchRule(n);
+  }
+}
+
 function filtered() {
   const f = state.filter;
-  const p = state.profile;
   return state.data.notices.filter((n) => {
-    const j = judge(n);
-    n._st = j.status; n._reasons = j.reasons;
-    const st = j.status;
+    const st = n._st;
     if (f.status === "eligible" && st === "no") return false;
     if (["ok", "check", "no"].includes(f.status) && st !== f.status) return false;
     if (f.kind !== "전체" && n.kind !== f.kind) return false;
-    if (f.kind === "전체" && n.kind !== "기타" && !p.kinds.includes(n.kind)) return false;
     if (f.region !== "전체" && n.region !== f.region) return false;
-    if (f.region === "전체" && n.region !== "전국" && !p.regions.includes(n.region)) return false;
     return true;
   });
 }
@@ -204,7 +210,7 @@ function noticeCard(n) {
     ["접수", n.applyStart ? `${fmt(n.applyStart)} ~ ${fmt(n.applyEnd)}` : n.applyEnd ? `~ ${fmt(n.applyEnd)}` : ""],
     ["발표", fmt(n.winnerDate)],
   ].filter((r) => r[1]);
-  const rule = n.rule || matchRule(n);
+  const homepage = safeUrl(n.homepage) !== "#" ? n.homepage : null;
   return `<article class="card notice">
     <div class="head">
       <span class="badge ${st.cls}">${st.label}</span>
@@ -212,19 +218,22 @@ function noticeCard(n) {
       ${ddayHtml}
     </div>
     <h2>${esc(n.title)}</h2>
-    <div class="tag">${esc(n.type)}${n.address ? " · " + esc(n.address) : ""}</div>
     ${rows.length ? `<dl class="dates">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
     ${reasonList(n._reasons)}
-    <p class="note">${esc(rule.note)}${n.status ? " · " + esc(n.status) : ""}</p>
+    <details class="fold note">
+      <summary>유형 설명·위치</summary>
+      <p>${esc(n.type)}${n.address ? " · " + esc(n.address) : ""}${n.status ? " · " + esc(n.status) : ""}</p>
+      <p>${esc(n._rule.note)}</p>
+    </details>
     <div class="actions">
       <a class="btn primary" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">공고문 보기</a>
-      ${n.applyEnd || n.applyStart ? `<button class="btn" data-ics="${esc(n.id)}">캘린더에 추가</button>` : ""}
+      ${homepage ? `<a class="btn" href="${esc(homepage)}" target="_blank" rel="noopener">분양 홈페이지</a>` : ""}
+      ${n.applyEnd || n.applyStart ? `<button class="btn" data-ics="${esc(n.id)}">📅 일정 저장</button>` : ""}
     </div>
   </article>`;
 }
 
-function renderList() {
-  const list = filtered();
+function renderList(list) {
   $("#list-count").textContent = `${list.length}건`;
   $("#list").innerHTML = list.length ? list.map(noticeCard).join("")
     : `<p class="empty">조건에 맞는 공고가 없습니다.</p>`;
@@ -263,13 +272,12 @@ function eventsOn(date, list, withPeriod = true) {
   return out.sort((a, b) => order[a.what] - order[b.what]);
 }
 
-function renderCal() {
+function renderCal(list = filtered()) {
   const today = todayStr();
   if (!state.month) state.month = today.slice(0, 7);
   if (!state.selected) state.selected = today;
   const [y, m] = state.month.split("-").map(Number);
   $("#cal-title").textContent = `${y}년 ${m}월`;
-  const list = filtered();
   const first = new Date(y, m - 1, 1);
   const startDay = new Date(y, m - 1, 1 - first.getDay());
   const weeks = Math.ceil((first.getDay() + new Date(y, m, 0).getDate()) / 7);
@@ -278,8 +286,8 @@ function renderCal() {
     const d = new Date(startDay); d.setDate(startDay.getDate() + i);
     const ds = ymd(d);
     const evs = eventsOn(ds, list, false);
-    const cls = ["cal-cell", d.getMonth() !== m - 1 && "other", ds === today && "today", ds === state.selected && "sel",
-      d.getDay() === 0 && "sun", d.getDay() === 6 && "sat"].filter(Boolean).join(" ");
+    const cls = ["cal-cell", d.getMonth() !== m - 1 && "other", ds < today && "past", ds === today && "today",
+      ds === state.selected && "sel", d.getDay() === 0 && "sun", d.getDay() === 6 && "sat"].filter(Boolean).join(" ");
     const chips = evs.slice(0, 3).map((e) =>
       `<span class="ev ev-${e.what} st-${e.n._st}">${esc(tinyTitle(e.n.title))}</span>`).join("");
     const more = evs.length > 3 ? `<span class="ev-more">+${evs.length - 3}</span>` : "";
@@ -320,8 +328,6 @@ function renderProfile() {
   f.residence.value = p.residence || "";
   f.marital.value = p.marital || "미혼";
   for (const k of ["newborn", "homeless", "recipient", "dualIncome", "onlyEligible"]) f[k].checked = !!p[k];
-  f.querySelectorAll("[name=kind]").forEach((c) => (c.checked = p.kinds.includes(c.value)));
-  f.querySelectorAll("[name=region]").forEach((c) => (c.checked = p.regions.includes(c.value)));
   const base = state.rules.incomeTable.values[String(p.householdSize)];
   const pcts = [50, 70, 100, 120, 130, 150];
   $("#thresholds").innerHTML = `<table><tr><th>기준</th><th>월소득 상한</th><th></th></tr>${pcts.map((pct) => {
@@ -330,20 +336,36 @@ function renderProfile() {
     return `<tr><td>${pct}%</td><td class="num">${won(limit)}</td><td>${mark}</td></tr>`;
   }).join("")}</table>`;
   $("#table-label").textContent = state.rules.incomeTable.label;
+
+  // 판정에 쓰는 선택 입력 항목 중 비어 있는 것 안내
+  const fields = [["age", "나이"], ["residence", "거주지"], ["monthlyIncome", "가구 월소득"], ["assets", "총자산"],
+    ["carValue", "자동차가액"], ["accountMonths", "청약통장 가입 기간"], ["parentIncome", "부모 월소득"]];
+  const missing = fields.filter(([k]) => p[k] === null || p[k] === "" || p[k] === undefined || (k === "monthlyIncome" && !p[k]));
+  const done = fields.length - missing.length;
+  $("#profile-progress").innerHTML = `
+    <div class="progress-head"><b>입력 ${done}/${fields.length}</b>
+      <span class="muted small">${missing.length ? "비어 있는 항목은 '확인 필요'로 표시됩니다" : "모든 항목을 입력했습니다"}</span></div>
+    <div class="bar"><i style="width:${Math.round((done / fields.length) * 100)}%"></i></div>
+    ${missing.length ? `<p class="small muted">빠진 항목: ${missing.map(([, l]) => l).join(", ")}</p>` : ""}`;
 }
 
+// 필터에 맞는 공고를 한 번만 골라 목록과 달력에 함께 쓴다
+function renderViews() {
+  const list = filtered();
+  renderFilters(); renderList(list); renderCal(list);
+}
 function renderAll() {
-  renderFilters(); renderList(); renderCal(); renderProfile(); renderPushProfile();
+  judgeAll(); renderViews(); renderProfile(); renderPushProfile();
 }
 
 // ---------- 캘린더(.ics) ----------
 function downloadIcs(n) {
-  const ymd = (s) => s.replace(/-/g, "");
+  const compact = (s) => s.replace(/-/g, "");
   const next = (s) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
   const icsEsc = (s) => String(s || "").replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
   const ev = (date, what) => [
     "BEGIN:VEVENT", `UID:${n.id}-${what}@cheongyak`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-    `DTSTART;VALUE=DATE:${ymd(date)}`, `DTEND;VALUE=DATE:${ymd(next(date))}`,
+    `DTSTART;VALUE=DATE:${compact(date)}`, `DTEND;VALUE=DATE:${compact(next(date))}`,
     `SUMMARY:${icsEsc(`[${what}] ${n.title}`)}`, `URL:${n.url}`, `DESCRIPTION:${icsEsc(n.url)}`,
     "BEGIN:VALARM", "TRIGGER:-PT15H", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(what)}`, "END:VALARM", "END:VEVENT"];
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//cheongyak-alert//KO"];
@@ -434,7 +456,7 @@ document.addEventListener("click", (e) => {
   } else if (t.id === "cal-today") {
     state.selected = todayStr(); state.month = state.selected.slice(0, 7); renderCal();
   } else if (t.dataset.key) {
-    state.filter[t.dataset.key] = t.dataset.v; saveFilter(); renderFilters(); renderList(); renderCal();
+    state.filter[t.dataset.key] = t.dataset.v; saveFilter(); renderViews();
   } else if (t.dataset.ics) {
     const n = state.data.notices.find((x) => x.id === t.dataset.ics); if (n) downloadIcs(n);
   } else if (t.classList.contains("copy")) {
@@ -448,8 +470,6 @@ $("#btn-test").addEventListener("click", testNotify);
 $("#profile-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
-  const kinds = [...f.querySelectorAll("[name=kind]:checked")].map((c) => c.value);
-  const regions = [...f.querySelectorAll("[name=region]:checked")].map((c) => c.value);
   const optNum = (el) => (el.value === "" ? null : Math.max(0, Number(el.value)));
   saveProfile({
     age: optNum(f.age),
@@ -467,8 +487,6 @@ $("#profile-form").addEventListener("submit", (e) => {
     accountMonths: optNum(f.accountMonths),
     dualIncome: f.dualIncome.checked,
     onlyEligible: f.onlyEligible.checked,
-    kinds: kinds.length ? kinds : ["임대", "분양"],
-    regions: regions.length ? regions : ["서울", "경기"],
   });
   renderAll();
   $("#profile-saved").hidden = false;

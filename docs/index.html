@@ -55,6 +55,7 @@
 
     <!-- 내 조건 -->
     <section id="view-profile" class="view">
+      <div id="profile-progress" class="card progress"></div>
       <form id="profile-form" class="card form">
         <h2>기본 정보</h2>
         <div class="grid2">
@@ -109,27 +110,19 @@
         <label class="check"><input type="checkbox" name="dualIncome"> 맞벌이</label>
         <p class="muted small">총자산은 부동산·예금·주식 등에서 부채를 뺀 금액입니다. 비워 두면 '확인 필요'로 표시됩니다.</p>
 
-        <h2>보기·알림</h2>
-        <label class="check"><input type="checkbox" name="onlyEligible"> 알림은 🔵 신청 가능한 공고만 받기</label>
-        <fieldset>
-          <legend>관심 유형</legend>
-          <label class="check"><input type="checkbox" name="kind" value="임대"> 임대</label>
-          <label class="check"><input type="checkbox" name="kind" value="분양"> 분양</label>
-        </fieldset>
-        <fieldset>
-          <legend>관심 지역</legend>
-          <label class="check"><input type="checkbox" name="region" value="서울"> 서울</label>
-          <label class="check"><input type="checkbox" name="region" value="경기"> 경기</label>
-        </fieldset>
-        <button type="submit" class="btn primary">저장</button>
+        <details class="fold">
+          <summary>내 가구 소득 기준표 보기</summary>
+          <div id="thresholds"></div>
+          <p id="table-label" class="muted small"></p>
+        </details>
+
+        <h2>알림</h2>
+        <label class="check"><input type="checkbox" name="onlyEligible"> 🔵 신청 가능한 공고만 알림 받기 (끄면 🟡 확인 필요도 알림)</label>
+
+        <button type="submit" class="btn primary block">저장</button>
         <p id="profile-saved" class="banner" hidden>저장했습니다. 알림에도 반영하려면 '알림' 탭의 PROFILE_JSON 값을 GitHub Secret에 다시 등록하세요.</p>
         <p class="muted small">입력한 정보는 이 휴대폰에만 저장되고 어디에도 전송되지 않습니다.</p>
       </form>
-      <div class="card">
-        <h2>내 가구 소득 기준선</h2>
-        <div id="thresholds"></div>
-        <p id="table-label" class="muted small"></p>
-      </div>
     </section>
 
     <!-- 알림 -->
@@ -163,10 +156,10 @@
   </main>
 
   <nav class="tabs">
-    <button data-view="cal" class="active">달력</button>
-    <button data-view="list">목록</button>
-    <button data-view="profile">내 조건</button>
-    <button data-view="push">알림</button>
+    <button data-view="cal" class="active"><span class="ti" aria-hidden="true">🗓️</span>달력</button>
+    <button data-view="list"><span class="ti" aria-hidden="true">📋</span>목록</button>
+    <button data-view="profile"><span class="ti" aria-hidden="true">👤</span>내 조건</button>
+    <button data-view="push"><span class="ti" aria-hidden="true">🔔</span>알림</button>
   </nav>
 
   <script src="config.js"></script>
