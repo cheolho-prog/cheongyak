@@ -205,7 +205,7 @@ function sameComplex(a, b) {
 }
 const rentText = (r) => [r.deposit && `보증금 ${man(r.deposit)}`, r.rent && `월 ${man(r.rent)}`].filter(Boolean).join(" · ");
 
-const HIDDEN_GROUPS = ["수급자", "고령자", "주거약자"];
+const HIDDEN_GROUPS = ["수급자", "고령자", "주거약자", "한부모"];
 
 function supplyFold(n) {
   const s = n.supply, rents = n.rents || [];
@@ -220,7 +220,7 @@ function supplyFold(n) {
   let body = "", summary = "";
 
   if (s?.kind === "units") {
-    // 수급자·고령자(주거약자) 대상은 보지 않는다: 계층에서 빼고, 그 계층만 대상인 주택형은 통째로 뺀다
+    // 수급자·고령자(주거약자)·한부모 대상은 보지 않는다: 계층에서 빼고, 그 계층만 대상인 주택형은 통째로 뺀다
     const complexes = s.complexes.map((c) => ({
       ...c,
       units: c.units.map((u) => ({ ...u, groups: u.groups.filter((g) => !HIDDEN_GROUPS.includes(g)) }))
