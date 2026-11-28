@@ -1,5 +1,5 @@
 {
-  "_comment": "소득 기준표와 공고 유형별 규칙. 앱(app.js)과 수집기(collector)가 함께 읽습니다. 금액·비율은 매년 바뀌므로 공고문과 다르면 여기서 고치세요.",
+  "_comment": "자격 판정 규칙. 앱(app.js)과 수집기(collector/rules.py)가 함께 읽습니다. 금액은 매년 바뀌는 추정치이니 공고문과 다르면 여기서 고치세요. asset/car 단위는 만원.",
   "incomeTable": {
     "label": "도시근로자 가구원수별 월평균소득 100% (원, 세전) - 2026년 적용 추정치, 공고문으로 확인 필요",
     "values": {
@@ -13,23 +13,44 @@
       "8": 11064819
     }
   },
+  "targets": [
+    { "need": "elderly", "match": ["고령자", "어르신"], "label": "고령자(65세 이상)" },
+    { "need": "newlywed", "match": ["신혼", "신생아", "예비부부"], "label": "신혼부부·신생아 가구" },
+    { "need": "youth", "match": ["청년", "대학생", "사회초년생"], "label": "청년(19~39세)" },
+    { "need": "multichild", "match": ["다자녀"], "label": "다자녀 가구" },
+    { "need": "recipient", "match": ["수급자", "차상위"], "label": "수급자·차상위 가구" }
+  ],
   "typeRules": [
-    { "match": ["무순위", "잔여세대", "계약취소", "불법행위 재공급", "임의공급"], "category": "free", "note": "무순위·잔여세대: 대부분 소득 기준 없음 (일부 지역 거주·무주택 요건 있음)" },
-    { "match": ["오피스텔", "도시형생활주택", "생활숙박"], "category": "free", "note": "오피스텔·도시형생활주택: 소득 기준 없음" },
-    { "match": ["공공지원민간임대"], "category": "free", "note": "일반공급은 소득 무관, 특별공급은 소득 120% 이하 등 기준 있음" },
-    { "match": ["민간임대"], "category": "free", "note": "민간임대: 대부분 소득 기준 없음" },
-    { "match": ["민영"], "category": "free", "note": "민간분양 일반공급: 소득 무관 (특별공급은 소득 기준 있음)" },
-    { "match": ["신혼희망타운"], "category": "income", "pct": 130, "pctDualIncome": 140, "note": "신혼희망타운: 소득 130% (맞벌이 140%) 이하, 총자산 기준 있음" },
-    { "match": ["통합공공임대"], "category": "income", "pct": 150, "note": "통합공공임대: 소득 150% 이하 (1인 가구 가산 있음), 자산 기준 있음" },
-    { "match": ["행복주택"], "category": "income", "pct": 100, "pctDualIncome": 120, "note": "행복주택: 계층별 상이 (청년·신혼 등 100~120%), 자산 기준 있음" },
-    { "match": ["국민임대"], "category": "income", "pct": 70, "note": "국민임대: 소득 70% 이하 (1·2인 가구 가산 있음), 자산 기준 있음" },
-    { "match": ["영구임대"], "category": "income", "pct": 50, "note": "영구임대: 수급자·한부모 등 우선, 소득 50% 이하 등" },
-    { "match": ["장기전세"], "category": "income", "pct": 100, "note": "장기전세: 전용면적별 상이 (60㎡ 이하 100%, 그 이상 120~150%), 자산 기준 있음" },
-    { "match": ["청년안심주택", "역세권청년"], "category": "income", "pct": 100, "note": "청년안심주택: 공공/민간 물량별 상이 (100~120%), 공고문 확인" },
-    { "match": ["매입임대", "전세임대", "기존주택"], "category": "income", "pct": 100, "note": "매입·전세임대: 청년·신혼 등 계층별 기준 상이, 공고문 확인" },
-    { "match": ["신혼부부", "청년"], "category": "income", "pct": 100, "note": "청년·신혼부부 대상: 계층별 기준 상이, 공고문 확인" },
-    { "match": ["나눔형", "선택형", "일반형", "뉴:홈", "뉴홈", "공공분양", "국민"], "category": "income", "pct": 100, "pctDualIncome": 120, "note": "공공분양: 일반공급도 소득·자산 기준 있는 경우가 많음 (유형별 100~130%)" },
-    { "match": ["공공임대", "임대"], "category": "check", "note": "공공임대: 유형별 기준 상이, 공고문 확인" }
+    { "match": ["무순위", "잔여세대", "계약취소", "불법행위 재공급", "임의공급"], "category": "free", "homeless": true,
+      "note": "무순위·잔여세대: 소득 기준 없음, 무주택 세대구성원만 신청 (일부 지역 거주 요건)" },
+    { "match": ["오피스텔", "도시형생활주택", "생활숙박"], "category": "free", "homeless": false,
+      "note": "오피스텔·도시형생활주택: 소득·무주택 요건 없음" },
+    { "match": ["공공지원민간임대"], "category": "free", "homeless": true,
+      "note": "일반공급은 소득 무관·무주택 요건, 특별공급은 소득 120% 이하 등" },
+    { "match": ["민간임대"], "category": "free", "homeless": false,
+      "note": "민간임대: 대부분 소득·무주택 요건 없음" },
+    { "match": ["민영"], "category": "free", "homeless": false, "account": 12,
+      "note": "민간분양 일반공급: 소득 무관, 청약통장 필요 (1순위는 가입 12~24개월)" },
+    { "match": ["신혼희망타운", "신혼희망"], "category": "income", "pct": 130, "pctDualIncome": 140, "homeless": true, "account": 6, "asset": 34500, "car": 3803,
+      "note": "신혼희망타운: 소득 130% (맞벌이 140%) 이하, 총자산 기준 있음, 청약통장 6개월 이상" },
+    { "match": ["통합공공임대"], "category": "income", "pct": 150, "homeless": true, "asset": 34500, "car": 3803,
+      "note": "통합공공임대: 소득 150% 이하 (1인 가구 가산 있음), 자산 기준 있음" },
+    { "match": ["행복주택"], "category": "income", "pct": 100, "pctDualIncome": 120, "homeless": true, "asset": 34500, "car": 3803,
+      "note": "행복주택: 계층별 소득 100~120%, 자산 기준 (청년은 더 낮음)" },
+    { "match": ["국민임대"], "category": "income", "pct": 70, "homeless": true, "asset": 34500, "car": 3803,
+      "note": "국민임대: 소득 70% 이하 (1·2인 가구 가산 있음), 자산 기준 있음" },
+    { "match": ["영구임대"], "category": "income", "pct": 50, "homeless": true, "asset": 25500, "car": 3803,
+      "note": "영구임대: 수급자·한부모 등 우선, 그 외 소득 50% 이하 등" },
+    { "match": ["장기전세"], "category": "income", "pct": 100, "homeless": true, "asset": 34500, "car": 3803, "residence": "서울",
+      "note": "장기전세: 서울 거주 무주택, 면적별 소득 100~150%, 자산 기준 있음" },
+    { "match": ["청년안심주택", "역세권청년"], "category": "income", "pct": 100, "pctDualIncome": 120, "homeless": true, "asset": 25400, "car": 3803,
+      "note": "청년안심주택: 공공/민간 물량별 소득 100~120%, 공고문 확인" },
+    { "match": ["매입임대", "전세임대", "기존주택", "든든전세"], "category": "income", "pct": 100, "homeless": true, "asset": 25500, "car": 3803,
+      "note": "매입·전세임대: 계층별 기준 상이, 청년은 부모 소득 합산 시 순위 결정" },
+    { "match": ["나눔형", "선택형", "일반형", "뉴:홈", "뉴홈", "공공분양", "국민", "분양주택"], "category": "income", "pct": 100, "pctDualIncome": 120, "homeless": true, "account": 12, "asset": 34500, "car": 3803,
+      "note": "공공분양: 소득·자산 기준 (유형별 100~130%), 청약통장 필요" },
+    { "match": ["공공임대", "임대"], "category": "check", "homeless": true,
+      "note": "공공임대: 유형별 기준 상이, 공고문 확인" }
   ],
   "defaultRule": { "category": "check", "note": "자격 조건을 공고문에서 확인하세요" }
 }

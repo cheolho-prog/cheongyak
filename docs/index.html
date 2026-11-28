@@ -35,6 +35,10 @@
         <button class="btn small-btn" id="cal-today">오늘</button>
       </div>
       <div class="cal-legend small">
+        <span><i class="lg lg-ok"></i>신청 가능</span>
+        <span><i class="lg lg-check"></i>확인 필요</span>
+      </div>
+      <div class="cal-legend small">
         <span><i class="lg lg-period"></i>접수 시작</span>
         <span><i class="lg lg-end"></i>마감일</span>
         <span><i class="lg lg-win"></i>발표</span>
@@ -52,18 +56,61 @@
     <!-- 내 조건 -->
     <section id="view-profile" class="view">
       <form id="profile-form" class="card form">
-        <label>가구원 수
-          <select name="householdSize">
-            <option value="1">1명</option><option value="2">2명</option><option value="3">3명</option>
-            <option value="4">4명</option><option value="5">5명</option><option value="6">6명</option>
-            <option value="7">7명</option><option value="8">8명 이상</option>
-          </select>
-        </label>
-        <label>가구 월평균소득 (세전, 만원)
-          <input name="monthlyIncomeMan" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 350">
-        </label>
+        <h2>기본 정보</h2>
+        <div class="grid2">
+          <label>나이 (만)
+            <input name="age" type="number" inputmode="numeric" min="0" max="120" placeholder="예: 32">
+          </label>
+          <label>거주지
+            <select name="residence">
+              <option value="">선택</option><option value="서울">서울</option><option value="경기">경기</option>
+              <option value="인천">인천</option><option value="기타">그 외 지역</option>
+            </select>
+          </label>
+          <label>혼인 상태
+            <select name="marital">
+              <option value="미혼">미혼</option><option value="예비신혼">예비신혼부부</option>
+              <option value="신혼">신혼 (혼인 7년 이내)</option><option value="기혼">기혼 (7년 초과)</option>
+            </select>
+          </label>
+          <label>자녀 수
+            <input name="children" type="number" inputmode="numeric" min="0" max="10" placeholder="0">
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" name="newborn"> 2세 미만 자녀 있음 (신생아 가구)</label>
+        <label class="check"><input type="checkbox" name="homeless"> 세대원 모두 무주택</label>
+        <label class="check"><input type="checkbox" name="recipient"> 기초생활수급자·차상위 가구</label>
+
+        <h2>소득·자산</h2>
+        <div class="grid2">
+          <label>가구원 수
+            <select name="householdSize">
+              <option value="1">1명</option><option value="2">2명</option><option value="3">3명</option>
+              <option value="4">4명</option><option value="5">5명</option><option value="6">6명</option>
+              <option value="7">7명</option><option value="8">8명 이상</option>
+            </select>
+          </label>
+          <label>가구 월소득 (세전, 만원)
+            <input name="monthlyIncomeMan" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 350">
+          </label>
+          <label>총자산 (만원)
+            <input name="assets" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 15000">
+          </label>
+          <label>자동차가액 (만원)
+            <input name="carValue" type="number" inputmode="numeric" min="0" step="100" placeholder="없으면 0">
+          </label>
+          <label>부모 월소득 합계 (만원)
+            <input name="parentIncome" type="number" inputmode="numeric" min="0" step="1" placeholder="청년 공고용, 선택">
+          </label>
+          <label>청약통장 가입 (개월)
+            <input name="accountMonths" type="number" inputmode="numeric" min="0" step="1" placeholder="없으면 0">
+          </label>
+        </div>
         <label class="check"><input type="checkbox" name="dualIncome"> 맞벌이</label>
-        <label class="check"><input type="checkbox" name="onlyEligible"> 알림은 신청 가능한 공고만 받기</label>
+        <p class="muted small">총자산은 부동산·예금·주식 등에서 부채를 뺀 금액입니다. 비워 두면 '확인 필요'로 표시됩니다.</p>
+
+        <h2>보기·알림</h2>
+        <label class="check"><input type="checkbox" name="onlyEligible"> 알림은 🔵 신청 가능한 공고만 받기</label>
         <fieldset>
           <legend>관심 유형</legend>
           <label class="check"><input type="checkbox" name="kind" value="임대"> 임대</label>
@@ -75,6 +122,7 @@
           <label class="check"><input type="checkbox" name="region" value="경기"> 경기</label>
         </fieldset>
         <button type="submit" class="btn primary">저장</button>
+        <p id="profile-saved" class="banner" hidden>저장했습니다. 알림에도 반영하려면 '알림' 탭의 PROFILE_JSON 값을 GitHub Secret에 다시 등록하세요.</p>
         <p class="muted small">입력한 정보는 이 휴대폰에만 저장되고 어디에도 전송되지 않습니다.</p>
       </form>
       <div class="card">

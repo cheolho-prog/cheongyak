@@ -124,13 +124,13 @@ def notify(notices: list[dict], previous: dict, now: dt.datetime) -> None:
     wanted_kinds = set((profile or {}).get("kinds") or ["임대", "분양"])
     wanted_regions = set((profile or {}).get("regions") or ["서울", "경기"]) | {"전국"}
 
-    allowed = {"ok", "free"} if (profile or {}).get("onlyEligible") else {"ok", "free", "check"}
+    allowed = {"ok"} if (profile or {}).get("onlyEligible") else {"ok", "check"}
 
     def relevant(n):
         return (n["kind"] in wanted_kinds or n["kind"] == "기타") and n["region"] in wanted_regions \
             and judge(n, profile, rules) in allowed
 
-    label = {"free": "소득무관", "ok": "신청가능", "check": "확인필요"}
+    label = {"ok": "신청가능", "check": "확인필요", "no": "대상아님"}
     url = app_url()
 
     # 1) 새 공고

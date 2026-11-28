@@ -1,5 +1,5 @@
 // 서비스워커: 오프라인 캐시와 푸시 알림 처리
-const CACHE = "cheongyak-v2";
+const CACHE = "cheongyak-v3";
 const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "rules.json", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {

@@ -1,12 +1,17 @@
 "use strict";
 
 const STATUS = {
-  ok: { label: "신청 가능", cls: "b-ok" },
-  free: { label: "소득 무관", cls: "b-free" },
-  check: { label: "조건 확인", cls: "b-check" },
-  over: { label: "소득 초과", cls: "b-over" },
+  ok: { label: "신청 가능", cls: "b-free" },
+  check: { label: "확인 필요", cls: "b-check" },
+  no: { label: "대상 아님", cls: "b-over" },
 };
-const DEFAULT_PROFILE = { householdSize: 1, monthlyIncome: 0, dualIncome: false, onlyEligible: false, kinds: ["임대", "분양"], regions: ["서울", "경기"] };
+const DEFAULT_PROFILE = {
+  age: null, residence: "", marital: "미혼", children: 0, newborn: false, homeless: true, recipient: false,
+  householdSize: 1, monthlyIncome: 0, assets: null, carValue: null, parentIncome: null, accountMonths: null,
+  dualIncome: false, onlyEligible: false, kinds: ["임대", "분양"], regions: ["서울", "경기"],
+};
+// 이 키들만 GitHub Secret(PROFILE_JSON)에 넣는다
+const PROFILE_KEYS = Object.keys(DEFAULT_PROFILE);
 
 const state = {
   rules: null,
@@ -19,8 +24,11 @@ const state = {
 
 function loadFilter() {
   const def = { status: "eligible", kind: "전체", region: "전체" };
-  try { return { ...def, ...JSON.parse(localStorage.getItem("filter") || "{}") }; }
-  catch { return def; }
+  try {
+    const f = { ...def, ...JSON.parse(localStorage.getItem("filter") || "{}") };
+    if (!["eligible", "ok", "check", "no", "all"].includes(f.status)) f.status = "eligible"; // 이전 버전 값 정리
+    return f;
+  } catch { return def; }
 }
 function saveFilter() { localStorage.setItem("filter", JSON.stringify(state.filter)); }
 
@@ -49,36 +57,106 @@ function fmt(dateStr) {
   return `${d.getMonth() + 1}/${d.getDate()}(${"일월화수목금토"[d.getDay()]})`;
 }
 
-// ---------- 자격 판정 (collector/rules.py와 같은 규칙) ----------
+// ---------- 자격 판정 (collector/rules.py의 judge_detail과 같은 순서·규칙) ----------
 function matchRule(n) {
-  for (const text of [n.type || "", (n.type || "") + " " + (n.title || "")]) {
-    for (const r of state.rules.typeRules) {
-      if (r.match.some((w) => text.includes(w))) return r;
-    }
-  }
-  return state.rules.defaultRule;
+  const text = `${n.type || ""} ${n.title || ""}`;
+  return state.rules.typeRules.find((r) => r.match.some((w) => text.includes(w))) || state.rules.defaultRule;
 }
+const num = (v) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v));
+
+// 결과: { status: "ok" | "check" | "no", reasons: [[kind, text], ...] }
 function judge(n) {
-  const rule = n.rule || matchRule(n);
-  if (rule.category === "free") return "free";
-  const p = state.profile;
-  if (rule.category !== "income" || !p.monthlyIncome) return "check";
-  const size = Math.max(1, Math.min(8, Number(p.householdSize) || 1));
-  const pct = p.dualIncome && rule.pctDualIncome ? rule.pctDualIncome : rule.pct;
-  const base = state.rules.incomeTable.values[String(size)];
-  if (!pct || !base) return "check";
-  return p.monthlyIncome <= (base * pct) / 100 ? "ok" : "over";
+  const p = state.profile, rules = state.rules, rule = matchRule(n);
+  const text = `${n.type || ""} ${n.title || ""}`;
+  const reasons = [];
+  let status = "ok";
+  const fail = (t) => { reasons.push(["no", t]); status = "no"; };
+  const warn = (t) => { reasons.push(["check", t]); if (status !== "no") status = "check"; };
+  const ok = (t) => reasons.push(["ok", t]);
+  const age = num(p.age), income = num(p.monthlyIncome) || 0;
+  const size = Math.max(1, Math.min(8, num(p.householdSize) || 1));
+  const table = rules.incomeTable.values;
+
+  // 1) 대상 계층
+  const targets = rules.targets.filter((t) => t.match.some((w) => text.includes(w)));
+  let isYouth = false;
+  const filled = age !== null || income > 0; // 내 조건을 아직 입력하지 않았으면 대상 계층은 판정하지 않는다
+  if (targets.length) {
+    const fits = (need) => {
+      if (!filled) return null;
+      if (need === "elderly") return age === null ? null : age >= 65;
+      if (need === "youth") return age === null ? null : age >= 19 && age <= 39;
+      if (need === "newlywed") return ["신혼", "예비신혼"].includes(p.marital) || !!p.newborn;
+      if (need === "multichild") return (num(p.children) || 0) >= 2;
+      if (need === "recipient") return !!p.recipient;
+      return null;
+    };
+    const results = targets.map((t) => fits(t.need));
+    const labels = targets.map((t) => t.label).join("·");
+    if (results.some((r) => r === true)) ok(`${labels} 대상: 해당`);
+    else if (results.some((r) => r === null)) warn(`${labels} 대상: 내 조건을 입력하면 판정`);
+    else fail(`${labels} 대상 공고`);
+    isYouth = targets.some((t) => t.need === "youth");
+  }
+
+  // 2) 무주택
+  if (rule.homeless) { if (p.homeless === false) fail("무주택 세대 요건"); else ok("무주택 요건"); }
+
+  // 3) 소득
+  const cat = rule.category;
+  if (cat === "free") ok("소득 기준 없음");
+  else if (cat === "income") {
+    const pct = p.dualIncome && rule.pctDualIncome ? rule.pctDualIncome : rule.pct;
+    if (income <= 0) warn(`소득 ${pct}% 기준: 소득을 입력하면 판정`);
+    else if (income <= (table[String(size)] * pct) / 100) ok(`소득 ${pct}% 이내`);
+    else fail(`소득 ${pct}% 초과`);
+    const parent = num(p.parentIncome);
+    if (isYouth && income > 0) {
+      if (parent === null) warn("청년 공고: 부모 소득 합산 여부 확인");
+      else if (income + parent * 10000 > table[String(Math.min(8, size + 2))]) warn("부모 소득 합산 시 100% 초과: 후순위 가능");
+    }
+  } else warn("자격 조건 공고문 확인");
+
+  // 4) 자산·자동차 (추정 기준이라 초과해도 '확인 필요')
+  for (const [key, label, field] of [["asset", "총자산", "assets"], ["car", "자동차가액", "carValue"]]) {
+    const limit = rule[key];
+    if (!limit) continue;
+    const mine = num(p[field]);
+    const limitText = key === "asset" ? `약 ${(limit / 10000).toFixed(2)}억` : `약 ${limit.toLocaleString("ko-KR")}만원`;
+    if (mine === null) warn(`${label} 기준(${limitText}) 확인`);
+    else if (mine > limit) warn(`${label} 기준(${limitText}) 초과 가능`);
+    else ok(`${label} 기준 이내`);
+  }
+
+  // 5) 청약통장
+  if (rule.account) {
+    const months = num(p.accountMonths);
+    if (months === null) warn("청약통장 가입 기간 확인");
+    else if (months <= 0) fail("청약통장 필요");
+    else if (months < rule.account) warn(`청약통장 ${rule.account}개월 미만: 1순위 미달 가능`);
+    else ok("청약통장 요건");
+  }
+
+  // 6) 거주지
+  if (rule.residence) {
+    if (!p.residence) warn(`${rule.residence} 거주 요건 확인`);
+    else if (p.residence !== rule.residence) fail(`${rule.residence} 거주자 대상`);
+    else ok(`${rule.residence} 거주 요건`);
+  }
+
+  if (!p.monthlyIncome && !p.age) warn("'내 조건'을 입력하면 자동 판정");
+  return { status, reasons };
 }
 
 function filtered() {
   const f = state.filter;
   const p = state.profile;
   return state.data.notices.filter((n) => {
-    const st = judge(n);
-    n._st = st;
-    if (f.status === "eligible" && st !== "ok" && st !== "free") return false;
-    if (f.status === "visible" && st === "over") return false;
-    if (!["eligible", "visible"].includes(f.status) && st !== f.status) return false;
+    const j = judge(n);
+    n._st = j.status; n._reasons = j.reasons;
+    const st = j.status;
+    if (f.status === "eligible" && st === "no") return false;
+    if (["ok", "check", "no"].includes(f.status) && st !== f.status) return false;
     if (f.kind !== "전체" && n.kind !== f.kind) return false;
     if (f.kind === "전체" && n.kind !== "기타" && !p.kinds.includes(n.kind)) return false;
     if (f.region !== "전체" && n.region !== f.region) return false;
@@ -93,13 +171,23 @@ function chipRow(el, key, options) {
     `<button class="chip${state.filter[key] === v ? " on" : ""}" data-key="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
 }
 function renderFilters() {
-  chipRow($("#f-status"), "status", [["eligible", "✓ 내가 신청 가능"], ["visible", "전체"], ["ok", "소득 기준 충족"], ["free", "소득 무관"], ["check", "조건 확인"], ["over", "소득 초과"]]);
-  const hint = state.filter.status === "eligible" && !state.profile.monthlyIncome
-    ? `<p class="banner">'내 조건' 탭에서 소득을 입력해야 소득 기준 공고를 판정할 수 있습니다. 지금은 소득 무관 공고만 보입니다.</p>` : "";
+  chipRow($("#f-status"), "status", [["eligible", "🔵🟡 신청 가능+확인 필요"], ["ok", "🔵 신청 가능"], ["check", "🟡 확인 필요"], ["no", "대상 아님"], ["all", "전체"]]);
+  const p = state.profile;
+  const hint = !p.monthlyIncome || p.age === null || p.age === ""
+    ? `<p class="banner">'내 조건' 탭에서 나이·소득·자산 등을 입력하면 신청 가능 여부를 자동으로 판정합니다.</p>` : "";
   $("#f-hint")?.remove();
   if (hint) $("#filters").insertAdjacentHTML("beforeend", `<div id="f-hint">${hint}</div>`);
   chipRow($("#f-kind"), "kind", [["전체", "임대+분양"], ["임대", "임대"], ["분양", "분양"]]);
   chipRow($("#f-region"), "region", [["전체", "서울+경기"], ["서울", "서울"], ["경기", "경기"]]);
+}
+
+// 판정 근거: 걸리는 것(✕, △)을 먼저, 충족한 것(✓)은 뒤에
+function reasonList(reasons) {
+  if (!reasons || !reasons.length) return "";
+  const icon = { no: "✕", check: "△", ok: "✓" };
+  const order = { no: 0, check: 1, ok: 2 };
+  const sorted = [...reasons].sort((a, b) => order[a[0]] - order[b[0]]);
+  return `<ul class="reasons">${sorted.map(([k, t]) => `<li class="r-${k}">${icon[k]} ${esc(t)}</li>`).join("")}</ul>`;
 }
 
 function noticeCard(n) {
@@ -126,6 +214,7 @@ function noticeCard(n) {
     <h2>${esc(n.title)}</h2>
     <div class="tag">${esc(n.type)}${n.address ? " · " + esc(n.address) : ""}</div>
     ${rows.length ? `<dl class="dates">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+    ${reasonList(n._reasons)}
     <p class="note">${esc(rule.note)}${n.status ? " · " + esc(n.status) : ""}</p>
     <div class="actions">
       <a class="btn primary" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">공고문 보기</a>
@@ -227,8 +316,10 @@ function renderProfile() {
   const p = state.profile, f = $("#profile-form");
   f.householdSize.value = String(p.householdSize);
   f.monthlyIncomeMan.value = p.monthlyIncome ? Math.round(p.monthlyIncome / 10000) : "";
-  f.dualIncome.checked = !!p.dualIncome;
-  f.onlyEligible.checked = !!p.onlyEligible;
+  for (const k of ["age", "children", "assets", "carValue", "parentIncome", "accountMonths"]) f[k].value = p[k] ?? "";
+  f.residence.value = p.residence || "";
+  f.marital.value = p.marital || "미혼";
+  for (const k of ["newborn", "homeless", "recipient", "dualIncome", "onlyEligible"]) f[k].checked = !!p[k];
   f.querySelectorAll("[name=kind]").forEach((c) => (c.checked = p.kinds.includes(c.value)));
   f.querySelectorAll("[name=region]").forEach((c) => (c.checked = p.regions.includes(c.value)));
   const base = state.rules.incomeTable.values[String(p.householdSize)];
@@ -278,7 +369,7 @@ function b64ToUint8(b64) {
 
 function renderPushProfile() {
   const p = state.profile;
-  $("#profile-json").value = JSON.stringify({ householdSize: p.householdSize, monthlyIncome: p.monthlyIncome, dualIncome: p.dualIncome, onlyEligible: !!p.onlyEligible, kinds: p.kinds, regions: p.regions });
+  $("#profile-json").value = JSON.stringify(Object.fromEntries(PROFILE_KEYS.map((k) => [k, p[k]])));
 }
 
 async function refreshPushState() {
@@ -359,15 +450,28 @@ $("#profile-form").addEventListener("submit", (e) => {
   const f = e.target;
   const kinds = [...f.querySelectorAll("[name=kind]:checked")].map((c) => c.value);
   const regions = [...f.querySelectorAll("[name=region]:checked")].map((c) => c.value);
+  const optNum = (el) => (el.value === "" ? null : Math.max(0, Number(el.value)));
   saveProfile({
+    age: optNum(f.age),
+    residence: f.residence.value,
+    marital: f.marital.value,
+    children: optNum(f.children) || 0,
+    newborn: f.newborn.checked,
+    homeless: f.homeless.checked,
+    recipient: f.recipient.checked,
     householdSize: Number(f.householdSize.value),
     monthlyIncome: Math.max(0, Number(f.monthlyIncomeMan.value || 0)) * 10000,
+    assets: optNum(f.assets),
+    carValue: optNum(f.carValue),
+    parentIncome: optNum(f.parentIncome),
+    accountMonths: optNum(f.accountMonths),
     dualIncome: f.dualIncome.checked,
     onlyEligible: f.onlyEligible.checked,
     kinds: kinds.length ? kinds : ["임대", "분양"],
     regions: regions.length ? regions : ["서울", "경기"],
   });
   renderAll();
+  $("#profile-saved").hidden = false;
   f.querySelector("button[type=submit]").textContent = "저장됨";
   setTimeout(() => (f.querySelector("button[type=submit]").textContent = "저장"), 1500);
 });

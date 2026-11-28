@@ -1,6 +1,7 @@
-"""공고 유형 → 소득 기준 규칙 매칭, 프로필로 자격 판정.
+"""공고 유형 → 자격 규칙 매칭, 내 조건(프로필)으로 자격 판정.
 
-규칙과 소득표는 docs/rules.json 한 곳에서 관리하고, 앱(app.js)도 같은 파일을 쓴다.
+규칙은 docs/rules.json 한 곳에서 관리한다. 앱(docs/app.js의 judge)도 같은 규칙과 같은 순서로 판정한다.
+판정 결과: 'ok'(신청 가능) / 'check'(확인 필요) / 'no'(대상 아님)
 """
 from __future__ import annotations
 
@@ -15,31 +16,144 @@ def load_rules() -> dict:
 
 
 def match_rule(notice: dict, rules: dict) -> dict:
-    # 유형 필드를 먼저 보고, 거기서 못 찾으면 제목까지 본다.
-    for text in (notice.get("type", ""), notice.get("type", "") + " " + notice.get("title", "")):
-        for rule in rules["typeRules"]:
-            if any(word in text for word in rule["match"]):
-                return {k: v for k, v in rule.items() if k != "match"}
+    text = f"{notice.get('type', '')} {notice.get('title', '')}"
+    for rule in rules["typeRules"]:
+        if any(word in text for word in rule["match"]):
+            return {k: v for k, v in rule.items() if k != "match"}
     return dict(rules["defaultRule"])
 
 
-def judge(notice: dict, profile: dict | None, rules: dict) -> str:
-    """'free'(소득 무관) / 'ok'(소득 기준 이내) / 'over'(소득 초과) / 'check'(확인 필요)."""
-    rule = notice.get("rule") or match_rule(notice, rules)
+def _num(v):
+    try:
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
+def judge_detail(notice: dict, profile: dict | None, rules: dict) -> tuple[str, list[tuple[str, str]]]:
+    p = profile or {}
+    rule = match_rule(notice, rules)  # 저장된 notice["rule"] 대신 매번 다시 맞춘다 (규칙 수정이 바로 반영되도록)
+    text = f"{notice.get('type', '')} {notice.get('title', '')}"
+    reasons: list[tuple[str, str]] = []
+    status = "ok"
+
+    def fail(t):
+        nonlocal status
+        reasons.append(("no", t))
+        status = "no"
+
+    def warn(t):
+        nonlocal status
+        reasons.append(("check", t))
+        if status != "no":
+            status = "check"
+
+    def ok(t):
+        reasons.append(("ok", t))
+
+    age = _num(p.get("age"))
+    income = _num(p.get("monthlyIncome")) or 0
+    size = max(1, min(8, int(_num(p.get("householdSize")) or 1)))
+    table = rules["incomeTable"]["values"]
+
+    # 1) 대상 계층 (제목에 고령자·신혼·청년 등이 있으면)
+    targets = [t for t in rules["targets"] if any(w in text for w in t["match"])]
+    filled = age is not None or income > 0  # 내 조건을 아직 입력하지 않았으면 대상 계층은 판정하지 않는다
+    if targets:
+        def fits(need):
+            if not filled:
+                return None
+            if need == "elderly":
+                return None if age is None else age >= 65
+            if need == "youth":
+                return None if age is None else 19 <= age <= 39
+            if need == "newlywed":
+                return p.get("marital") in ("신혼", "예비신혼") or bool(p.get("newborn"))
+            if need == "multichild":
+                return (_num(p.get("children")) or 0) >= 2
+            if need == "recipient":
+                return bool(p.get("recipient"))
+            return None
+        results = [fits(t["need"]) for t in targets]
+        labels = "·".join(t["label"] for t in targets)
+        if any(r is True for r in results):
+            ok(f"{labels} 대상: 해당")
+        elif any(r is None for r in results):
+            warn(f"{labels} 대상: 내 조건을 입력하면 판정")
+        else:
+            fail(f"{labels} 대상 공고")
+        is_youth = any(t["need"] == "youth" for t in targets)
+    else:
+        is_youth = False
+
+    # 2) 무주택
+    if rule.get("homeless"):
+        if p.get("homeless") is False:
+            fail("무주택 세대 요건")
+        else:
+            ok("무주택 요건")
+
+    # 3) 소득
     cat = rule.get("category")
     if cat == "free":
-        return "free"
-    if cat != "income" or not profile:
-        return "check"
-    try:
-        size = max(1, min(8, int(profile.get("householdSize", 0))))
-        income = float(profile.get("monthlyIncome", 0))
-    except (TypeError, ValueError):
-        return "check"
-    if income <= 0:
-        return "check"
-    pct = rule.get("pctDualIncome") if profile.get("dualIncome") and rule.get("pctDualIncome") else rule.get("pct")
-    base = rules["incomeTable"]["values"].get(str(size))
-    if not pct or not base:
-        return "check"
-    return "ok" if income <= base * pct / 100 else "over"
+        ok("소득 기준 없음")
+    elif cat == "income":
+        pct = rule.get("pctDualIncome") if p.get("dualIncome") and rule.get("pctDualIncome") else rule.get("pct")
+        if income <= 0:
+            warn(f"소득 {pct}% 기준: 소득을 입력하면 판정")
+        elif income <= table[str(size)] * pct / 100:
+            ok(f"소득 {pct}% 이내")
+        else:
+            fail(f"소득 {pct}% 초과")
+        parent = _num(p.get("parentIncome"))
+        if is_youth and income > 0:
+            if parent is None:
+                warn("청년 공고: 부모 소득 합산 여부 확인")
+            elif income + parent * 10000 > table[str(min(8, size + 2))]:  # 부모 소득은 만원 단위
+                warn("부모 소득 합산 시 100% 초과: 후순위 가능")
+    else:
+        warn("자격 조건 공고문 확인")
+
+    # 4) 자산·자동차 (추정 기준이라 초과해도 '확인 필요'로만 표시)
+    for key, label in (("asset", "총자산"), ("car", "자동차가액")):
+        limit = rule.get(key)
+        if not limit:
+            continue
+        mine = _num(p.get("assets" if key == "asset" else "carValue"))
+        if mine is None:
+            warn(f"{label} 기준(약 {limit / 10000:.2f}억) 확인" if key == "asset" else f"{label} 기준(약 {limit:,.0f}만원) 확인")
+        elif mine > limit:
+            warn(f"{label} 기준 초과 가능 (약 {limit:,.0f}만원)")
+        else:
+            ok(f"{label} 기준 이내")
+
+    # 5) 청약통장
+    need = rule.get("account")
+    if need:
+        months = _num(p.get("accountMonths"))
+        if months is None:
+            warn("청약통장 가입 기간 확인")
+        elif months <= 0:
+            fail("청약통장 필요")
+        elif months < need:
+            warn(f"청약통장 {need}개월 미만: 1순위 미달 가능")
+        else:
+            ok("청약통장 요건")
+
+    # 6) 거주지
+    res = p.get("residence")
+    if rule.get("residence"):
+        if not res:
+            warn(f"{rule['residence']} 거주 요건 확인")
+        elif res != rule["residence"]:
+            fail(f"{rule['residence']} 거주자 대상")
+        else:
+            ok(f"{rule['residence']} 거주 요건")
+
+    if not p.get("monthlyIncome") and not p.get("age"):
+        warn("'내 조건'을 입력하면 자동 판정")
+    return status, reasons
+
+
+def judge(notice: dict, profile: dict | None, rules: dict) -> str:
+    return judge_detail(notice, profile, rules)[0]
