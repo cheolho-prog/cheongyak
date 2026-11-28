@@ -11,7 +11,7 @@ import urllib.parse
 
 import requests
 
-PARSER_VERSION = 2  # 표 읽는 방식을 바꾸면 올린다 (이전 결과 재사용 안 함)
+PARSER_VERSION = 3  # 표 읽는 방식을 바꾸면 올린다 (이전 결과 재사용 안 함)
 LH_DETAIL_URL ="https://apis.data.go.kr/B552555/lhLeaseNoticeDtlInfo1/getLeaseNoticeDtlInfo1"
 HEADERS = {"User-Agent": "cheongyak-alert/1.0"}
 
