@@ -51,7 +51,9 @@ NON_HOUSING = ("어린이집", "운영예정자", "상가", "점포", "사무실
 
 
 def relevant_notice(n: dict) -> bool:
-    """서울·경기 주택 공고만. '전국'으로 표시돼도 제목에 다른 지역이 있으면 뺀다."""
+    """서울·경기 임대주택 공고만. '전국'으로 표시돼도 제목에 다른 지역이 있으면 뺀다."""
+    if n.get("kind") != "임대":
+        return False
     if any(w in n["title"] for w in NON_HOUSING):
         return False
     if n["region"] == "전국":

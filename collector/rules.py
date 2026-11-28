@@ -127,20 +127,7 @@ def judge_detail(notice: dict, profile: dict | None, rules: dict) -> tuple[str, 
         else:
             ok(f"{label} 기준 이내")
 
-    # 5) 청약통장
-    need = rule.get("account")
-    if need:
-        months = _num(p.get("accountMonths"))
-        if months is None:
-            warn("청약통장 가입 기간 확인")
-        elif months <= 0:
-            fail("청약통장 필요")
-        elif months < need:
-            warn(f"청약통장 {need}개월 미만: 1순위 미달 가능")
-        else:
-            ok("청약통장 요건")
-
-    # 6) 거주지
+    # 5) 거주지
     res = p.get("residence")
     if rule.get("residence"):
         if not res:

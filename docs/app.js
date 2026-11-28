@@ -7,7 +7,7 @@ const STATUS = {
 };
 const DEFAULT_PROFILE = {
   age: null, residence: "", marital: "미혼", children: 0, newborn: false, homeless: true, recipient: false,
-  householdSize: 1, monthlyIncome: 0, assets: null, carValue: null, parentIncome: null, accountMonths: null,
+  householdSize: 1, monthlyIncome: 0, assets: null, carValue: null, parentIncome: null,
   dualIncome: false, onlyEligible: false,
 };
 // 이 키들만 GitHub Secret(PROFILE_JSON)에 넣는다
@@ -23,9 +23,10 @@ const state = {
 };
 
 function loadFilter() {
-  const def = { status: "eligible", kind: "전체", region: "전체" };
+  const def = { status: "eligible", region: "전체" };
   try {
-    const f = { ...def, ...JSON.parse(localStorage.getItem("filter") || "{}") };
+    const { status, region } = JSON.parse(localStorage.getItem("filter") || "{}");
+    const f = { ...def, ...(status && { status }), ...(region && { region }) };
     if (!["eligible", "ok", "check", "no", "all"].includes(f.status)) f.status = "eligible"; // 이전 버전 값 정리
     return f;
   } catch { return def; }
@@ -131,16 +132,7 @@ function judge(n) {
     else ok(`${label} 기준 이내`);
   }
 
-  // 5) 청약통장
-  if (rule.account) {
-    const months = num(p.accountMonths);
-    if (months === null) warn("청약통장 가입 기간 확인");
-    else if (months <= 0) fail("청약통장 필요");
-    else if (months < rule.account) warn(`청약통장 ${rule.account}개월 미만: 1순위 미달 가능`);
-    else ok("청약통장 요건");
-  }
-
-  // 6) 거주지
+  // 5) 거주지
   if (rule.residence) {
     if (!p.residence) warn(`${rule.residence} 거주 요건 확인`);
     else if (p.residence !== rule.residence) fail(`${rule.residence} 거주자 대상`);
@@ -165,7 +157,6 @@ function filtered() {
     const st = n._st;
     if (f.status === "eligible" && st === "no") return false;
     if (["ok", "check", "no"].includes(f.status) && st !== f.status) return false;
-    if (f.kind !== "전체" && n.kind !== f.kind) return false;
     if (f.region !== "전체" && n.region !== f.region) return false;
     return true;
   });
@@ -183,7 +174,6 @@ function renderFilters() {
     ? `<p class="banner">'내 조건' 탭에서 나이·소득·자산 등을 입력하면 신청 가능 여부를 자동으로 판정합니다.</p>` : "";
   $("#f-hint")?.remove();
   if (hint) $("#filters").insertAdjacentHTML("beforeend", `<div id="f-hint">${hint}</div>`);
-  chipRow($("#f-kind"), "kind", [["전체", "임대+분양"], ["임대", "임대"], ["분양", "분양"]]);
   chipRow($("#f-region"), "region", [["전체", "서울+경기"], ["서울", "서울"], ["경기", "경기"]]);
 }
 
@@ -227,7 +217,7 @@ function noticeCard(n) {
     </details>
     <div class="actions">
       <a class="btn primary" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">공고문 보기</a>
-      ${homepage ? `<a class="btn" href="${esc(homepage)}" target="_blank" rel="noopener">분양 홈페이지</a>` : ""}
+      ${homepage ? `<a class="btn" href="${esc(homepage)}" target="_blank" rel="noopener">단지 홈페이지</a>` : ""}
       ${n.applyEnd || n.applyStart ? `<button class="btn" data-ics="${esc(n.id)}">📅 일정 저장</button>` : ""}
     </div>
   </article>`;
@@ -324,7 +314,7 @@ function renderProfile() {
   const p = state.profile, f = $("#profile-form");
   f.householdSize.value = String(p.householdSize);
   f.monthlyIncomeMan.value = p.monthlyIncome ? Math.round(p.monthlyIncome / 10000) : "";
-  for (const k of ["age", "children", "assets", "carValue", "parentIncome", "accountMonths"]) f[k].value = p[k] ?? "";
+  for (const k of ["age", "children", "assets", "carValue", "parentIncome"]) f[k].value = p[k] ?? "";
   f.residence.value = p.residence || "";
   f.marital.value = p.marital || "미혼";
   for (const k of ["newborn", "homeless", "recipient", "dualIncome", "onlyEligible"]) f[k].checked = !!p[k];
@@ -339,7 +329,7 @@ function renderProfile() {
 
   // 판정에 쓰는 선택 입력 항목 중 비어 있는 것 안내
   const fields = [["age", "나이"], ["residence", "거주지"], ["monthlyIncome", "가구 월소득"], ["assets", "총자산"],
-    ["carValue", "자동차가액"], ["accountMonths", "청약통장 가입 기간"], ["parentIncome", "부모 월소득"]];
+    ["carValue", "자동차가액"], ["parentIncome", "부모 월소득"]];
   const missing = fields.filter(([k]) => p[k] === null || p[k] === "" || p[k] === undefined || (k === "monthlyIncome" && !p[k]));
   const done = fields.length - missing.length;
   $("#profile-progress").innerHTML = `
@@ -484,7 +474,6 @@ $("#profile-form").addEventListener("submit", (e) => {
     assets: optNum(f.assets),
     carValue: optNum(f.carValue),
     parentIncome: optNum(f.parentIncome),
-    accountMonths: optNum(f.accountMonths),
     dualIncome: f.dualIncome.checked,
     onlyEligible: f.onlyEligible.checked,
   });

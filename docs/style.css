@@ -42,9 +42,6 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
 .filters { position: sticky; top: 0; background: var(--bg); padding: 6px 0; z-index: 2; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding: 3px 0; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip-row { display: flex; gap: 10px; }
-.chip-row .chips { flex: none; }
-.chip-row .chip { padding: 4px 9px; font-size: 13px; }
 .chip {
   flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
   border-radius: 999px; padding: 5px 12px; font-size: 14px;

@@ -92,7 +92,8 @@ def _kind(text: str) -> str:
 # ---------- LH 분양임대공고문 조회 (data.go.kr/data/15058530) ----------
 
 LH_URL = "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
-LH_TYPES = {"05": "분양주택", "06": "임대주택", "13": "주거복지", "39": "신혼희망타운"}
+# 임대 공고만 모은다 (05 분양주택은 제외). 39 신혼희망타운에는 행복주택(임대)과 분양이 섞여 있어 kind로 다시 거른다.
+LH_TYPES = {"06": "임대주택", "13": "주거복지", "39": "신혼희망타운"}
 
 
 def fetch_lh(key: str, today: dt.date, raw_log: list | None = None) -> list[dict]:
@@ -135,6 +136,8 @@ def fetch_lh(key: str, today: dt.date, raw_log: list | None = None) -> list[dict
                     "winnerDate": None,
                     "status": it.get("PAN_SS") or "",
                     "url": url or "https://apply.lh.or.kr",
+                    # LH 공급정보 API 호출에 필요한 코드 (단지·주택형별 공급 정보용)
+                    "lhCodes": {k: it.get(k) for k in ("PAN_ID", "SPL_INF_TP_CD", "CCR_CNNT_SYS_DS_CD", "UPP_AIS_TP_CD", "AIS_TP_CD")},
                 })
             if len(items) < 100:
                 break
@@ -143,81 +146,54 @@ def fetch_lh(key: str, today: dt.date, raw_log: list | None = None) -> list[dict
 
 
 # ---------- 청약홈 분양정보 조회 (data.go.kr/data/15098547) ----------
+# 분양 공고(APT·무순위·오피스텔 분양)는 모으지 않고, 민간임대·공공지원민간임대만 가져온다.
 
-APPLYHOME_BASE = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/"
-APPLYHOME_OPS = {
-    "getAPTLttotPblancDetail": "APT",
-    "getUrbtyOfctlLttotPblancDetail": "오피스텔/도시형/민간임대",
-    "getRemndrLttotPblancDetail": "무순위/잔여세대",
-}
-URBTY_SECD = {"0201": "도시형생활주택", "0202": "오피스텔", "0203": "민간임대", "0303": "공공지원민간임대"}
-REMNDR_SECD = {"04": "무순위/잔여세대", "06": "불법행위 재공급"}
+APPLYHOME_URL = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getUrbtyOfctlLttotPblancDetail"
+RENTAL_SECD = {"0203": "민간임대", "0303": "공공지원민간임대"}
 
 
 def fetch_applyhome(key: str, today: dt.date, raw_log: list | None = None) -> list[dict]:
     out: list[dict] = []
     since = (today - dt.timedelta(days=60)).isoformat()
-    for op, label in APPLYHOME_OPS.items():
-        page = 1
-        while page <= 10:
-            params = {
-                "serviceKey": _norm_key(key),
-                "page": page,
-                "perPage": 500,
-                "cond[RCRIT_PBLANC_DE::GTE]": since,
-            }
-            data = _get_json(APPLYHOME_BASE + op, params)
-            items = _find_items(data, "HOUSE_NM")
-            if raw_log is not None and page == 1:
-                raw_log.append(("청약홈 " + label, data if not items else items[:1]))
-            for it in items:
-                addr = it.get("HSSPLY_ADRES") or ""
-                region = _region(it.get("SUBSCRPT_AREA_CODE_NM"), addr[:6])
-                if region not in REGIONS:
-                    continue
-                if op == "getAPTLttotPblancDetail":
-                    type_text = " ".join(x for x in (
-                        it.get("HOUSE_SECD_NM"), it.get("HOUSE_DTL_SECD_NM"), it.get("RENT_SECD_NM")) if x)
-                    start = it.get("SPSPLY_RCEPT_BGNDE") or it.get("RCEPT_BGNDE")
-                    end = it.get("RCEPT_ENDDE")
-                    kind = "임대" if "임대" in (it.get("RENT_SECD_NM") or "") else "분양"
-                elif op == "getUrbtyOfctlLttotPblancDetail":
-                    secd = str(it.get("SEARCH_HOUSE_SECD") or "")
-                    type_text = URBTY_SECD.get(secd) or it.get("HOUSE_SECD_NM") or label
-                    start, end = it.get("SUBSCRPT_RCEPT_BGNDE"), it.get("SUBSCRPT_RCEPT_ENDDE")
-                    kind = "임대" if "임대" in type_text else "분양"
-                else:
-                    secd = str(it.get("HOUSE_SECD") or "")
-                    type_text = REMNDR_SECD.get(secd) or it.get("HOUSE_SECD_NM") or label
-                    start = it.get("SPSPLY_RCEPT_BGNDE") or it.get("GNRL_RCEPT_BGNDE") or it.get("SUBSCRPT_RCEPT_BGNDE")
-                    end = it.get("GNRL_RCEPT_ENDDE") or it.get("SUBSCRPT_RCEPT_ENDDE")
-                    kind = "분양"
-                manage_no = it.get("HOUSE_MANAGE_NO")
-                pblanc_no = it.get("PBLANC_NO")
-                url = it.get("PBLANC_URL") or (
-                    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do"
-                    f"?houseManageNo={manage_no}&pblancNo={pblanc_no}" if manage_no and op == "getAPTLttotPblancDetail"
-                    else "https://www.applyhome.co.kr")
-                out.append({
-                    "id": f"AH-{manage_no}-{pblanc_no}",
-                    "source": "청약홈",
-                    "agency": it.get("BSNS_MBY_NM") or "",
-                    "title": (it.get("HOUSE_NM") or "").strip(),
-                    "kind": kind,
-                    "type": type_text,
-                    "region": region,
-                    "address": addr,
-                    "noticeDate": _date(it.get("RCRIT_PBLANC_DE")),
-                    "applyStart": _date(start),
-                    "applyEnd": _date(end) or _date(start),
-                    "winnerDate": _date(it.get("PRZWNER_PRESNATN_DE")),
-                    "status": "",
-                    "url": url,
-                    "homepage": it.get("HMPG_ADRES") or "",
-                })
-            if len(items) < 500:
-                break
-            page += 1
+    page = 1
+    while page <= 10:
+        params = {
+            "serviceKey": _norm_key(key),
+            "page": page,
+            "perPage": 500,
+            "cond[RCRIT_PBLANC_DE::GTE]": since,
+        }
+        data = _get_json(APPLYHOME_URL, params)
+        items = _find_items(data, "HOUSE_NM")
+        if raw_log is not None and page == 1:
+            raw_log.append(("청약홈 민간임대", data if not items else items[:1]))
+        for it in items:
+            type_text = RENTAL_SECD.get(str(it.get("SEARCH_HOUSE_SECD") or ""))
+            addr = it.get("HSSPLY_ADRES") or ""
+            region = _region(it.get("SUBSCRPT_AREA_CODE_NM"), addr[:6])
+            if not type_text or region not in REGIONS:
+                continue
+            start, end = it.get("SUBSCRPT_RCEPT_BGNDE"), it.get("SUBSCRPT_RCEPT_ENDDE")
+            out.append({
+                "id": f"AH-{it.get('HOUSE_MANAGE_NO')}-{it.get('PBLANC_NO')}",
+                "source": "청약홈",
+                "agency": it.get("BSNS_MBY_NM") or "",
+                "title": (it.get("HOUSE_NM") or "").strip(),
+                "kind": "임대",
+                "type": type_text,
+                "region": region,
+                "address": addr,
+                "noticeDate": _date(it.get("RCRIT_PBLANC_DE")),
+                "applyStart": _date(start),
+                "applyEnd": _date(end) or _date(start),
+                "winnerDate": _date(it.get("PRZWNER_PRESNATN_DE")),
+                "status": "",
+                "url": it.get("PBLANC_URL") or "https://www.applyhome.co.kr",
+                "homepage": it.get("HMPG_ADRES") or "",
+            })
+        if len(items) < 500:
+            break
+        page += 1
     return out
 
 
