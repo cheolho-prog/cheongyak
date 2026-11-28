@@ -201,6 +201,11 @@ def main() -> int:
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"저장: {len(notices)}건 {report}")
     if not args.no_push:
+        if os.environ.get("TEST_PUSH", "").lower() == "true":
+            from push import send_all
+            sent = send_all("청약 알리미 테스트", f"서버 알림이 잘 도착했습니다. 현재 공고 {len(notices)}건",
+                            app_url(), "test")
+            print(f"테스트 알림 발송: {sent}개 기기")
         notify(notices, previous, now)
     return 0
 

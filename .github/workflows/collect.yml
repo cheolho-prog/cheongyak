@@ -5,6 +5,11 @@ on:
     - cron: "0 23 * * *"   # 매일 08:00 KST (공고 수집 + 접수 시작/마감 알림)
     - cron: "0 9 * * *"    # 매일 18:00 KST (공고 수집)
   workflow_dispatch:        # Actions 탭에서 수동 실행
+    inputs:
+      test_push:
+        description: "테스트 알림 보내기"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,6 +39,7 @@ jobs:
           PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
           PROFILE_JSON: ${{ secrets.PROFILE_JSON }}
           APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          TEST_PUSH: ${{ inputs.test_push }}
         run: python collector/collect.py
 
       - name: 공고 데이터 저장
