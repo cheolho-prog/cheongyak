@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T21:51+09:00",
+ "updatedAt": "2026-11-28T21:55+09:00",
  "sources": {
   "LH": "ok 50건",
   "청약홈": "ok 1건",
@@ -337,7 +337,7 @@
     "kind": "units",
     "rentBasis": "수급자 외",
     "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69411857",
-    "parser": 2,
+    "parser": 3,
     "complexes": [
      {
       "name": "안산군자13",
@@ -711,7 +711,7 @@
     "kind": "units",
     "rentBasis": "수급자 외",
     "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69480894",
-    "parser": 2,
+    "parser": 3,
     "complexes": [
      {
       "name": "양원S1",
