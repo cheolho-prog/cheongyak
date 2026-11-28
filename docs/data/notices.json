@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T21:34+09:00",
+ "updatedAt": "2026-11-28T21:51+09:00",
  "sources": {
   "LH": "ok 50건",
   "청약홈": "ok 1건",
@@ -333,14 +333,31 @@
    "winnerDate": "2027-03-31",
    "status": "일반공고",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021068&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "rents": [
-    {
-     "complex": "안산군자13",
-     "deposit": 2747000,
-     "rent": 54660,
-     "units": 117
-    }
-   ]
+   "supply": {
+    "kind": "units",
+    "rentBasis": "수급자 외",
+    "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69411857",
+    "parser": 2,
+    "complexes": [
+     {
+      "name": "안산군자13",
+      "units": [
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 39.85,
+        "count": null,
+        "deposit": 6361000,
+        "rent": 87890,
+        "depositRecipient": 2747000,
+        "rentRecipient": 54660
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021134",
@@ -690,26 +707,113 @@
    "winnerDate": "2027-03-25",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "rents": [
-    {
-     "complex": "양원S1",
-     "deposit": 3044000,
-     "rent": 60660,
-     "units": 14
-    },
-    {
-     "complex": "대방",
-     "deposit": 2897000,
-     "rent": 57640,
-     "units": 30
-    },
-    {
-     "complex": "금천독산13",
-     "deposit": 2801000,
-     "rent": 54920,
-     "units": 115
-    }
-   ]
+   "supply": {
+    "kind": "units",
+    "rentBasis": "수급자 외",
+    "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69480894",
+    "parser": 2,
+    "complexes": [
+     {
+      "name": "양원S1",
+      "units": [
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.75,
+        "count": 14,
+        "deposit": 21490000,
+        "rent": 131990,
+        "depositRecipient": 3044000,
+        "rentRecipient": 60660
+       }
+      ]
+     },
+     {
+      "name": "대방",
+      "units": [
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.37,
+        "count": 30,
+        "deposit": 8292000,
+        "rent": 93290,
+        "depositRecipient": 2897000,
+        "rentRecipient": 57640
+       }
+      ]
+     },
+     {
+      "name": "금천독산13",
+      "units": [
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.37,
+        "count": 60,
+        "deposit": 6488000,
+        "rent": 89640,
+        "depositRecipient": 2801000,
+        "rentRecipient": 55750
+       },
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 31.32,
+        "count": 30,
+        "deposit": 7706000,
+        "rent": 106460,
+        "depositRecipient": 3328000,
+        "rentRecipient": 66210
+       },
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 36.54,
+        "count": 10,
+        "deposit": 8990000,
+        "rent": 155500,
+        "depositRecipient": 3883000,
+        "rentRecipient": 57110
+       },
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 37.08,
+        "count": null,
+        "deposit": 9122000,
+        "rent": 174050,
+        "depositRecipient": 3940000,
+        "rentRecipient": 67830
+       },
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 40.32,
+        "count": 15,
+        "deposit": 9920000,
+        "rent": 159810,
+        "depositRecipient": 4285000,
+        "rentRecipient": 54920
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021137",

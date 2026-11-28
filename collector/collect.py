@@ -20,11 +20,13 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rules import judge, load_rules  # noqa: E402
+from pdf_rent import PARSER_VERSION, permanent_rental_supply  # noqa: E402
 from sources import SOURCES, fetch_lh_supply  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,7 +67,17 @@ def base_title(title: str) -> str:
     return re.sub(r"\s+", "", re.sub(r"\[?정정\s*공고\]?", "", title))
 
 
-def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
+def lh_codes_from_url(url: str) -> dict | None:
+    """마이홈에만 있는 LH 공고는 공고 주소에서 LH API 코드를 꺼낸다 (공급정보구분코드는 영구임대 기본값 062)."""
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+    if "apply.lh.or.kr" not in url or "panId" not in q:
+        return None
+    return {"PAN_ID": q["panId"][0], "CCR_CNNT_SYS_DS_CD": q.get("ccrCnntSysDsCd", ["03"])[0],
+            "UPP_AIS_TP_CD": q.get("uppAisTpCd", [""])[0], "AIS_TP_CD": q.get("aisTpCd", [""])[0],
+            "SPL_INF_TP_CD": "062"}
+
+
+def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[list[dict], dict]:
     notices: dict[str, dict] = {}
     report: dict[str, str] = {}
     for name, fetch in SOURCES.items():
@@ -101,12 +113,20 @@ def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
             best[k] = (rank, n)
     notices = {n["id"]: n for _, n in best.values()}
     # LH 공고는 단지·주택형별 공급 정보를 붙인다 (실패해도 공고는 그대로 둔다)
+    prev_supply = {p["id"]: p.get("supply") for p in (previous or {}).get("notices", [])}
     for n in notices.values():
-        codes = n.pop("lhCodes", None)
+        codes = n.pop("lhCodes", None) or lh_codes_from_url(n.get("url", ""))
         if not codes:
             continue
         try:
-            supply = fetch_lh_supply(key, codes)
+            if "영구임대" in n.get("type", ""):
+                # 마이홈·LH API 금액은 수급자 기준이라 쓰지 않고, 공고문 PDF에서 수급자 외 금액을 읽는다
+                rents = n.pop("rents", None) or []
+                old = prev_supply.get(n["id"])
+                supply = old if old and old.get("parser") == PARSER_VERSION else permanent_rental_supply(
+                    key, codes, rents[0]["complex"] if len(rents) == 1 else "")
+            else:
+                supply = fetch_lh_supply(key, codes)
             if supply:
                 n["supply"] = supply
         except Exception as exc:
@@ -205,7 +225,7 @@ def main() -> int:
         return 0
 
     previous = load_previous()
-    notices, report = collect(key, now.date())
+    notices, report = collect(key, now.date(), previous)
     if not notices and previous.get("notices"):
         print("수집 결과가 0건이라 기존 데이터를 유지합니다.", report)
         return 1

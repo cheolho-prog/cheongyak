@@ -205,6 +205,8 @@ function sameComplex(a, b) {
 }
 const rentText = (r) => [r.deposit && `보증금 ${man(r.deposit)}`, r.rent && `월 ${man(r.rent)}`].filter(Boolean).join(" · ");
 
+const HIDDEN_GROUPS = ["수급자", "고령자", "주거약자"];
+
 function supplyFold(n) {
   const s = n.supply, rents = n.rents || [];
   if (!s && !rents.length) return "";
@@ -218,19 +220,28 @@ function supplyFold(n) {
   let body = "", summary = "";
 
   if (s?.kind === "units") {
-    const total = s.complexes.reduce((a, c) => a + c.units.reduce((b, u) => b + (u.count || 0), 0), 0);
-    summary = `단지 ${s.complexes.length}곳 · 이번 모집 ${total.toLocaleString("ko-KR")}세대`;
-    const hasUnitRent = s.complexes.some((c) => c.units.some((u) => u.deposit || u.rent));
-    for (const c of s.complexes) {
+    // 수급자·고령자(주거약자) 대상은 보지 않는다: 계층에서 빼고, 그 계층만 대상인 주택형은 통째로 뺀다
+    const complexes = s.complexes.map((c) => ({
+      ...c,
+      units: c.units.map((u) => ({ ...u, groups: u.groups.filter((g) => !HIDDEN_GROUPS.includes(g)) }))
+        .filter((u) => u.groups.length),
+    })).filter((c) => c.units.length);
+    const total = complexes.reduce((a, c) => a + c.units.reduce((b, u) => b + (u.count || 0), 0), 0);
+    summary = `단지 ${complexes.length}곳` + (total ? ` · 이번 모집 ${total.toLocaleString("ko-KR")}세대` : "");
+    const hasUnitRent = complexes.some((c) => c.units.some((u) => u.deposit || u.rent));
+    // 비어 있는 열(주택형 없음, 대상이 모두 '일반')은 숨겨 표를 좁게
+    const showType = complexes.some((c) => c.units.some((u) => u.type));
+    const showGroup = complexes.some((c) => c.units.some((u) => u.groups.join() !== "일반"));
+    for (const c of complexes) {
       const byGroup = {};
       for (const u of c.units) { const g = u.groups.join("·"); byGroup[g] = (byGroup[g] || 0) + (u.count || 0); }
       body += `<div class="cx">
         <div class="cx-head"><b>${esc(c.name)}</b>${rentFor(c.name)}</div>
         <div class="grp">${Object.entries(byGroup).map(([g, v]) => `<span class="gchip">${esc(g)} <b>${v}</b></span>`).join("")}</div>
-        <table class="mini"><tr><th>주택형</th><th>대상</th><th>전용면적</th><th class="num">모집</th>${hasUnitRent ? "<th>보증금·월세</th>" : ""}</tr>
-        ${c.units.map((u) => `<tr><td>${esc(u.type)}</td><td>${esc(u.groups.join("·"))}</td>
+        <table class="mini"><tr>${showType ? "<th>주택형</th>" : ""}${showGroup ? "<th>대상</th>" : ""}<th>전용면적</th><th class="num">모집</th>${hasUnitRent ? `<th>보증금 / 월세${s.rentBasis ? ` <small>(${esc(s.rentBasis)})</small>` : ""}</th>` : ""}</tr>
+        ${c.units.map((u) => `<tr>${showType ? `<td>${esc(u.type || "-")}</td>` : ""}${showGroup ? `<td>${esc(u.groups.join("·"))}</td>` : ""}
           <td>${u.area ? `${u.area}㎡ <small>(${(u.area / 3.3058).toFixed(1)}평)</small>` : "-"}</td>
-          <td class="num">${u.count ?? "-"}</td>${hasUnitRent ? `<td>${rentText(u) || "공고문 참조"}</td>` : ""}</tr>`).join("")}
+          <td class="num">${u.count ?? "-"}</td>${hasUnitRent ? `<td class="nowrap">${u.deposit || u.rent ? `${man(u.deposit) || "-"} / 월 ${man(u.rent) || "-"}` : "공고문 참조"}</td>` : ""}</tr>`).join("")}
         </table></div>`;
     }
   } else if (s?.kind === "areas") {
@@ -247,7 +258,8 @@ function supplyFold(n) {
       <table class="mini">${rest.map((r) => `<tr><td>${esc(r.complex)}</td><td>${rentText(r)}</td>
         <td class="num">${r.units ? r.units + "세대" : ""}</td></tr>`).join("")}</table></div>`;
   }
-  const note = rents.length ? "보증금·월세는 마이홈 기준 단지 대표값이며 주택형·계층별로 다릅니다. 정확한 금액은 공고문에서 확인하세요."
+  const note = s?.rentBasis ? `보증금·월세는 공고문 PDF의 ${s.rentBasis} 기준 금액입니다. 신청 전 공고문에서 다시 확인하세요.`
+    : rents.length ? "보증금·월세는 마이홈 기준 단지 대표값이며 주택형·계층별로 다릅니다. 정확한 금액은 공고문에서 확인하세요."
     : "보증금·월세는 공고문에서 확인하세요.";
   return `<details class="fold supply"><summary>공급 정보 · ${summary}</summary>${body}<p class="small muted">${note}</p></details>`;
 }

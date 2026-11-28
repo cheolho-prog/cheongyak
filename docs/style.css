@@ -166,6 +166,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.mini { font-size: 12.5px; margin-top: 4px; }
 table.mini th { color: var(--muted); font-weight: 500; }
 table.mini td, table.mini th { padding: 4px 3px; }
+table.mini .nowrap { white-space: nowrap; }
 
 /* 내 조건 입력 진행도 */
 .progress-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
