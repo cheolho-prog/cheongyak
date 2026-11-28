@@ -1,0 +1,209 @@
+"""청약 공고 수집 → docs/data/notices.json 저장 → 새 공고·마감 임박 푸시.
+
+사용법:
+  python collector/collect.py            수집, 저장, 푸시 (GitHub Actions에서 실행)
+  python collector/collect.py --probe    각 API의 실제 응답 첫 항목을 출력 (키 확인·필드 점검용)
+  python collector/collect.py --no-push  수집과 저장만
+
+환경 변수:
+  DATA_GO_KR_KEY       공공데이터포털 일반 인증키 (필수)
+  VAPID_PRIVATE_KEY    푸시 서명 키 (tools/gen_vapid.py로 생성)
+  VAPID_SUBJECT        푸시 발신자 식별 (예: https://아이디.github.io)
+  PUSH_SUBSCRIPTIONS   앱 '알림' 탭에서 복사한 구독 정보 (JSON 배열)
+  PROFILE_JSON         앱 '알림' 탭에서 복사한 내 조건 (선택, 있으면 소득 초과 공고는 알리지 않음)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from rules import judge, load_rules, match_rule  # noqa: E402
+from sources import SOURCES  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT / "docs" / "data" / "notices.json"
+KST = dt.timezone(dt.timedelta(hours=9))
+
+
+def app_url() -> str:
+    return os.environ.get("APP_URL", "").rstrip("/") + "/" if os.environ.get("APP_URL") else "./"
+
+
+def keep(notice: dict, today: dt.date) -> bool:
+    """접수가 끝나지 않았거나, 마감일을 모르면 공고 후 45일 이내인 것만 남긴다."""
+    end = notice.get("applyEnd")
+    if end:
+        return dt.date.fromisoformat(end) >= today
+    nd = notice.get("noticeDate")
+    return bool(nd) and dt.date.fromisoformat(nd) >= today - dt.timedelta(days=45)
+
+
+OTHER_REGIONS = ("부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "충청", "전북", "전남", "전라",
+                 "경북", "경남", "경상", "제주", "인천")
+NON_HOUSING = ("어린이집", "운영예정자", "상가", "점포", "사무실")
+
+
+def relevant_notice(n: dict) -> bool:
+    """서울·경기 주택 공고만. '전국'으로 표시돼도 제목에 다른 지역이 있으면 뺀다."""
+    if any(w in n["title"] for w in NON_HOUSING):
+        return False
+    if n["region"] == "전국":
+        return not any(r in n["title"] for r in OTHER_REGIONS)
+    return True
+
+
+def base_title(title: str) -> str:
+    return re.sub(r"\s+", "", re.sub(r"\[?정정\s*공고\]?", "", title))
+
+
+def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
+    rules = load_rules()
+    notices: dict[str, dict] = {}
+    report: dict[str, str] = {}
+    for name, fetch in SOURCES.items():
+        try:
+            items = fetch(key, today)
+            report[name] = f"ok {len(items)}건"
+        except Exception as exc:  # 한 출처가 실패해도 나머지는 계속
+            report[name] = f"실패: {exc}"
+            print(f"[{name}] 실패: {exc}")
+            continue
+        for n in items:
+            # 마이홈에는 LH 공고도 들어 있다. 같은 LH 공고면 합치고, 마이홈의 접수 일정으로 채운다.
+            pan = re.search(r"panId=(\w+)", n.get("url", ""))
+            lh = notices.get(f"LH-{pan.group(1)}") if pan and n["source"] == "마이홈" else None
+            if lh:
+                for field in ("applyStart", "applyEnd", "winnerDate"):
+                    lh[field] = n.get(field) or lh.get(field)
+                if len(n.get("address", "")) > len(lh.get("address", "")):
+                    lh["address"] = n["address"]
+                continue
+            if not keep(n, today):
+                continue
+            n["rule"] = match_rule(n, rules)
+            notices.setdefault(n["id"], n)
+    notices = {k: n for k, n in notices.items() if keep(n, today) and relevant_notice(n)}
+    # 같은 공고의 원본·정정본이 여러 개면 가장 최근 정정본 하나만 남긴다
+    best: dict[tuple, dict] = {}
+    for n in notices.values():
+        k = (n["source"], base_title(n["title"]))
+        rank = ("정정" in n["title"], n.get("noticeDate") or "", n["id"])
+        if k not in best or rank > best[k][0]:
+            best[k] = (rank, n)
+    notices = {n["id"]: n for _, n in best.values()}
+    ordered = sorted(notices.values(), key=lambda n: (n.get("applyEnd") or n.get("noticeDate") or "9999"))
+    return ordered, report
+
+
+def load_previous() -> dict:
+    if DATA_PATH.exists():
+        try:
+            return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+        except ValueError:
+            pass
+    return {}
+
+
+def notify(notices: list[dict], previous: dict, now: dt.datetime) -> None:
+    from push import send_all
+
+    rules = load_rules()
+    profile = None
+    if os.environ.get("PROFILE_JSON", "").strip():
+        try:
+            profile = json.loads(os.environ["PROFILE_JSON"])
+        except ValueError:
+            print("PROFILE_JSON 형식 오류 - 프로필 없이 진행")
+    wanted_kinds = set((profile or {}).get("kinds") or ["임대", "분양"])
+    wanted_regions = set((profile or {}).get("regions") or ["서울", "경기"]) | {"전국"}
+
+    def relevant(n):
+        return (n["kind"] in wanted_kinds or n["kind"] == "기타") and n["region"] in wanted_regions \
+            and judge(n, profile, rules) != "over"
+
+    label = {"free": "소득무관", "ok": "신청가능", "check": "확인필요"}
+    url = app_url()
+
+    # 1) 새 공고
+    if previous.get("notices") is not None:  # 첫 실행에는 전부 '새 공고'라 알리지 않는다
+        old_ids = {n["id"] for n in previous["notices"]}
+        new = [n for n in notices if n["id"] not in old_ids and relevant(n)]
+        if new:
+            lines = [f"[{label[judge(n, profile, rules)]}] {n['region']} {n['title']}" for n in new[:4]]
+            if len(new) > 4:
+                lines.append(f"외 {len(new) - 4}건")
+            send_all(f"새 청약 공고 {len(new)}건", "\n".join(lines), url, "new-" + now.strftime("%Y%m%d%H"))
+            print(f"새 공고 알림: {len(new)}건")
+
+    # 2) 일정 알림 (오전 실행에서만): 오늘 접수 시작, 내일 마감
+    if now.hour < 12:
+        today = now.date()
+        tomorrow = today + dt.timedelta(days=1)
+        starts = [n for n in notices if n.get("applyStart") == today.isoformat() and relevant(n)]
+        ends = [n for n in notices if n.get("applyEnd") == tomorrow.isoformat() and relevant(n)]
+        if starts or ends:
+            lines = [f"오늘 접수 시작: {n['title']}" for n in starts[:3]]
+            lines += [f"내일 접수 마감: {n['title']}" for n in ends[:3]]
+            send_all("청약 일정 알림", "\n".join(lines), url, "due-" + today.isoformat())
+            print(f"일정 알림: 시작 {len(starts)}건, 마감 {len(ends)}건")
+
+
+def probe(key: str, today: dt.date) -> None:
+    for name, fetch in SOURCES.items():
+        log: list = []
+        items: list[dict] = []
+        print(f"\n===== {name} =====")
+        try:
+            items = fetch(key, today, raw_log=log)
+            print(f"서울·경기 공고 {len(items)}건")
+        except Exception as exc:
+            print(f"실패: {exc}")
+        for label, sample in log:
+            text = json.dumps(sample, ensure_ascii=False, indent=1)
+            print(f"--- {label} 응답 첫 항목 ---\n{text[:1500]}")
+        if items:
+            print("--- 변환 결과 예시 ---")
+            print(json.dumps(items[0], ensure_ascii=False, indent=1))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--probe", action="store_true")
+    parser.add_argument("--no-push", action="store_true")
+    args = parser.parse_args()
+
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if not key:
+        print("DATA_GO_KR_KEY 환경 변수가 없습니다. 공공데이터포털 인증키를 넣어 주세요.")
+        return 1
+    now = dt.datetime.now(KST)
+    if args.probe:
+        probe(key, now.date())
+        return 0
+
+    previous = load_previous()
+    notices, report = collect(key, now.date())
+    if not notices and previous.get("notices"):
+        print("수집 결과가 0건이라 기존 데이터를 유지합니다.", report)
+        return 1
+    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    DATA_PATH.write_text(json.dumps({
+        "updatedAt": now.isoformat(timespec="minutes"),
+        "sources": report,
+        "notices": notices,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"저장: {len(notices)}건 {report}")
+    if not args.no_push:
+        notify(notices, previous, now)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>청약 알리미</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="청약 알리미">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>청약 알리미</h1>
+    <p id="updated" class="muted">불러오는 중…</p>
+  </header>
+
+  <main>
+    <!-- 공고 목록 -->
+    <section id="view-list" class="view active">
+      <div class="filters">
+        <div class="chips" id="f-status"></div>
+        <div class="chips" id="f-kind"></div>
+        <div class="chips" id="f-region"></div>
+      </div>
+      <p id="list-count" class="muted small"></p>
+      <div id="list"></div>
+    </section>
+
+    <!-- 일정 -->
+    <section id="view-cal" class="view">
+      <p class="muted small">목록 탭의 필터가 그대로 적용됩니다. 오늘 이후 일정만 보입니다.</p>
+      <div id="cal"></div>
+    </section>
+
+    <!-- 내 조건 -->
+    <section id="view-profile" class="view">
+      <form id="profile-form" class="card form">
+        <label>가구원 수
+          <select name="householdSize">
+            <option value="1">1명</option><option value="2">2명</option><option value="3">3명</option>
+            <option value="4">4명</option><option value="5">5명</option><option value="6">6명</option>
+            <option value="7">7명</option><option value="8">8명 이상</option>
+          </select>
+        </label>
+        <label>가구 월평균소득 (세전, 만원)
+          <input name="monthlyIncomeMan" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 350">
+        </label>
+        <label class="check"><input type="checkbox" name="dualIncome"> 맞벌이</label>
+        <fieldset>
+          <legend>관심 유형</legend>
+          <label class="check"><input type="checkbox" name="kind" value="임대"> 임대</label>
+          <label class="check"><input type="checkbox" name="kind" value="분양"> 분양</label>
+        </fieldset>
+        <fieldset>
+          <legend>관심 지역</legend>
+          <label class="check"><input type="checkbox" name="region" value="서울"> 서울</label>
+          <label class="check"><input type="checkbox" name="region" value="경기"> 경기</label>
+        </fieldset>
+        <button type="submit" class="btn primary">저장</button>
+        <p class="muted small">입력한 정보는 이 휴대폰에만 저장되고 어디에도 전송되지 않습니다.</p>
+      </form>
+      <div class="card">
+        <h2>내 가구 소득 기준선</h2>
+        <div id="thresholds"></div>
+        <p id="table-label" class="muted small"></p>
+      </div>
+    </section>
+
+    <!-- 알림 -->
+    <section id="view-push" class="view">
+      <div class="card" id="install-hint" hidden>
+        <h2>먼저 홈 화면에 추가하세요</h2>
+        <p>아이폰은 홈 화면에 추가한 앱에서만 알림을 받을 수 있습니다.</p>
+        <ol>
+          <li>Safari 아래쪽 <b>공유</b> 버튼을 누릅니다.</li>
+          <li><b>홈 화면에 추가</b>를 누릅니다.</li>
+          <li>홈 화면의 <b>청약 알리미</b> 아이콘으로 다시 열어 이 탭으로 옵니다.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>푸시 알림</h2>
+        <p id="push-state" class="muted">확인 중…</p>
+        <button id="btn-subscribe" class="btn primary">알림 켜기</button>
+        <button id="btn-test" class="btn">테스트 알림</button>
+      </div>
+      <div class="card" id="sub-box" hidden>
+        <h2>GitHub에 등록할 값</h2>
+        <p class="small">아래 두 값을 GitHub 저장소 <b>Settings → Secrets and variables → Actions</b>에 붙여 넣으세요.</p>
+        <h3>PUSH_SUBSCRIPTIONS</h3>
+        <textarea id="sub-json" readonly rows="5"></textarea>
+        <button class="btn copy" data-target="sub-json">복사</button>
+        <h3>PROFILE_JSON <span class="muted small">(선택: 소득 초과 공고는 알리지 않음)</span></h3>
+        <textarea id="profile-json" readonly rows="3"></textarea>
+        <button class="btn copy" data-target="profile-json">복사</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="list" class="active">공고</button>
+    <button data-view="cal">일정</button>
+    <button data-view="profile">내 조건</button>
+    <button data-view="push">알림</button>
+  </nav>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
