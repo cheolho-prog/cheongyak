@@ -12,6 +12,8 @@ GitHub Actions (매일 08:00, 18:00 KST)
   └ collector/collect.py
       ├ sources.py   LH 임대공고 · 청약홈 민간임대 · 마이홈 공공주택 모집공고 API 수집
       │              (서울·경기 임대만, 마이홈과 겹치는 LH 공고는 합치고 정정공고는 최신본만)
+      │              LH 공고는 공급정보 API로 단지·주택형(대상 계층)·전용면적·모집 세대수,
+      │              마이홈은 단지별 대표 보증금·월세를 붙임 (카드의 '공급 정보' 토글)
       ├ rules.py     내 조건(PROFILE_JSON)으로 자격 판정
       ├ push.py      새 공고 / 오늘 접수 시작 / 내일 마감 → 아이폰 푸시
       └ → docs/data/notices.json 저장

@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rules import judge, load_rules  # noqa: E402
-from sources import SOURCES  # noqa: E402
+from sources import SOURCES, fetch_lh_supply  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "docs" / "data" / "notices.json"
@@ -85,6 +85,8 @@ def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
                     lh[field] = n.get(field) or lh.get(field)
                 if len(n.get("address", "")) > len(lh.get("address", "")):
                     lh["address"] = n["address"]
+                if n.get("rents"):
+                    lh["rents"] = n["rents"]
                 continue
             if not keep(n, today):
                 continue
@@ -98,6 +100,20 @@ def collect(key: str, today: dt.date) -> tuple[list[dict], dict]:
         if k not in best or rank > best[k][0]:
             best[k] = (rank, n)
     notices = {n["id"]: n for _, n in best.values()}
+    # LH 공고는 단지·주택형별 공급 정보를 붙인다 (실패해도 공고는 그대로 둔다)
+    for n in notices.values():
+        codes = n.pop("lhCodes", None)
+        if not codes:
+            continue
+        try:
+            supply = fetch_lh_supply(key, codes)
+            if supply:
+                n["supply"] = supply
+        except Exception as exc:
+            print(f"[LH 공급정보] {n['title'][:30]} 실패: {exc}")
+    for n in notices.values():
+        if not n.get("rents"):
+            n.pop("rents", None)
     ordered = sorted(notices.values(), key=lambda n: (n.get("applyEnd") or n.get("noticeDate") or "9999"))
     return ordered, report
 

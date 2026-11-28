@@ -186,6 +186,72 @@ function reasonList(reasons) {
   return `<ul class="reasons">${sorted.map(([k, t]) => `<li class="r-${k}">${icon[k]} ${esc(t)}</li>`).join("")}</ul>`;
 }
 
+// ---------- 공급 정보 (단지·주택형별 모집인원, 보증금·월세) ----------
+const man = (v) => {
+  if (!v) return "";
+  const m = v / 10000;
+  return (m >= 100 ? Math.round(m).toLocaleString("ko-KR") : m.toFixed(1).replace(/\.0$/, "")) + "만";
+};
+// 단지 이름 맞추기: 공급정보(LH)와 마이홈의 표기가 달라서 '지명 + 첫 숫자'로 비교한다
+// 예) "LH수서1" ↔ "수서역세권 A1BL 행복주택", "수원당수 1단지(A-1BL)" ↔ "수원당수 A-1블록 행복주택"
+function cxParts(s) {
+  const t = String(s || "").replace(/^LH/, "");
+  return { place: (t.match(/[가-힣]+/) || [""])[0], num: (t.match(/\d+/) || [null])[0] };
+}
+function sameComplex(a, b) {
+  const x = cxParts(a), y = cxParts(b);
+  const [short, long] = x.place.length <= y.place.length ? [x.place, y.place] : [y.place, x.place];
+  return short.length >= 2 && long.startsWith(short) && x.num === y.num;
+}
+const rentText = (r) => [r.deposit && `보증금 ${man(r.deposit)}`, r.rent && `월 ${man(r.rent)}`].filter(Boolean).join(" · ");
+
+function supplyFold(n) {
+  const s = n.supply, rents = n.rents || [];
+  if (!s && !rents.length) return "";
+  const used = new Set();
+  const rentFor = (name) => {
+    const i = rents.findIndex((x, j) => !used.has(j) && sameComplex(name, x.complex));
+    if (i < 0) return "";
+    used.add(i);
+    return `<span class="rent">${rentText(rents[i])} <small>(대표)</small></span>`;
+  };
+  let body = "", summary = "";
+
+  if (s?.kind === "units") {
+    const total = s.complexes.reduce((a, c) => a + c.units.reduce((b, u) => b + (u.count || 0), 0), 0);
+    summary = `단지 ${s.complexes.length}곳 · 이번 모집 ${total.toLocaleString("ko-KR")}세대`;
+    const hasUnitRent = s.complexes.some((c) => c.units.some((u) => u.deposit || u.rent));
+    for (const c of s.complexes) {
+      const byGroup = {};
+      for (const u of c.units) { const g = u.groups.join("·"); byGroup[g] = (byGroup[g] || 0) + (u.count || 0); }
+      body += `<div class="cx">
+        <div class="cx-head"><b>${esc(c.name)}</b>${rentFor(c.name)}</div>
+        <div class="grp">${Object.entries(byGroup).map(([g, v]) => `<span class="gchip">${esc(g)} <b>${v}</b></span>`).join("")}</div>
+        <table class="mini"><tr><th>주택형</th><th>대상</th><th>전용면적</th><th class="num">모집</th>${hasUnitRent ? "<th>보증금·월세</th>" : ""}</tr>
+        ${c.units.map((u) => `<tr><td>${esc(u.type)}</td><td>${esc(u.groups.join("·"))}</td>
+          <td>${u.area ? `${u.area}㎡ <small>(${(u.area / 3.3058).toFixed(1)}평)</small>` : "-"}</td>
+          <td class="num">${u.count ?? "-"}</td>${hasUnitRent ? `<td>${rentText(u) || "공고문 참조"}</td>` : ""}</tr>`).join("")}
+        </table></div>`;
+    }
+  } else if (s?.kind === "areas") {
+    const homes = s.rows.reduce((a, r) => a + (r.homes || 0), 0), people = s.rows.reduce((a, r) => a + (r.applicants || 0), 0);
+    summary = `지역 ${s.rows.length}곳 · 공급 ${homes}호 · 모집 ${people}명`;
+    body += `<table class="mini"><tr><th>지역</th><th class="num">공급호수</th><th class="num">모집인원</th></tr>
+      ${s.rows.map((r) => `<tr><td>${esc(r.area)}</td><td class="num">${r.homes ?? "-"}</td><td class="num">${r.applicants ?? "-"}</td></tr>`).join("")}</table>`;
+  }
+
+  const rest = rents.filter((_, i) => !used.has(i));
+  if (rest.length) {
+    if (!summary) summary = `단지 ${rest.length}곳`;
+    body += `<div class="cx"><div class="small muted">단지별 대표 보증금·월세</div>
+      <table class="mini">${rest.map((r) => `<tr><td>${esc(r.complex)}</td><td>${rentText(r)}</td>
+        <td class="num">${r.units ? r.units + "세대" : ""}</td></tr>`).join("")}</table></div>`;
+  }
+  const note = rents.length ? "보증금·월세는 마이홈 기준 단지 대표값이며 주택형·계층별로 다릅니다. 정확한 금액은 공고문에서 확인하세요."
+    : "보증금·월세는 공고문에서 확인하세요.";
+  return `<details class="fold supply"><summary>공급 정보 · ${summary}</summary>${body}<p class="small muted">${note}</p></details>`;
+}
+
 function noticeCard(n) {
   const st = STATUS[n._st];
   const target = n.applyStart && dday(n.applyStart) > 0 ? n.applyStart : n.applyEnd;
@@ -210,6 +276,7 @@ function noticeCard(n) {
     <h2>${esc(n.title)}</h2>
     ${rows.length ? `<dl class="dates">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
     ${reasonList(n._reasons)}
+    ${supplyFold(n)}
     <details class="fold note">
       <summary>유형 설명·위치</summary>
       <p>${esc(n.type)}${n.address ? " · " + esc(n.address) : ""}${n.status ? " · " + esc(n.status) : ""}</p>

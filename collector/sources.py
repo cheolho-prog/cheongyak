@@ -198,15 +198,22 @@ def fetch_applyhome(key: str, today: dt.date, raw_log: list | None = None) -> li
 
 
 # ---------- 마이홈포털 공공주택 모집공고 (국토교통부) ----------
-# 주의: 이 API의 엔드포인트·필드명은 공식 명세로 확인하지 못했습니다.
-# `python collector/collect.py --probe`로 실제 응답을 보고 필요하면 아래 값을 고치세요.
+# 한 공고가 단지마다 한 줄씩 온다 (houseSn). 공고 하나로 묶고, 단지별 대표 보증금·월세는 rents에 모은다.
 
 MYHOME_URL = "https://apis.data.go.kr/1613000/HWSPR02/rsdtRcritNtcList"
 MYHOME_BRTC = {"11": "서울", "41": "경기"}
 
 
+def _myhome_rent(it: dict) -> dict | None:
+    deposit, rent = _int(it.get("rentGtn")), _int(it.get("mtRntchrg"))
+    if not deposit and not rent:
+        return None
+    return {"complex": it.get("hsmpNm") or it.get("signguNm") or "", "deposit": deposit, "rent": rent,
+            "units": _int(it.get("sumSuplyCo"))}
+
+
 def fetch_myhome(key: str, today: dt.date, raw_log: list | None = None) -> list[dict]:
-    out: list[dict] = []
+    by_id: dict[str, dict] = {}
     begin = (today - dt.timedelta(days=60)).strftime("%Y%m")
     end = (today + dt.timedelta(days=31)).strftime("%Y%m")
     errors: list[str] = []
@@ -229,9 +236,15 @@ def fetch_myhome(key: str, today: dt.date, raw_log: list | None = None) -> list[
         if raw_log is not None:
             raw_log.append(("마이홈 " + region, data if not items else items[:1]))
         for it in items:
+            nid = f"MH-{it.get('pblancId') or it.get('pblancNm')}"
+            rent = _myhome_rent(it)
+            if nid in by_id:  # 같은 공고의 다른 단지
+                if rent:
+                    by_id[nid]["rents"].append(rent)
+                continue
             type_text = " ".join(x for x in (it.get("suplyTyNm"), it.get("houseTyNm")) if x)
-            out.append({
-                "id": f"MH-{it.get('pblancId') or it.get('pblancNm')}",
+            by_id[nid] = {
+                "id": nid,
                 "source": "마이홈",
                 "agency": it.get("suplyInsttNm") or "",
                 "title": (it.get("pblancNm") or "").strip(),
@@ -245,12 +258,60 @@ def fetch_myhome(key: str, today: dt.date, raw_log: list | None = None) -> list[
                 "winnerDate": _date(it.get("przwnerPresnatnDe")),
                 "status": it.get("sttusNm") or "",
                 "url": it.get("url") or it.get("pcUrl") or "https://www.myhome.go.kr",
-            })
+                "rents": [rent] if rent else [],
+            }
     if errors and len(errors) == len(MYHOME_BRTC):
         raise RuntimeError("; ".join(errors))
     for e in errors:
         print(f"[마이홈] 일부 실패 - {e}")
-    return out
+    return list(by_id.values())
+
+
+# ---------- LH 분양임대공고별 공급정보 (data.go.kr/data/15056765) ----------
+# 공공임대: 단지 · 주택형(괄호 안에 대상 계층) · 전용면적 · 이번 공급 세대수 · 보증금/월세(대부분 '공고문 참조')
+# 매입임대: 시·군·구별 공급호수 · 모집인원
+
+LH_SUPPLY_URL = "https://apis.data.go.kr/B552555/lhLeaseNoticeSplInfo1/getLeaseNoticeSplInfo1"
+GROUP_WORDS = [("대학생", "대학생"), ("청년", "청년"), ("신혼", "신혼부부"), ("한부모", "한부모"), ("고령", "고령자"),
+               ("주거약자", "주거약자"), ("수급", "수급자"), ("다자녀", "다자녀"), ("신생아", "신생아")]
+
+
+def _int(v) -> int | None:
+    digits = re.sub(r"[^\d]", "", str(v or ""))
+    return int(digits) if digits else None
+
+
+def _groups(unit_type: str) -> list[str]:
+    """'36B(청년, 신혼부부·한부모가족)' → ['청년', '신혼부부', '한부모']. 괄호가 없으면 ['일반']."""
+    inside = " ".join(re.findall(r"\(([^)]*)\)", unit_type))
+    found = [label for word, label in GROUP_WORDS if word in inside]
+    return found or ["일반"]
+
+
+def fetch_lh_supply(key: str, codes: dict) -> dict | None:
+    params = {"serviceKey": _norm_key(key), **{k: v for k, v in codes.items() if v}}
+    data = _get_json(LH_SUPPLY_URL, params)
+    rows = [r for part in data if isinstance(part, dict) for r in part.get("dsList01", [])] if isinstance(data, list) else []
+    if not rows:
+        return None
+    if "SBD_LGO_NM" in rows[0]:  # 공공임대: 단지별 주택형
+        complexes: dict[str, list] = {}
+        for r in rows:
+            area = float(r["DDO_AR"]) if re.fullmatch(r"[\d.]+", str(r.get("DDO_AR") or "")) else None
+            complexes.setdefault(r.get("SBD_LGO_NM") or "", []).append({
+                "type": re.sub(r"\(.*", "", r.get("HTY_NNA") or "").strip(),
+                "groups": _groups(r.get("HTY_NNA") or ""),
+                "area": area,
+                "count": _int(r.get("NOW_HSH_CNT")),
+                "deposit": _int(r.get("LS_GMY")),
+                "rent": _int(r.get("RFE")),
+            })
+        return {"kind": "units", "complexes": [{"name": k, "units": v} for k, v in complexes.items()]}
+    if "QUP_CNT" in rows[0]:  # 매입임대: 지역별
+        return {"kind": "areas", "rows": [{"area": r.get("DNG_HS_ADR") or r.get("SGG_NM") or "",
+                                           "homes": _int(r.get("LTR_SPL_RMNO")), "applicants": _int(r.get("QUP_CNT"))}
+                                          for r in rows]}
+    return None
 
 
 SOURCES = {
