@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T09:35+09:00",
+ "updatedAt": "2026-12-02T20:09+09:00",
  "sources": {
   "LH": "ok 44건",
   "청약홈": "ok 1건",
@@ -19,7 +19,7 @@
    "applyStart": "2026-11-30",
    "applyEnd": "2026-12-02",
    "winnerDate": "2026-12-04",
-   "status": "접수중",
+   "status": "접수마감",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021149&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "rents": [
     {
@@ -430,7 +430,7 @@
    "applyStart": "2026-12-02",
    "applyEnd": "2026-12-04",
    "winnerDate": "2026-12-18",
-   "status": "접수중",
+   "status": "접수마감",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021124&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
    "rents": [
     {
