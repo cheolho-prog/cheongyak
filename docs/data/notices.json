@@ -1,232 +1,11 @@
 {
- "updatedAt": "2026-12-01T20:13+09:00",
+ "updatedAt": "2026-12-02T09:35+09:00",
  "sources": {
-  "LH": "ok 47건",
+  "LH": "ok 44건",
   "청약홈": "ok 1건",
-  "마이홈": "ok 18건"
+  "마이홈": "ok 16건"
  },
  "notices": [
-  {
-   "id": "LH-2015122300021131",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[정정공고]서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-   "kind": "임대",
-   "type": "임대주택 행복주택",
-   "region": "서울",
-   "address": "서울특별시 송파구 백제고분로32길 40-5 ",
-   "noticeDate": "2026-11-23",
-   "applyStart": "2026-11-30",
-   "applyEnd": "2026-12-01",
-   "winnerDate": "2027-03-26",
-   "status": "접수마감",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021131&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "rents": [
-    {
-     "complex": "서울삼전",
-     "deposit": 84400000,
-     "rent": 351660,
-     "units": 20
-    },
-    {
-     "complex": "강동천호",
-     "deposit": 102340000,
-     "rent": 383770,
-     "units": 10
-    },
-    {
-     "complex": "LH수서1",
-     "deposit": 49300000,
-     "rent": 172550,
-     "units": 170
-    },
-    {
-     "complex": "LH수서2",
-     "deposit": 49300000,
-     "rent": 172550,
-     "units": 190
-    }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "강동천호 행복주택",
-      "units": [
-       {
-        "type": "36B",
-        "groups": [
-         "청년",
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 36.33,
-        "count": 10,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "수서역세권 A1BL 행복주택",
-      "units": [
-       {
-        "type": "14A",
-        "groups": [
-         "대학생",
-         "청년"
-        ],
-        "area": 14.69,
-        "count": 100,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26A",
-        "groups": [
-         "수급자"
-        ],
-        "area": 26.54,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36A,B",
-        "groups": [
-         "청년",
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 36.6,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "44A",
-        "groups": [
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 44.89,
-        "count": 10,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "수서역세권 A2BL 행복주택",
-      "units": [
-       {
-        "type": "14A",
-        "groups": [
-         "대학생",
-         "청년"
-        ],
-        "area": 14.69,
-        "count": 50,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26A",
-        "groups": [
-         "청년"
-        ],
-        "area": 26.54,
-        "count": 10,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26B",
-        "groups": [
-         "고령자",
-         "주거약자"
-        ],
-        "area": 26.54,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36A",
-        "groups": [
-         "청년",
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 36.84,
-        "count": 70,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36B",
-        "groups": [
-         "청년",
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 36.6,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "44A",
-        "groups": [
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 44.89,
-        "count": 5,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "44C",
-        "groups": [
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 44.66,
-        "count": 5,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "서울삼전 행복주택",
-      "units": [
-       {
-        "type": "26형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 26.21,
-        "count": 10,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "41형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 41.39,
-        "count": 10,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
-  },
   {
    "id": "LH-2015122300021149",
    "source": "LH",
@@ -651,7 +430,7 @@
    "applyStart": "2026-12-02",
    "applyEnd": "2026-12-04",
    "winnerDate": "2026-12-18",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021124&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
    "rents": [
     {
@@ -1046,22 +825,6 @@
    }
   },
   {
-   "id": "LH-2015122300021086",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 강동구",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "winnerDate": "2027-04-30",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
    "id": "LH-2015122300021105",
    "source": "LH",
    "agency": "LH",
@@ -1076,6 +839,22 @@
    "winnerDate": "2027-04-30",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH-2015122300021086",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 강서구",
+   "noticeDate": "2026-11-24",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2026-12-23",
+   "winnerDate": "2027-04-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "MH-21629",
