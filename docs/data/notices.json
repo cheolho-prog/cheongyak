@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-04T10:06+09:00",
+ "updatedAt": "2026-12-04T19:00+09:00",
  "sources": {
-  "LH": "ok 48건",
+  "LH": "ok 50건",
   "청약홈": "ok 1건",
-  "마이홈": "ok 9건"
+  "마이홈": "ok 15건"
  },
  "notices": [
   {
@@ -19,7 +19,7 @@
    "applyStart": "2026-12-03",
    "applyEnd": "2026-12-04",
    "winnerDate": "2026-12-22",
-   "status": "접수중",
+   "status": "접수마감",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021146&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "rents": [
     {
@@ -491,6 +491,30 @@
    }
   },
   {
+   "id": "LH-2015122300021161",
+   "source": "LH",
+   "agency": "LH",
+   "title": "하남풍산3단지 국민임대 예비입주자 모집",
+   "kind": "임대",
+   "type": "임대주택 국민임대",
+   "region": "경기",
+   "address": "경기도 하남시 덕풍동로 90 ",
+   "noticeDate": "2026-12-04",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2026-12-16",
+   "winnerDate": "2027-05-07",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021161&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+   "rents": [
+    {
+     "complex": "하남풍산3",
+     "deposit": 25688000,
+     "rent": 219760,
+     "units": 20
+    }
+   ]
+  },
+  {
    "id": "LH-2015122300021160",
    "source": "LH",
    "agency": "LH",
@@ -498,11 +522,11 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시",
+   "address": "서울특별시 송파구",
    "noticeDate": "2026-12-03",
-   "applyStart": null,
+   "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
-   "winnerDate": null,
+   "winnerDate": "2027-04-14",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
@@ -514,11 +538,11 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시",
+   "address": "서울특별시 서대문구",
    "noticeDate": "2026-12-03",
-   "applyStart": null,
+   "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
-   "winnerDate": null,
+   "winnerDate": "2027-02-26",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
@@ -625,11 +649,11 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시",
+   "address": "서울특별시 중랑구",
    "noticeDate": "2026-12-03",
-   "applyStart": null,
+   "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
-   "winnerDate": null,
+   "winnerDate": "2027-04-14",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
@@ -886,11 +910,11 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시",
+   "address": "서울특별시 강북구",
    "noticeDate": "2026-12-03",
-   "applyStart": null,
+   "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
-   "winnerDate": null,
+   "winnerDate": "2027-04-14",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
@@ -1160,20 +1184,90 @@
    }
   },
   {
-   "id": "LH-2015122300021086",
+   "id": "LH-2015122300021166",
    "source": "LH",
    "agency": "LH",
-   "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
+   "title": "[경기남부] 집주인 임대주택 예비입주자 모집공고",
    "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 강서구",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "winnerDate": "2027-04-30",
+   "type": "주거복지 집주인임대",
+   "region": "경기",
+   "address": "경기도 시흥시",
+   "noticeDate": "2026-12-04",
+   "applyStart": "2026-12-16",
+   "applyEnd": "2026-12-22",
+   "winnerDate": "2027-01-26",
    "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021166&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026",
+   "supply": {
+    "kind": "areas",
+    "rows": [
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 3
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 1
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 10
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 8
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 7
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 5
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 1
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 4
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 5
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 1
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 4
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 13
+     },
+     {
+      "area": "",
+      "homes": null,
+      "applicants": 4
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021105",
@@ -1183,13 +1277,29 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시 금천구",
+   "address": "서울특별시 은평구",
    "noticeDate": "2026-11-24",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-04-30",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH-2015122300021086",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 강동구",
+   "noticeDate": "2026-11-24",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2026-12-23",
+   "winnerDate": "2027-04-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "MH-21629",
