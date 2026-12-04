@@ -1,265 +1,11 @@
 {
- "updatedAt": "2026-12-04T19:00+09:00",
+ "updatedAt": "2026-12-05T08:50+09:00",
  "sources": {
   "LH": "ok 50건",
   "청약홈": "ok 1건",
-  "마이홈": "ok 15건"
+  "마이홈": "ok 11건"
  },
  "notices": [
-  {
-   "id": "LH-2015122300021146",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[정정공고]수원시지역 호매실21단지, 고등2단지 행복주택 입주자격완화[선계약 후검증] 입주자 모집(2026.11.23)",
-   "kind": "임대",
-   "type": "임대주택 행복주택",
-   "region": "경기",
-   "address": "경기도 수원시 권선구 호매실로 103 ",
-   "noticeDate": "2026-11-26",
-   "applyStart": "2026-12-03",
-   "applyEnd": "2026-12-04",
-   "winnerDate": "2026-12-22",
-   "status": "접수마감",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021146&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "rents": [
-    {
-     "complex": "수원호매실21단지",
-     "deposit": 69200000,
-     "rent": 322930,
-     "units": 23
-    },
-    {
-     "complex": "수원고등2단지",
-     "deposit": 65880000,
-     "rent": 323910,
-     "units": 28
-    }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "수원호매실21(A-7블록)단지 행복주택",
-      "units": [
-       {
-        "type": "36형",
-        "groups": [
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 36.38,
-        "count": 23,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "수원고등2(C1블록) 행복주택",
-      "units": [
-       {
-        "type": "36A형",
-        "groups": [
-         "신혼부부",
-         "한부모"
-        ],
-        "area": 36.63,
-        "count": 15,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36A형",
-        "groups": [
-         "청년"
-        ],
-        "area": 36.63,
-        "count": 13,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "LH-2015122300021124",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[선계약후검증]이천갈산3 국민임대주택 추가 모집",
-   "kind": "임대",
-   "type": "임대주택 국민임대",
-   "region": "경기",
-   "address": "경기도 이천시 영창로 315 ",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-02",
-   "applyEnd": "2026-12-04",
-   "winnerDate": "2026-12-18",
-   "status": "접수마감",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021124&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
-   "rents": [
-    {
-     "complex": "이천갈산3",
-     "deposit": 27508000,
-     "rent": 187910,
-     "units": 22
-    }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "이천갈산3",
-      "units": [
-       {
-        "type": "46",
-        "groups": [
-         "일반"
-        ],
-        "area": 46.9,
-        "count": 14,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "51",
-        "groups": [
-         "일반"
-        ],
-        "area": 51.93,
-        "count": 8,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "LH-2015122300021109",
-   "source": "LH",
-   "agency": "LH",
-   "title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
-   "kind": "임대",
-   "type": "임대주택 영구임대",
-   "region": "서울",
-   "address": "서울특별시 중랑구 양원역로 92 ",
-   "noticeDate": "2026-11-19",
-   "applyStart": "2026-11-30",
-   "applyEnd": "2026-12-04",
-   "winnerDate": "2027-03-25",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "supply": {
-    "kind": "units",
-    "rentBasis": "수급자 외",
-    "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69480894",
-    "parser": 3,
-    "complexes": [
-     {
-      "name": "양원S1",
-      "units": [
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.75,
-        "count": 14,
-        "deposit": 21490000,
-        "rent": 131990,
-        "depositRecipient": 3044000,
-        "rentRecipient": 60660
-       }
-      ]
-     },
-     {
-      "name": "대방",
-      "units": [
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.37,
-        "count": 30,
-        "deposit": 8292000,
-        "rent": 93290,
-        "depositRecipient": 2897000,
-        "rentRecipient": 57640
-       }
-      ]
-     },
-     {
-      "name": "금천독산13",
-      "units": [
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.37,
-        "count": 60,
-        "deposit": 6488000,
-        "rent": 89640,
-        "depositRecipient": 2801000,
-        "rentRecipient": 55750
-       },
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 31.32,
-        "count": 30,
-        "deposit": 7706000,
-        "rent": 106460,
-        "depositRecipient": 3328000,
-        "rentRecipient": 66210
-       },
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 36.54,
-        "count": 10,
-        "deposit": 8990000,
-        "rent": 155500,
-        "depositRecipient": 3883000,
-        "rentRecipient": 57110
-       },
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 37.08,
-        "count": null,
-        "deposit": 9122000,
-        "rent": 174050,
-        "depositRecipient": 3940000,
-        "rentRecipient": 67830
-       },
-       {
-        "type": "",
-        "groups": [
-         "일반"
-        ],
-        "area": 40.32,
-        "count": 15,
-        "deposit": 9920000,
-        "rent": 159810,
-        "depositRecipient": 4285000,
-        "rentRecipient": 54920
-       }
-      ]
-     }
-    ]
-   }
-  },
   {
    "id": "LH-2015122300021137",
    "source": "LH",
@@ -512,7 +258,27 @@
      "rent": 219760,
      "units": 20
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "하남풍산3 (A-3블럭) 국민임대주택",
+      "units": [
+       {
+        "type": "39.48",
+        "groups": [
+         "일반"
+        ],
+        "area": 39.48,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021160",
@@ -522,124 +288,13 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시 송파구",
+   "address": "서울특별시 금천구",
    "noticeDate": "2026-12-03",
    "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
    "winnerDate": "2027-04-14",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH-2015122300021163",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 서대문구",
-   "noticeDate": "2026-12-03",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-16",
-   "winnerDate": "2027-02-26",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "supply": {
-    "kind": "areas",
-    "rows": [
-     {
-      "area": "종로연지동(주함해븐타워)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "종로연지동(대보마로니에시티)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "종로연지동(대보마로니에시티)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "종로연지동(주함해븐타워)",
-      "homes": 8,
-      "applicants": 24
-     },
-     {
-      "area": "광진자양동(건대메이저캐슬)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "광진구의동(테라펠리스건대3차)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "동대문장안동(에스아이팰리스장안센텀)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문청량리동(에이플러스청량)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문청량리동(에이플러스청량)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "동대문휘경동(노블)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "동대문장안동(케이타워)",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "은평갈현동(리치스페이스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문대현동(엔트라리움)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문대현동(엔트라리움)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "강서화곡동(더에스에스타운)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "영등포당산동(신현빌5차)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강남역삼동(더플레이스역삼)",
-      "homes": 6,
-      "applicants": 18
-     },
-     {
-      "area": "송파송파동(소리아리)",
-      "homes": 1,
-      "applicants": 3
-     }
-    ]
-   }
   },
   {
    "id": "LH-2015122300021157",
@@ -910,7 +565,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시 강북구",
+   "address": "서울특별시 중랑구",
    "noticeDate": "2026-12-03",
    "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
@@ -1184,6 +839,117 @@
    }
   },
   {
+   "id": "LH-2015122300021163",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 동대문구",
+   "noticeDate": "2026-12-03",
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-16",
+   "winnerDate": "2027-02-26",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "supply": {
+    "kind": "areas",
+    "rows": [
+     {
+      "area": "종로연지동(주함해븐타워)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "종로연지동(대보마로니에시티)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "종로연지동(대보마로니에시티)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "종로연지동(주함해븐타워)",
+      "homes": 8,
+      "applicants": 24
+     },
+     {
+      "area": "광진자양동(건대메이저캐슬)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "광진구의동(테라펠리스건대3차)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "동대문장안동(에스아이팰리스장안센텀)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "동대문청량리동(에이플러스청량)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "동대문청량리동(에이플러스청량)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "동대문휘경동(노블)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "동대문장안동(케이타워)",
+      "homes": 4,
+      "applicants": 12
+     },
+     {
+      "area": "은평갈현동(리치스페이스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "서대문대현동(엔트라리움)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "서대문대현동(엔트라리움)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "강서화곡동(더에스에스타운)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "영등포당산동(신현빌5차)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강남역삼동(더플레이스역삼)",
+      "homes": 6,
+      "applicants": 18
+     },
+     {
+      "area": "송파송파동(소리아리)",
+      "homes": 1,
+      "applicants": 3
+     }
+    ]
+   }
+  },
+  {
    "id": "LH-2015122300021166",
    "source": "LH",
    "agency": "LH",
@@ -1191,7 +957,7 @@
    "kind": "임대",
    "type": "주거복지 집주인임대",
    "region": "경기",
-   "address": "경기도 시흥시",
+   "address": "경기도",
    "noticeDate": "2026-12-04",
    "applyStart": "2026-12-16",
    "applyEnd": "2026-12-22",
@@ -1293,7 +1059,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "서울",
-   "address": "서울특별시 강동구",
+   "address": "서울특별시 은평구",
    "noticeDate": "2026-11-24",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
