@@ -1,213 +1,11 @@
 {
- "updatedAt": "2026-12-03T20:16+09:00",
+ "updatedAt": "2026-12-04T10:06+09:00",
  "sources": {
-  "LH": "ok 47건",
+  "LH": "ok 48건",
   "청약홈": "ok 1건",
-  "마이홈": "ok 12건"
+  "마이홈": "ok 9건"
  },
  "notices": [
-  {
-   "id": "LH-2015122300021134",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[정정공고][경기북부] 2026년 3차 신혼·신생아 매입임대Ⅰ예비입주자 모집 공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "경기",
-   "address": "경기도 남양주시",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-01",
-   "applyEnd": "2026-12-03",
-   "winnerDate": "2027-02-26",
-   "status": "접수마감",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021134&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "supply": {
-    "kind": "areas",
-    "rows": [
-     {
-      "area": "의정부시",
-      "homes": 8,
-      "applicants": 24
-     },
-     {
-      "area": "고양시 덕양구",
-      "homes": 7,
-      "applicants": 21
-     },
-     {
-      "area": "고양시 일산동구 성석동",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "고양시 일산동구 풍동",
-      "homes": 46,
-      "applicants": 138
-     },
-     {
-      "area": "구리시",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "남양주시",
-      "homes": 6,
-      "applicants": 18
-     },
-     {
-      "area": "파주시 금촌동",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "파주시 아동동",
-      "homes": 36,
-      "applicants": 108
-     },
-     {
-      "area": "파주시 와동동",
-      "homes": 38,
-      "applicants": 114
-     },
-     {
-      "area": "김포시 감정동",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "김포시 고촌읍",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "김포시 북변동",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "김포시 사우동",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "김포시 양촌읍",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "양주시",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "가평군",
-      "homes": 1,
-      "applicants": 3
-     }
-    ]
-   }
-  },
-  {
-   "id": "LH-2015122300021074",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[경기북부] 2026년 3차 신혼·신생아 매입임대Ⅱ(전세형) 예비입주자 모집 공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "경기",
-   "address": "경기도 파주시",
-   "noticeDate": "2026-11-19",
-   "applyStart": "2026-12-01",
-   "applyEnd": "2026-12-03",
-   "winnerDate": "2027-02-26",
-   "status": "접수마감",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021074&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "supply": {
-    "kind": "areas",
-    "rows": [
-     {
-      "area": "의정부시",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "고양시 덕양구",
-      "homes": 9,
-      "applicants": 27
-     },
-     {
-      "area": "고양시 일산동구",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "구리시 갈매동",
-      "homes": 5,
-      "applicants": 15
-     },
-     {
-      "area": "구리시 인창동",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "남양주시 다산동",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "남양주시 평내동",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "파주시 와동동",
-      "homes": 5,
-      "applicants": 15
-     },
-     {
-      "area": "김포시 고촌읍",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "김포시 구래동-1",
-      "homes": 6,
-      "applicants": 18
-     },
-     {
-      "area": "김포시 구래동-2",
-      "homes": 5,
-      "applicants": 15
-     },
-     {
-      "area": "김포시 마산동",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "김포시 양촌읍",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "김포시 운양동-1",
-      "homes": 5,
-      "applicants": 15
-     },
-     {
-      "area": "김포시 운양동-2",
-      "homes": 8,
-      "applicants": 24
-     },
-     {
-      "area": "김포시 운양동-3",
-      "homes": 1,
-      "applicants": 3
-     }
-    ]
-   }
-  },
   {
    "id": "LH-2015122300021146",
    "source": "LH",
@@ -691,6 +489,22 @@
      }
     ]
    }
+  },
+  {
+   "id": "LH-2015122300021160",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-03",
+   "applyStart": null,
+   "applyEnd": "2026-12-16",
+   "winnerDate": null,
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH-2015122300021163",
