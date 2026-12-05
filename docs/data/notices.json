@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T08:50+09:00",
+ "updatedAt": "2026-12-05T18:45+09:00",
  "sources": {
   "LH": "ok 50건",
   "청약홈": "ok 1건",
@@ -159,82 +159,7 @@
      "rent": 150160,
      "units": 120
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "서울가좌역 행복주택",
-      "units": [
-       {
-        "type": "16형",
-        "groups": [
-         "대학생"
-        ],
-        "area": 16.19,
-        "count": 100,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "16형",
-        "groups": [
-         "청년"
-        ],
-        "area": 16.19,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "29형",
-        "groups": [
-         "일반"
-        ],
-        "area": 29.66,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 36.39,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "서울휘경 행복주택",
-      "units": [
-       {
-        "type": "14A",
-        "groups": [
-         "대학생"
-        ],
-        "area": 14.97,
-        "count": 100,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "14B",
-        "groups": [
-         "대학생"
-        ],
-        "area": 14.97,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021161",
