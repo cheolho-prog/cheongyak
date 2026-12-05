@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T18:45+09:00",
+ "updatedAt": "2026-12-06T08:38+09:00",
  "sources": {
   "LH": "ok 50건",
   "청약홈": "ok 1건",
@@ -159,7 +159,82 @@
      "rent": 150160,
      "units": 120
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "서울가좌역 행복주택",
+      "units": [
+       {
+        "type": "16형",
+        "groups": [
+         "대학생"
+        ],
+        "area": 16.19,
+        "count": 100,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "16형",
+        "groups": [
+         "청년"
+        ],
+        "area": 16.19,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "29형",
+        "groups": [
+         "일반"
+        ],
+        "area": 29.66,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36형",
+        "groups": [
+         "신혼부부"
+        ],
+        "area": 36.39,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "서울휘경 행복주택",
+      "units": [
+       {
+        "type": "14A",
+        "groups": [
+         "대학생"
+        ],
+        "area": 14.97,
+        "count": 100,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "14B",
+        "groups": [
+         "대학생"
+        ],
+        "area": 14.97,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021161",
@@ -961,22 +1036,6 @@
    }
   },
   {
-   "id": "LH-2015122300021105",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 은평구",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "winnerDate": "2027-04-30",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
    "id": "LH-2015122300021086",
    "source": "LH",
    "agency": "LH",
@@ -991,6 +1050,22 @@
    "winnerDate": "2027-04-30",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH-2015122300021105",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 은평구",
+   "noticeDate": "2026-11-24",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2026-12-23",
+   "winnerDate": "2027-04-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "MH-21629",
