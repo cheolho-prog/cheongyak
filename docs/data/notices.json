@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T19:00+09:00",
+ "updatedAt": "2026-12-09T08:54+09:00",
  "sources": {
   "LH": "ok 51건",
   "청약홈": "ok 1건",
@@ -1226,22 +1226,6 @@
    }
   },
   {
-   "id": "LH-2015122300021105",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 은평구",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "winnerDate": "2027-04-30",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
    "id": "LH-2015122300021086",
    "source": "LH",
    "agency": "LH",
@@ -1256,6 +1240,22 @@
    "winnerDate": "2027-04-30",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH-2015122300021105",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 은평구",
+   "noticeDate": "2026-11-24",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2026-12-23",
+   "winnerDate": "2027-04-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "MH-21629",
