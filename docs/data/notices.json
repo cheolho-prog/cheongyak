@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T19:38+09:00",
+ "updatedAt": "2026-12-10T08:55+09:00",
  "sources": {
   "LH": "ok 51건",
   "청약홈": "ok 1건",
@@ -258,7 +258,27 @@
      "rent": 219760,
      "units": 20
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "하남풍산3 (A-3블럭) 국민임대주택",
+      "units": [
+       {
+        "type": "39.48",
+        "groups": [
+         "일반"
+        ],
+        "area": 39.48,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021160",
@@ -275,117 +295,6 @@
    "winnerDate": "2027-04-14",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH-2015122300021163",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 동대문구",
-   "noticeDate": "2026-12-03",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-16",
-   "winnerDate": "2027-02-26",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "supply": {
-    "kind": "areas",
-    "rows": [
-     {
-      "area": "종로연지동(주함해븐타워)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "종로연지동(대보마로니에시티)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "종로연지동(대보마로니에시티)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "종로연지동(주함해븐타워)",
-      "homes": 8,
-      "applicants": 24
-     },
-     {
-      "area": "광진자양동(건대메이저캐슬)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "광진구의동(테라펠리스건대3차)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "동대문장안동(에스아이팰리스장안센텀)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문청량리동(에이플러스청량)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문청량리동(에이플러스청량)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "동대문휘경동(노블)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "동대문장안동(케이타워)",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "은평갈현동(리치스페이스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문대현동(엔트라리움)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문대현동(엔트라리움)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "강서화곡동(더에스에스타운)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "영등포당산동(신현빌5차)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강남역삼동(더플레이스역삼)",
-      "homes": 6,
-      "applicants": 18
-     },
-     {
-      "area": "송파송파동(소리아리)",
-      "homes": 1,
-      "applicants": 3
-     }
-    ]
-   }
   },
   {
    "id": "LH-2015122300021157",
@@ -923,6 +832,117 @@
      },
      {
       "area": "강동천호동(천호에스하임2)",
+      "homes": 1,
+      "applicants": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "LH-2015122300021163",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 동대문구",
+   "noticeDate": "2026-12-03",
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-16",
+   "winnerDate": "2027-02-26",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "supply": {
+    "kind": "areas",
+    "rows": [
+     {
+      "area": "종로연지동(주함해븐타워)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "종로연지동(대보마로니에시티)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "종로연지동(대보마로니에시티)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "종로연지동(주함해븐타워)",
+      "homes": 8,
+      "applicants": 24
+     },
+     {
+      "area": "광진자양동(건대메이저캐슬)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "광진구의동(테라펠리스건대3차)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "동대문장안동(에스아이팰리스장안센텀)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "동대문청량리동(에이플러스청량)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "동대문청량리동(에이플러스청량)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "동대문휘경동(노블)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "동대문장안동(케이타워)",
+      "homes": 4,
+      "applicants": 12
+     },
+     {
+      "area": "은평갈현동(리치스페이스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "서대문대현동(엔트라리움)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "서대문대현동(엔트라리움)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "강서화곡동(더에스에스타운)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "영등포당산동(신현빌5차)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강남역삼동(더플레이스역삼)",
+      "homes": 6,
+      "applicants": 18
+     },
+     {
+      "area": "송파송파동(소리아리)",
       "homes": 1,
       "applicants": 3
      }
