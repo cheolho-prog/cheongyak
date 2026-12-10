@@ -288,6 +288,21 @@ def _groups(unit_type: str) -> list[str]:
     return found or ["일반"]
 
 
+LH_DETAIL_URL = "https://apis.data.go.kr/B552555/lhLeaseNoticeDtlInfo1/getLeaseNoticeDtlInfo1"
+
+
+def fetch_lh_schedule(key: str, codes: dict) -> dict:
+    """LH 상세정보 API의 단지별 일정에서 접수 시작·마감, 당첨자 발표일을 가져온다 (여러 단지면 가장 이른 날)."""
+    params = {"serviceKey": _norm_key(key), **{k: v for k, v in codes.items() if v}}
+    data = _get_json(LH_DETAIL_URL, params)
+    rows = [r for part in data if isinstance(part, dict) for r in part.get("dsSplScdl", [])] if isinstance(data, list) else []
+    def earliest(field):
+        dates = sorted(d for d in (_date(r.get(field)) for r in rows) if d)
+        return dates[0] if dates else None
+    return {"applyStart": earliest("SBSC_ACP_ST_DT"), "applyEnd": earliest("SBSC_ACP_CLSG_DT"),
+            "winnerDate": earliest("PZWR_ANC_DT")}
+
+
 def fetch_lh_supply(key: str, codes: dict) -> dict | None:
     params = {"serviceKey": _norm_key(key), **{k: v for k, v in codes.items() if v}}
     data = _get_json(LH_SUPPLY_URL, params)

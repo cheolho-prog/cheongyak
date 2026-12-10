@@ -168,6 +168,27 @@ table.mini th { color: var(--muted); font-weight: 500; }
 table.mini td, table.mini th { padding: 4px 3px; }
 table.mini .nowrap { white-space: nowrap; }
 
+/* 내가 지원한 공고 */
+.btn.apply { color: var(--muted); }
+.btn.apply.on { color: #b7791f; border-color: #e3b341; background: rgba(242, 194, 48, .12); font-weight: 600; }
+.ev-mywin { background: #f2c230; color: #3a2a00; font-weight: 700; }
+.applied-head { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.applied-head h2 { margin: 0; }
+.seg { display: flex; gap: 4px; margin: 8px 0; }
+.seg-btn { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  border-radius: 8px; padding: 6px 0; font-size: 13px; }
+.seg-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+.badge.res-당첨 { background: var(--ok); color: #fff; }
+.badge.res-예비 { background: var(--free-soft); color: var(--free); }
+.badge.res-미당첨 { background: var(--line); color: var(--muted); }
+.inline-date, .inline-num, .memo, .form input[type=text], .form input[type=url], .form input[type=date] {
+  font: inherit; font-size: 14px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px;
+}
+.form input[type=text], .form input[type=url], .form input[type=date] { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 16px; }
+.inline-num { width: 80px; margin-left: 6px; }
+.memo { width: 100%; margin-top: 4px; resize: vertical; }
+
 /* 내 조건 입력 진행도 */
 .progress-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 8px 0 2px; }

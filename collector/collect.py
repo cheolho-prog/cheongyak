@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rules import judge, load_rules  # noqa: E402
 from pdf_rent import PARSER_VERSION, permanent_rental_supply  # noqa: E402
-from sources import SOURCES, fetch_lh_supply  # noqa: E402
+from sources import SOURCES, fetch_lh_schedule, fetch_lh_supply  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "docs" / "data" / "notices.json"
@@ -131,6 +131,14 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
                 n["supply"] = supply
         except Exception as exc:
             print(f"[LH 공급정보] {n['title'][:30]} 실패: {exc}")
+        # 접수 시작일이나 당첨자 발표일이 비어 있으면 LH 상세정보 일정으로 채운다
+        if not n.get("winnerDate") or not n.get("applyStart"):
+            try:
+                for field, value in fetch_lh_schedule(key, codes).items():
+                    if value and not n.get(field):
+                        n[field] = value
+            except Exception as exc:
+                print(f"[LH 일정] {n['title'][:30]} 실패: {exc}")
     for n in notices.values():
         if not n.get("rents"):
             n.pop("rents", None)

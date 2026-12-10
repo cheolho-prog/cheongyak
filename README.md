@@ -20,7 +20,8 @@ GitHub Actions (매일 08:00, 18:00 KST)
       ├ push.py      새 공고 / 오늘 접수 시작 / 내일 마감 → 아이폰 푸시
       └ → docs/data/notices.json 저장
 GitHub Pages (docs/)
-  ├ index.html, app.js, style.css   앱 화면 (달력 · 목록 · 내 조건 · 알림)
+  ├ index.html, app.js, style.css   앱 화면 (달력 · 목록 · 지원 · 내 조건 · 알림)
+  │                                  '지원' 기록(결과·메모)은 휴대폰 localStorage에만 저장
   ├ rules.json                       판정 규칙 (앱과 수집기가 함께 사용)
   └ sw.js, manifest.webmanifest      홈 화면 설치·푸시 수신
 ```

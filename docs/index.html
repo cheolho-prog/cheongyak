@@ -122,6 +122,37 @@
       </form>
     </section>
 
+    <!-- 내가 지원한 공고 -->
+    <section id="view-applied" class="view">
+      <div class="applied-head">
+        <h2>내가 지원한 공고</h2>
+        <button class="btn small-btn" id="btn-add-applied">+ 직접 추가</button>
+      </div>
+      <form id="applied-form" class="card form" hidden>
+        <h2>지원한 공고 직접 추가</h2>
+        <label>공고명 *
+          <input name="noticeTitle" type="text" required placeholder="예: 서울삼전 행복주택 예비입주자 모집">
+        </label>
+        <div class="grid2">
+          <label>접수 마감일
+            <input name="applyEnd" type="date">
+          </label>
+          <label>당첨자 발표일
+            <input name="winnerDate" type="date">
+          </label>
+        </div>
+        <label>공고 링크
+          <input name="url" type="url" inputmode="url" placeholder="https://">
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">추가</button>
+          <button type="button" class="btn" id="btn-cancel-applied">취소</button>
+        </div>
+      </form>
+      <p class="muted small">공고 카드의 <b>☆ 지원</b> 버튼을 누르면 여기에 모입니다. 접수가 끝나 목록에서 사라져도 계속 남고, 당첨 발표일은 달력에 ⭐로 표시됩니다. 이 기록은 이 휴대폰에만 저장됩니다.</p>
+      <div id="applied-list"></div>
+    </section>
+
     <!-- 알림 -->
     <section id="view-push" class="view">
       <div class="card" id="install-hint" hidden>
@@ -155,6 +186,7 @@
   <nav class="tabs">
     <button data-view="cal" class="active"><span class="ti" aria-hidden="true">🗓️</span>달력</button>
     <button data-view="list"><span class="ti" aria-hidden="true">📋</span>목록</button>
+    <button data-view="applied"><span class="ti" aria-hidden="true">⭐</span>지원</button>
     <button data-view="profile"><span class="ti" aria-hidden="true">👤</span>내 조건</button>
     <button data-view="push"><span class="ti" aria-hidden="true">🔔</span>알림</button>
   </nav>

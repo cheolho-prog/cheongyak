@@ -18,6 +18,7 @@ const state = {
   data: { notices: [] },
   profile: loadProfile(),
   filter: loadFilter(),
+  applied: loadApplied(),
   month: null,     // 달력에 보이는 달 (YYYY-MM)
   selected: null,  // 달력에서 고른 날 (YYYY-MM-DD)
 };
@@ -296,10 +297,97 @@ function noticeCard(n) {
     </details>
     <div class="actions">
       <a class="btn primary" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">공고문 보기</a>
+      ${applyButton(n)}
       ${homepage ? `<a class="btn" href="${esc(homepage)}" target="_blank" rel="noopener">단지 홈페이지</a>` : ""}
       ${n.applyEnd || n.applyStart ? `<button class="btn" data-ics="${esc(n.id)}">📅 일정 저장</button>` : ""}
     </div>
   </article>`;
+}
+
+// ---------- 내가 지원한 공고 (이 휴대폰에만 저장) ----------
+// { [id]: { id, title, url, region, agency, type, applyStart, applyEnd, winnerDate, appliedAt,
+//           result: "" | "당첨" | "예비" | "미당첨", reserveNo, memo, manual, winnerDateEdited } }
+function loadApplied() {
+  try { return JSON.parse(localStorage.getItem("applied") || "{}"); } catch { return {}; }
+}
+function saveApplied() { localStorage.setItem("applied", JSON.stringify(state.applied)); }
+const SNAPSHOT_FIELDS = ["title", "url", "region", "agency", "type", "applyStart", "applyEnd", "winnerDate"];
+
+function applyButton(n) {
+  const on = !!state.applied[n.id];
+  return `<button class="btn apply${on ? " on" : ""}" data-apply="${esc(n.id)}">${on ? "⭐ 지원함" : "☆ 지원"}</button>`;
+}
+
+function toggleApplied(id) {
+  if (state.applied[id]) {
+    if (!confirm("지원 목록에서 뺄까요? 기록한 결과와 메모도 함께 지워집니다.")) return;
+    delete state.applied[id];
+  } else {
+    const n = state.data.notices.find((x) => x.id === id);
+    if (!n) return;
+    state.applied[id] = { id, ...Object.fromEntries(SNAPSHOT_FIELDS.map((k) => [k, n[k] ?? ""])),
+      appliedAt: todayStr(), result: "", reserveNo: "", memo: "" };
+  }
+  saveApplied(); renderViews(); renderApplied();
+}
+
+// 공고가 아직 목록에 있으면 날짜·링크를 최신으로 맞춘다 (직접 고친 발표일은 그대로 둔다)
+function syncApplied() {
+  let changed = false;
+  for (const a of Object.values(state.applied)) {
+    const n = state.data.notices.find((x) => x.id === a.id);
+    if (!n) continue;
+    for (const k of SNAPSHOT_FIELDS) {
+      if (k === "winnerDate" && a.winnerDateEdited) continue;
+      if (n[k] && n[k] !== a[k]) { a[k] = n[k]; changed = true; }
+    }
+  }
+  if (changed) saveApplied();
+}
+
+const RESULTS = [["", "발표 전"], ["당첨", "당첨"], ["예비", "예비"], ["미당첨", "미당첨"]];
+
+function appliedCard(a) {
+  const d = dday(a.winnerDate);
+  const when = !a.winnerDate ? "발표일 미정" : d > 0 ? `발표 D-${d}` : d === 0 ? "오늘 발표" : "발표 완료";
+  const badge = a.result ? `<span class="badge res-${esc(a.result)}">${esc(a.result)}${a.result === "예비" && a.reserveNo ? ` ${esc(a.reserveNo)}번` : ""}</span>`
+    : `<span class="badge b-check">발표 전</span>`;
+  return `<article class="card notice applied" data-applied="${esc(a.id)}">
+    <div class="head">${badge}<span class="tag">${esc([a.region, a.agency].filter(Boolean).join(" · ") || (a.manual ? "직접 추가" : ""))}</span>
+      <span class="dday${d !== null && d >= 0 && d <= 3 ? " urgent" : ""}">${when}</span></div>
+    <h2>${esc(a.title)}</h2>
+    <dl class="dates">
+      ${a.applyEnd ? `<dt>접수</dt><dd>${a.applyStart ? `${fmt(a.applyStart)} ~ ` : "~ "}${fmt(a.applyEnd)}</dd>` : ""}
+      <dt>발표</dt><dd><input type="date" class="inline-date" data-field="winnerDate" value="${esc(a.winnerDate || "")}"></dd>
+    </dl>
+    <div class="seg">${RESULTS.map(([v, l]) => `<button class="seg-btn${a.result === v ? " on" : ""}" data-result="${v}">${l}</button>`).join("")}</div>
+    ${a.result === "예비" ? `<label class="small">예비 번호 <input class="inline-num" type="number" inputmode="numeric" min="1" data-field="reserveNo" value="${esc(a.reserveNo || "")}"></label>` : ""}
+    <textarea class="memo" rows="2" data-field="memo" placeholder="메모 (지원한 단지·평형, 서류 제출 여부 등)">${esc(a.memo || "")}</textarea>
+    <div class="actions">
+      ${safeUrl(a.url) !== "#" ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener">공고문 보기</a>` : ""}
+      <button class="btn" data-unapply="${esc(a.id)}">지원 목록에서 빼기</button>
+    </div>
+  </article>`;
+}
+
+function renderApplied() {
+  const today = todayStr();
+  const all = Object.values(state.applied);
+  const waiting = all.filter((a) => !a.result && (!a.winnerDate || a.winnerDate >= today))
+    .sort((a, b) => (a.winnerDate || "9999").localeCompare(b.winnerDate || "9999"));
+  const done = all.filter((a) => !waiting.includes(a))
+    .sort((a, b) => (b.winnerDate || "").localeCompare(a.winnerDate || ""));
+  const section = (label, items) => items.length ? `<h3>${label} <span class="muted">${items.length}</span></h3>${items.map(appliedCard).join("")}` : "";
+  $("#applied-list").innerHTML = all.length ? section("발표 예정", waiting) + section("발표 완료·결과", done)
+    : `<p class="empty">아직 지원한 공고가 없습니다.<br>공고 카드의 ☆ 지원 버튼을 눌러 추가하세요.</p>`;
+}
+
+function updateApplied(id, field, value) {
+  const a = state.applied[id];
+  if (!a) return;
+  a[field] = value;
+  if (field === "winnerDate") a.winnerDateEdited = true;
+  saveApplied();
 }
 
 function renderList(list) {
@@ -335,9 +423,13 @@ function eventsOn(date, list, withPeriod = true) {
       const what = date === n.applyEnd ? "end" : date === start ? "start" : "period";
       if (withPeriod || what !== "period") out.push({ n, what });
     }
-    if (n.winnerDate === date) out.push({ n, what: "win" });
+    if (n.winnerDate === date && !state.applied[n.id]) out.push({ n, what: "win" });
   }
-  const order = { end: 0, start: 1, period: 2, win: 3 };
+  // 내가 지원한 공고의 발표일은 필터와 상관없이, 목록에서 사라진 공고도 항상 보여 준다
+  for (const a of Object.values(state.applied)) {
+    if (a.winnerDate === date) out.push({ n: a, what: "mywin" });
+  }
+  const order = { mywin: -1, end: 0, start: 1, period: 2, win: 3 };
   return out.sort((a, b) => order[a.what] - order[b.what]);
 }
 
@@ -358,7 +450,7 @@ function renderCal(list = filtered()) {
     const cls = ["cal-cell", d.getMonth() !== m - 1 && "other", ds < today && "past", ds === today && "today",
       ds === state.selected && "sel", d.getDay() === 0 && "sun", d.getDay() === 6 && "sat"].filter(Boolean).join(" ");
     const chips = evs.slice(0, 3).map((e) =>
-      `<span class="ev ev-${e.what} st-${e.n._st}">${esc(tinyTitle(e.n.title))}</span>`).join("");
+      `<span class="ev ev-${e.what} st-${e.n._st}">${e.what === "mywin" ? "⭐" : ""}${esc(tinyTitle(e.n.title))}</span>`).join("");
     const more = evs.length > 3 ? `<span class="ev-more">+${evs.length - 3}</span>` : "";
     html += `<button class="${cls}" data-date="${ds}"><span class="num">${d.getDate()}</span>${chips}${more}</button>`;
   }
@@ -371,13 +463,14 @@ function renderDay(list) {
   const evs = eventsOn(date, list);
   const d = dday(date);
   const rel = d === 0 ? "오늘" : d > 0 ? `D-${d}` : `${-d}일 전`;
-  const groups = [["end", "접수 마감"], ["start", "접수 시작"], ["period", "접수 중"], ["win", "당첨 발표"]];
+  const groups = [["mywin", "⭐ 내가 지원한 공고 · 당첨 발표"], ["end", "접수 마감"], ["start", "접수 시작"], ["period", "접수 중"], ["win", "당첨 발표"]];
   let html = `<div class="day-head">${fmt(date)} <span class="muted small">${rel}</span></div>`;
   if (!evs.length) html += `<p class="empty small">이날 일정이 없습니다.</p>`;
   for (const [key, label] of groups) {
     const items = evs.filter((e) => e.what === key);
     if (!items.length) continue;
-    html += `<h3>${label} <span class="muted">${items.length}</span></h3>` + items.map((e) => noticeCard(e.n)).join("");
+    html += `<h3>${label} <span class="muted">${items.length}</span></h3>`
+      + items.map((e) => (key === "mywin" ? appliedCard(e.n) : noticeCard(e.n))).join("");
   }
   $("#cal-day").innerHTML = html;
 }
@@ -526,6 +619,18 @@ document.addEventListener("click", (e) => {
     state.selected = todayStr(); state.month = state.selected.slice(0, 7); renderCal();
   } else if (t.dataset.key) {
     state.filter[t.dataset.key] = t.dataset.v; saveFilter(); renderViews();
+  } else if (t.dataset.apply) {
+    toggleApplied(t.dataset.apply);
+  } else if (t.dataset.unapply) {
+    toggleApplied(t.dataset.unapply);
+  } else if (t.dataset.result !== undefined) {
+    const id = t.closest("[data-applied]")?.dataset.applied;
+    updateApplied(id, "result", t.dataset.result);
+    renderApplied(); renderCal();
+  } else if (t.id === "btn-add-applied") {
+    $("#applied-form").hidden = false; $("#applied-form").noticeTitle.focus();
+  } else if (t.id === "btn-cancel-applied") {
+    $("#applied-form").hidden = true; $("#applied-form").reset();
   } else if (t.dataset.ics) {
     const n = state.data.notices.find((x) => x.id === t.dataset.ics); if (n) downloadIcs(n);
   } else if (t.classList.contains("copy")) {
@@ -533,6 +638,23 @@ document.addEventListener("click", (e) => {
     navigator.clipboard?.writeText(ta.value).then(() => (t.textContent = "복사됨"), () => { ta.select(); document.execCommand("copy"); t.textContent = "복사됨"; });
     setTimeout(() => (t.textContent = "복사"), 1500);
   }
+});
+// 지원 카드의 발표일·예비 번호·메모는 입력을 마치면 바로 저장
+document.addEventListener("change", (e) => {
+  const el = e.target, card = el.closest("[data-applied]");
+  if (!card || !el.dataset.field) return;
+  updateApplied(card.dataset.applied, el.dataset.field, el.value.trim());
+  if (el.dataset.field === "winnerDate") { renderApplied(); renderCal(); }
+});
+$("#applied-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const id = "manual-" + Date.now();
+  state.applied[id] = { id, title: f.noticeTitle.value.trim(), url: f.url.value.trim(), region: "", agency: "", type: "",
+    applyStart: "", applyEnd: f.applyEnd.value, winnerDate: f.winnerDate.value, appliedAt: todayStr(),
+    result: "", reserveNo: "", memo: "", manual: true, winnerDateEdited: true };
+  saveApplied(); f.reset(); f.hidden = true;
+  renderApplied(); renderCal();
 });
 $("#btn-subscribe").addEventListener("click", subscribe);
 $("#btn-test").addEventListener("click", testNotify);
@@ -575,6 +697,8 @@ async function start() {
   const up = state.data.updatedAt;
   $("#updated").textContent = up ? `업데이트 ${up.slice(0, 16).replace("T", " ")} · 총 ${state.data.notices.length}건` : "아직 수집된 공고가 없습니다 (첫 자동 실행 후 표시).";
   if (state.data.sample) $("#updated").insertAdjacentHTML("afterend", `<p class="banner">예시 데이터입니다. 실제 공고가 아닙니다.</p>`);
+  syncApplied();
   renderAll();
+  renderApplied();
 }
 start();
