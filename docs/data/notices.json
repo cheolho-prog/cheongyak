@@ -1,136 +1,11 @@
 {
- "updatedAt": "2026-12-10T22:51+09:00",
+ "updatedAt": "2026-12-11T09:03+09:00",
  "sources": {
   "LH": "ok 55건",
   "청약홈": "ok 1건",
-  "마이홈": "ok 17건"
+  "마이홈": "ok 16건"
  },
  "notices": [
-  {
-   "id": "LH-2015122300021137",
-   "source": "LH",
-   "agency": "LH",
-   "title": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-   "kind": "임대",
-   "type": "공공분양(신혼희망) 행복주택(신혼희망)",
-   "region": "경기",
-   "address": "경기도 의왕시 월암동 57 ",
-   "noticeDate": "2026-11-25",
-   "applyStart": "2026-12-08",
-   "applyEnd": "2026-12-10",
-   "winnerDate": "2027-03-30",
-   "status": "접수마감",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021137&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
-   "rents": [
-    {
-     "complex": "의왕월암 A-1블록",
-     "deposit": 130000000,
-     "rent": 562250,
-     "units": 226
-    },
-    {
-     "complex": "의왕월암 A-3블록",
-     "deposit": 131600000,
-     "rent": 569170,
-     "units": 216
-    }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "의왕월암 A-1블록 신혼희망타운 행복주택",
-      "units": [
-       {
-        "type": "55A",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.52,
-        "count": 120,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55AS",
-        "groups": [
-         "주거약자"
-        ],
-        "area": 55.52,
-        "count": 19,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55B",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.96,
-        "count": 87,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "의왕월암 A-3블록 신혼희망타운 행복주택",
-      "units": [
-       {
-        "type": "55A-H",
-        "groups": [
-         "주거약자"
-        ],
-        "area": 55.57,
-        "count": 18,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55A1",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.57,
-        "count": 112,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55A2",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.56,
-        "count": 44,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55B1",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.97,
-        "count": 19,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55B2",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.76,
-        "count": 23,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
-  },
   {
    "id": "LH-2015122300021145",
    "source": "LH",
@@ -258,27 +133,7 @@
      "rent": 219760,
      "units": 20
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "하남풍산3 (A-3블럭) 국민임대주택",
-      "units": [
-       {
-        "type": "39.48",
-        "groups": [
-         "일반"
-        ],
-        "area": 39.48,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021160",
@@ -957,7 +812,7 @@
    "kind": "임대",
    "type": "주거복지 집주인임대",
    "region": "경기",
-   "address": "경기도",
+   "address": "경기도 안성시",
    "noticeDate": "2026-12-04",
    "applyStart": "2026-12-16",
    "applyEnd": "2026-12-22",
@@ -1308,7 +1163,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도 김포시",
+   "address": "경기도 구리시",
    "noticeDate": "2026-12-10",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
