@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T08:58+09:00",
+ "updatedAt": "2026-12-12T19:11+09:00",
  "sources": {
   "LH": "ok 56건",
   "청약홈": "ok 1건",
@@ -557,7 +557,272 @@
    "applyEnd": "2026-12-16",
    "winnerDate": "2027-04-14",
    "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "supply": {
+    "kind": "areas",
+    "rows": [
+     {
+      "area": "종로숭인동(숭인스톤카운티)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "광진중곡동(더메인즈빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "광진중곡동(위드32)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "동대문장안동(동트리움)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "중랑면목동(베아트리스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "중랑면목동(이니지오)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "중랑면목동(한울타운)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "중랑면목동(한울퍼스트빌)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "중랑면목동(현대휴온아파트)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "중랑상봉동(시온빌라트)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "중랑중화동(시온빌라트)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "중랑중화동(시온아트빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "성북석관동(마이라움)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "성북장위동(라인빌)",
+      "homes": 4,
+      "applicants": 12
+     },
+     {
+      "area": "성북장위동(써미트빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "성북장위동(하이빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강북수유동(부흥주택)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강북수유동(스카이드림타운)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강북수유동(신성젠트리스)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "강북수유동(위너스빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강북수유동(은행빌라)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강북수유동(홍원루미에르강북9)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강북우이동(은행주택)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "도봉쌍문동(시온그랜드빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "노원상계동(시온빌리지)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "노원상계동(시온아트빌)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "노원상계동(이풍경힐탑)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "노원상계동(해밀)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "은평구산동(동산주택홈타운)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "은평녹번동(녹번타워)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "은평신사동(청안파인)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "은평역촌동(엘디아)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "서대문홍제동(주함해븐빌)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "양천목동(더클래식)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "양천신월동(동트리움)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강서화곡동",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강서화곡동(아덴하임)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강서화곡동(푸른풍경채)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "구로개봉동(가원이레빌)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "구로구로동(미림A클래스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "금천독산동(공동주택)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "금천독산동(아덴하임)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "영등포양평동(선유도윤영빌)",
+      "homes": 12,
+      "applicants": 36
+     },
+     {
+      "area": "서초양재동(마이플레이스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "송파방이동(엘림하우스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "송파석촌동(에코하임)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "송파송파동(레이크빌리지)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "송파잠실동(부흥주택)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "강동성내동(서도휴빌)",
+      "homes": 3,
+      "applicants": 9
+     },
+     {
+      "area": "강동암사동(클래시하우스4차)",
+      "homes": 2,
+      "applicants": 6
+     },
+     {
+      "area": "강동천호동(JK하우스)",
+      "homes": 1,
+      "applicants": 3
+     },
+     {
+      "area": "강동천호동(천호에스하임2)",
+      "homes": 1,
+      "applicants": 3
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021166",
@@ -953,22 +1218,6 @@
    }
   },
   {
-   "id": "LH-2015122300021105",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 은평구",
-   "noticeDate": "2026-11-24",
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "winnerDate": "2027-04-30",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
    "id": "LH-2015122300021086",
    "source": "LH",
    "agency": "LH",
@@ -983,6 +1232,22 @@
    "winnerDate": "2027-04-30",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH-2015122300021105",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 은평구",
+   "noticeDate": "2026-11-24",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2026-12-23",
+   "winnerDate": "2027-04-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "MH-21661",
