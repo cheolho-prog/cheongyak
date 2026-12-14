@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-14T08:54+09:00",
+ "updatedAt": "2026-12-14T19:45+09:00",
  "sources": {
   "LH": "ok 56건",
   "청약홈": "ok 1건",
-  "마이홈": "ok 17건"
+  "마이홈": "ok 7건"
  },
  "notices": [
   {
@@ -19,7 +19,7 @@
    "applyStart": "2026-12-14",
    "applyEnd": "2026-12-15",
    "winnerDate": "2027-03-31",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "rents": [
     {
@@ -34,82 +34,7 @@
      "rent": 150160,
      "units": 120
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "서울가좌역 행복주택",
-      "units": [
-       {
-        "type": "16형",
-        "groups": [
-         "대학생"
-        ],
-        "area": 16.19,
-        "count": 100,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "16형",
-        "groups": [
-         "청년"
-        ],
-        "area": 16.19,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "29형",
-        "groups": [
-         "일반"
-        ],
-        "area": 29.66,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 36.39,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "서울휘경 행복주택",
-      "units": [
-       {
-        "type": "14A",
-        "groups": [
-         "대학생"
-        ],
-        "area": 14.97,
-        "count": 100,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "14B",
-        "groups": [
-         "대학생"
-        ],
-        "area": 14.97,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021201",
@@ -119,41 +44,13 @@
    "kind": "임대",
    "type": "임대주택 국민임대",
    "region": "경기",
-   "address": "경기도 하남시 덕풍동로 90 ",
+   "address": "경기도",
    "noticeDate": "2026-12-11",
-   "applyStart": "2026-12-15",
+   "applyStart": null,
    "applyEnd": "2026-12-16",
-   "winnerDate": "2027-05-07",
+   "winnerDate": null,
    "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021201&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
-   "rents": [
-    {
-     "complex": "하남풍산3",
-     "deposit": 25688000,
-     "rent": 219760,
-     "units": 20
-    }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "하남풍산3 (A-3블럭) 국민임대주택",
-      "units": [
-       {
-        "type": "39.48",
-        "groups": [
-         "일반"
-        ],
-        "area": 39.48,
-        "count": 20,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021201&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026"
   },
   {
    "id": "LH-2015122300021160",
@@ -168,119 +65,8 @@
    "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
    "winnerDate": "2027-04-14",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "LH-2015122300021163",
-   "source": "LH",
-   "agency": "LH",
-   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-   "kind": "임대",
-   "type": "주거복지 매입임대",
-   "region": "서울",
-   "address": "서울특별시 동대문구",
-   "noticeDate": "2026-12-03",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-16",
-   "winnerDate": "2027-02-26",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "supply": {
-    "kind": "areas",
-    "rows": [
-     {
-      "area": "종로연지동(주함해븐타워)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "종로연지동(대보마로니에시티)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "종로연지동(대보마로니에시티)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "종로연지동(주함해븐타워)",
-      "homes": 8,
-      "applicants": 24
-     },
-     {
-      "area": "광진자양동(건대메이저캐슬)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "광진구의동(테라펠리스건대3차)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "동대문장안동(에스아이팰리스장안센텀)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문청량리동(에이플러스청량)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문청량리동(에이플러스청량)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "동대문휘경동(노블)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "동대문장안동(케이타워)",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "은평갈현동(리치스페이스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문대현동(엔트라리움)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문대현동(엔트라리움)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "강서화곡동(더에스에스타운)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "영등포당산동(신현빌5차)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강남역삼동(더플레이스역삼)",
-      "homes": 6,
-      "applicants": 18
-     },
-     {
-      "area": "송파송파동(소리아리)",
-      "homes": 1,
-      "applicants": 3
-     }
-    ]
-   }
   },
   {
    "id": "LH-2015122300021157",
@@ -295,7 +81,7 @@
    "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
    "winnerDate": "2027-04-14",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
     "kind": "areas",
@@ -556,273 +342,24 @@
    "applyStart": "2026-12-14",
    "applyEnd": "2026-12-16",
    "winnerDate": "2027-04-14",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-   "supply": {
-    "kind": "areas",
-    "rows": [
-     {
-      "area": "종로숭인동(숭인스톤카운티)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "광진중곡동(더메인즈빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "광진중곡동(위드32)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "동대문장안동(동트리움)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "중랑면목동(베아트리스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "중랑면목동(이니지오)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "중랑면목동(한울타운)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "중랑면목동(한울퍼스트빌)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "중랑면목동(현대휴온아파트)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "중랑상봉동(시온빌라트)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "중랑중화동(시온빌라트)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "중랑중화동(시온아트빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "성북석관동(마이라움)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "성북장위동(라인빌)",
-      "homes": 4,
-      "applicants": 12
-     },
-     {
-      "area": "성북장위동(써미트빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "성북장위동(하이빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강북수유동(부흥주택)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강북수유동(스카이드림타운)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강북수유동(신성젠트리스)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "강북수유동(위너스빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강북수유동(은행빌라)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강북수유동(홍원루미에르강북9)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강북우이동(은행주택)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "도봉쌍문동(시온그랜드빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "노원상계동(시온빌리지)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "노원상계동(시온아트빌)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "노원상계동(이풍경힐탑)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "노원상계동(해밀)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "은평구산동(동산주택홈타운)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "은평녹번동(녹번타워)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "은평신사동(청안파인)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "은평역촌동(엘디아)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "서대문홍제동(주함해븐빌)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "양천목동(더클래식)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "양천신월동(동트리움)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강서화곡동",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강서화곡동(아덴하임)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강서화곡동(푸른풍경채)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "구로개봉동(가원이레빌)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "구로구로동(미림A클래스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "금천독산동(공동주택)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "금천독산동(아덴하임)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "영등포양평동(선유도윤영빌)",
-      "homes": 12,
-      "applicants": 36
-     },
-     {
-      "area": "서초양재동(마이플레이스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "송파방이동(엘림하우스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "송파석촌동(에코하임)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "송파송파동(레이크빌리지)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "송파잠실동(부흥주택)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "강동성내동(서도휴빌)",
-      "homes": 3,
-      "applicants": 9
-     },
-     {
-      "area": "강동암사동(클래시하우스4차)",
-      "homes": 2,
-      "applicants": 6
-     },
-     {
-      "area": "강동천호동(JK하우스)",
-      "homes": 1,
-      "applicants": 3
-     },
-     {
-      "area": "강동천호동(천호에스하임2)",
-      "homes": 1,
-      "applicants": 3
-     }
-    ]
-   }
+   "status": "접수중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+  },
+  {
+   "id": "LH-2015122300021163",
+   "source": "LH",
+   "agency": "LH",
+   "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+   "kind": "임대",
+   "type": "주거복지 매입임대",
+   "region": "서울",
+   "address": "서울특별시 동대문구",
+   "noticeDate": "2026-12-03",
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-16",
+   "winnerDate": "2027-02-26",
+   "status": "접수중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
    "id": "LH-2015122300021166",
@@ -832,7 +369,7 @@
    "kind": "임대",
    "type": "주거복지 집주인임대",
    "region": "경기",
-   "address": "경기도 안성시",
+   "address": "경기도",
    "noticeDate": "2026-12-04",
    "applyStart": "2026-12-16",
    "applyEnd": "2026-12-22",
@@ -918,27 +455,13 @@
    "kind": "임대",
    "type": "임대주택 장기전세",
    "region": "경기",
-   "address": "경기도 하남시 신우실로 15 ",
+   "address": "경기도",
    "noticeDate": "2026-12-10",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-04-08",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021192&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=11&mi=1026",
-   "rents": [
-    {
-     "complex": "하남감일 2단지",
-     "deposit": 328776000,
-     "rent": null,
-     "units": 20
-    },
-    {
-     "complex": "하남미사 26단지",
-     "deposit": 201430000,
-     "rent": null,
-     "units": 30
-    }
-   ],
    "supply": {
     "kind": "units",
     "complexes": [
@@ -993,45 +516,13 @@
    "kind": "임대",
    "type": "임대주택 행복주택",
    "region": "경기",
-   "address": "경기도 부천시 소사구 양지로 151 ",
+   "address": "경기도",
    "noticeDate": "2026-12-10",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-05-14",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021191&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "rents": [
-    {
-     "complex": "부천옥길",
-     "deposit": 26856000,
-     "rent": 111900,
-     "units": 90
-    },
-    {
-     "complex": "부천상동",
-     "deposit": 41408000,
-     "rent": 172530,
-     "units": 285
-    },
-    {
-     "complex": "부천도당",
-     "deposit": 87144000,
-     "rent": 363100,
-     "units": 10
-    },
-    {
-     "complex": "부천중동",
-     "deposit": 24918000,
-     "rent": 103820,
-     "units": 30
-    },
-    {
-     "complex": "브라운스톤 원종",
-     "deposit": 47586000,
-     "rent": 198270,
-     "units": 5
-    }
-   ],
    "supply": {
     "kind": "units",
     "complexes": [
@@ -1183,7 +674,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도 구리시",
+   "address": "경기도",
    "noticeDate": "2026-12-10",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
@@ -1199,7 +690,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도 구리시",
+   "address": "경기도",
    "noticeDate": "2026-12-10",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
@@ -1248,111 +739,6 @@
    "winnerDate": "2027-04-30",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-  },
-  {
-   "id": "MH-21661",
-   "source": "마이홈",
-   "agency": "LH",
-   "title": "2026 하남시 장기전세 예비입주자 모집공고",
-   "kind": "임대",
-   "type": "장기전세 아파트",
-   "region": "경기",
-   "address": "경기도 하남시 신우실로 15 ",
-   "noticeDate": "2026-12-10",
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "winnerDate": "2027-04-08",
-   "status": "일반공고",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021173&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=11&mi=1026",
-   "rents": [
-    {
-     "complex": "하남감일 2단지",
-     "deposit": 328776000,
-     "rent": null,
-     "units": 20
-    },
-    {
-     "complex": "하남미사 26단지",
-     "deposit": 201430000,
-     "rent": null,
-     "units": 30
-    }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "하남감일 B1BL 장기전세",
-      "units": [
-       {
-        "type": "74형",
-        "groups": [
-         "일반"
-        ],
-        "area": 74.93,
-        "count": 15,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "84형",
-        "groups": [
-         "일반"
-        ],
-        "area": 84.95,
-        "count": 5,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "하남미사 A26BL 장기전세",
-      "units": [
-       {
-        "type": "51형",
-        "groups": [
-         "일반"
-        ],
-        "area": 51.37,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "MH-21629",
-   "source": "마이홈",
-   "agency": "안양도시공사",
-   "title": "안양시 청년임대주택(행복주택) 예비입주자(우선공급) 모집공고(삼신6차,비산초교)",
-   "kind": "임대",
-   "type": "행복주택 아파트",
-   "region": "경기",
-   "address": "경기도 안양시 동안구 흥안대로58번길 14 ",
-   "noticeDate": "2026-11-30",
-   "applyStart": "2026-11-30",
-   "applyEnd": "2027-03-31",
-   "winnerDate": "2027-03-31",
-   "status": "일반공고",
-   "url": "https://auchome.auc.or.kr",
-   "rents": [
-    {
-     "complex": "평촌두산위브더프라임아파트",
-     "deposit": 135600000,
-     "rent": 553700,
-     "units": 5
-    },
-    {
-     "complex": "평촌엘프라우드 아파트",
-     "deposit": 180180000,
-     "rent": 720720,
-     "units": 8
-    }
-   ]
   }
  ]
 }
