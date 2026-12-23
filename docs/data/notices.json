@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-23T08:28+09:00",
+ "updatedAt": "2026-12-23T18:42+09:00",
  "sources": {
-  "LH": "ok 58건",
+  "LH": "ok 59건",
   "청약홈": "ok 0건",
-  "마이홈": "ok 14건"
+  "마이홈": "ok 16건"
  },
  "notices": [
   {
@@ -34,52 +34,7 @@
      "rent": null,
      "units": 30
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "하남감일 B1BL 장기전세",
-      "units": [
-       {
-        "type": "74형",
-        "groups": [
-         "일반"
-        ],
-        "area": 74.93,
-        "count": 15,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "84형",
-        "groups": [
-         "일반"
-        ],
-        "area": 84.95,
-        "count": 5,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "하남미사 A26BL 장기전세",
-      "units": [
-       {
-        "type": "51형",
-        "groups": [
-         "일반"
-        ],
-        "area": 51.37,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021191",
@@ -94,7 +49,7 @@
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-05-14",
-   "status": "접수중",
+   "status": "접수마감",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021191&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "rents": [
     {
@@ -127,7 +82,149 @@
      "rent": 198270,
      "units": 5
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "부천상동 행복주택",
+      "units": [
+       {
+        "type": "16 대학생/청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 16.98,
+        "count": 70,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26A 대학생/청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.77,
+        "count": 40,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36A 신혼부부·한부모가족",
+        "groups": [
+         "일반"
+        ],
+        "area": 36.96,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36A 청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 36.96,
+        "count": 35,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "44 신혼부부·한부모가족",
+        "groups": [
+         "일반"
+        ],
+        "area": 44.98,
+        "count": 120,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "부천옥길 행복주택",
+      "units": [
+       {
+        "type": "16형 대학생 사회초년생",
+        "groups": [
+         "일반"
+        ],
+        "area": 16.75,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36형 신혼부부",
+        "groups": [
+         "일반"
+        ],
+        "area": 36.14,
+        "count": 60,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "부천도당 A1블록 행복주택",
+      "units": [
+       {
+        "type": "44",
+        "groups": [
+         "신혼부부",
+         "한부모"
+        ],
+        "area": 44.41,
+        "count": 10,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "부천중동1 행복주택",
+      "units": [
+       {
+        "type": "16A 청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 16.34,
+        "count": 10,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36A  신혼부부",
+        "groups": [
+         "일반"
+        ],
+        "area": 36.79,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+      "units": [
+       {
+        "type": "26A",
+        "groups": [
+         "대학생",
+         "청년"
+        ],
+        "area": 26.95,
+        "count": 5,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021154",
@@ -137,12 +234,12 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도 하남시",
+   "address": "경기도 파주시",
    "noticeDate": "2026-12-10",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-03-19",
-   "status": "접수중",
+   "status": "접수마감",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021154&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
@@ -158,7 +255,7 @@
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-03-19",
-   "status": "접수중",
+   "status": "접수마감",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021150&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
     "kind": "areas",
@@ -172,35 +269,35 @@
    }
   },
   {
-   "id": "LH-2015122300021105",
-   "source": "LH",
+   "id": "MH-21605",
+   "source": "마이홈",
    "agency": "LH",
    "title": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
    "kind": "임대",
-   "type": "주거복지 매입임대",
+   "type": "매입임대 다가구주택",
    "region": "서울",
    "address": "서울특별시 은평구",
    "noticeDate": "2026-11-24",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-04-30",
-   "status": "접수중",
+   "status": "일반공고",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
-   "id": "LH-2015122300021086",
-   "source": "LH",
+   "id": "MH-21604",
+   "source": "마이홈",
    "agency": "LH",
    "title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
    "kind": "임대",
-   "type": "주거복지 매입임대",
+   "type": "매입임대 다가구주택",
    "region": "서울",
    "address": "서울특별시 강서구",
    "noticeDate": "2026-11-24",
    "applyStart": "2026-12-21",
    "applyEnd": "2026-12-23",
    "winnerDate": "2027-04-30",
-   "status": "접수중",
+   "status": "일반공고",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
   {
@@ -316,67 +413,7 @@
      "rent": 798400,
      "units": 342
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "과천주암 C2블록 신혼희망타운 행복주택",
-      "units": [
-       {
-        "type": "46A",
-        "groups": [
-         "일반"
-        ],
-        "area": 46.79,
-        "count": 30,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55A",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.98,
-        "count": 209,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55AS",
-        "groups": [
-         "주거약자"
-        ],
-        "area": 55.96,
-        "count": 28,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55B",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.99,
-        "count": 51,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "55C",
-        "groups": [
-         "일반"
-        ],
-        "area": 55.99,
-        "count": 24,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021142",
@@ -406,114 +443,7 @@
      "rent": 126190,
      "units": 191
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "서울공릉 행복주택",
-      "units": [
-       {
-        "type": "16형",
-        "groups": [
-         "대학생",
-         "청년"
-        ],
-        "area": 16.77,
-        "count": 11,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "19형",
-        "groups": [
-         "대학생",
-         "청년"
-        ],
-        "area": 19.38,
-        "count": 6,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "29형",
-        "groups": [
-         "고령자"
-        ],
-        "area": 29.38,
-        "count": 3,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 36.48,
-        "count": 12,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "40형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 40.32,
-        "count": 5,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "서울양원 S1BL 행복주택",
-      "units": [
-       {
-        "type": "14형 대학생/청년",
-        "groups": [
-         "일반"
-        ],
-        "area": 14.96,
-        "count": 160,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26형 고령자",
-        "groups": [
-         "주거약자"
-        ],
-        "area": 26.75,
-        "count": 7,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26형 대학생/청년",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.75,
-        "count": 7,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26형 주거급여수급자",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.75,
-        "count": 17,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021143",
@@ -576,6 +506,124 @@
         ],
         "area": 55.95,
         "count": 2,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "MH-21700",
+   "source": "마이홈",
+   "agency": "광명도시공사",
+   "title": "광명소하 행복주택(일자리연계형 지원주택) 입주자 추가모집",
+   "kind": "임대",
+   "type": "행복주택 아파트",
+   "region": "경기",
+   "address": "경기도 광명시 소하동 1342-5 ",
+   "noticeDate": "2026-12-23",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-06",
+   "winnerDate": "2027-04-02",
+   "status": "일반공고",
+   "url": "https://house.gmuc.co.kr/?menu=notice",
+   "rents": [
+    {
+     "complex": "THE+광명",
+     "deposit": 45560000,
+     "rent": 104360,
+     "units": 8
+    }
+   ]
+  },
+  {
+   "id": "LH-2015122300021238",
+   "source": "LH",
+   "agency": "LH",
+   "title": "수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "공공분양(신혼희망) 행복주택(신혼희망)",
+   "region": "경기",
+   "address": "경기도 수원시 권선구 당수로 178 ",
+   "noticeDate": "2026-12-23",
+   "applyStart": "2027-01-05",
+   "applyEnd": "2027-01-07",
+   "winnerDate": "2027-04-15",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "rents": [
+    {
+     "complex": "수원당수 A-5블록",
+     "deposit": 87600000,
+     "rent": 372300,
+     "units": 120
+    }
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "수원당수 A-5블록 신혼희망타운 행복주택",
+      "units": [
+       {
+        "type": "46A-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 46.9,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "46B",
+        "groups": [
+         "일반"
+        ],
+        "area": 46.75,
+        "count": 10,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55A-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.87,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55B-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.91,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55D",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.75,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55D-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.75,
+        "count": 20,
         "deposit": null,
         "rent": null
        }
