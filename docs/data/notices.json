@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T08:29+09:00",
+ "updatedAt": "2026-12-24T18:43+09:00",
  "sources": {
   "LH": "ok 58건",
   "청약홈": "ok 0건",
@@ -134,114 +134,7 @@
      "rent": 126190,
      "units": 191
     }
-   ],
-   "supply": {
-    "kind": "units",
-    "complexes": [
-     {
-      "name": "서울공릉 행복주택",
-      "units": [
-       {
-        "type": "16형",
-        "groups": [
-         "대학생",
-         "청년"
-        ],
-        "area": 16.77,
-        "count": 11,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "19형",
-        "groups": [
-         "대학생",
-         "청년"
-        ],
-        "area": 19.38,
-        "count": 6,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "29형",
-        "groups": [
-         "고령자"
-        ],
-        "area": 29.38,
-        "count": 3,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "36형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 36.48,
-        "count": 12,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "40형",
-        "groups": [
-         "신혼부부"
-        ],
-        "area": 40.32,
-        "count": 5,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     },
-     {
-      "name": "서울양원 S1BL 행복주택",
-      "units": [
-       {
-        "type": "14형 대학생/청년",
-        "groups": [
-         "일반"
-        ],
-        "area": 14.96,
-        "count": 160,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26형 고령자",
-        "groups": [
-         "주거약자"
-        ],
-        "area": 26.75,
-        "count": 7,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26형 대학생/청년",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.75,
-        "count": 7,
-        "deposit": null,
-        "rent": null
-       },
-       {
-        "type": "26형 주거급여수급자",
-        "groups": [
-         "일반"
-        ],
-        "area": 26.75,
-        "count": 17,
-        "deposit": null,
-        "rent": null
-       }
-      ]
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "LH-2015122300021143",
@@ -358,7 +251,77 @@
      "rent": 372300,
      "units": 120
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "수원당수 A-5블록 신혼희망타운 행복주택",
+      "units": [
+       {
+        "type": "46A-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 46.9,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "46B",
+        "groups": [
+         "일반"
+        ],
+        "area": 46.75,
+        "count": 10,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55A-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.87,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55B-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.91,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55D",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.75,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55D-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.75,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "MH-21629",
