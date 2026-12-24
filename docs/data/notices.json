@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T00:38+09:00",
+ "updatedAt": "2026-12-25T08:31+09:00",
  "sources": {
   "LH": "ok 58건",
   "청약홈": "ok 0건",
@@ -547,38 +547,55 @@
    ]
   },
   {
-   "id": "SH-312903",
+   "id": "SH-314905",
    "source": "SH",
    "agency": "SH",
-   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
    "kind": "임대",
    "type": "SH 임대주택",
    "region": "서울",
    "address": "서울특별시",
-   "noticeDate": "2026-11-11",
+   "noticeDate": "2026-12-15",
    "applyStart": null,
    "applyEnd": null,
    "winnerDate": null,
    "units": null,
    "status": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=312903&multi_itm_seq=2"
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314905&multi_itm_seq=2"
   },
   {
-   "id": "SH-313481",
+   "id": "SH-314674",
    "source": "SH",
    "agency": "SH",
-   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 마을과집 협동조합)",
+   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
    "kind": "임대",
    "type": "SH 임대주택",
    "region": "서울",
    "address": "서울특별시",
-   "noticeDate": "2026-11-23",
+   "noticeDate": "2026-12-14",
    "applyStart": null,
    "applyEnd": null,
    "winnerDate": null,
    "units": null,
    "status": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=313481&multi_itm_seq=2"
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314674&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-314336",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-04",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314336&multi_itm_seq=2"
   },
   {
    "id": "SH-313947",
@@ -615,55 +632,38 @@
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=313943&multi_itm_seq=2"
   },
   {
-   "id": "SH-314336",
+   "id": "SH-313481",
    "source": "SH",
    "agency": "SH",
-   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
+   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 마을과집 협동조합)",
    "kind": "임대",
    "type": "SH 임대주택",
    "region": "서울",
    "address": "서울특별시",
-   "noticeDate": "2026-12-04",
+   "noticeDate": "2026-11-23",
    "applyStart": null,
    "applyEnd": null,
    "winnerDate": null,
    "units": null,
    "status": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314336&multi_itm_seq=2"
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=313481&multi_itm_seq=2"
   },
   {
-   "id": "SH-314674",
+   "id": "SH-312903",
    "source": "SH",
    "agency": "SH",
-   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
    "kind": "임대",
    "type": "SH 임대주택",
    "region": "서울",
    "address": "서울특별시",
-   "noticeDate": "2026-12-14",
+   "noticeDate": "2026-11-11",
    "applyStart": null,
    "applyEnd": null,
    "winnerDate": null,
    "units": null,
    "status": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314674&multi_itm_seq=2"
-  },
-  {
-   "id": "SH-314905",
-   "source": "SH",
-   "agency": "SH",
-   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
-   "kind": "임대",
-   "type": "SH 임대주택",
-   "region": "서울",
-   "address": "서울특별시",
-   "noticeDate": "2026-12-15",
-   "applyStart": null,
-   "applyEnd": null,
-   "winnerDate": null,
-   "units": null,
-   "status": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314905&multi_itm_seq=2"
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=312903&multi_itm_seq=2"
   }
  ]
 }
