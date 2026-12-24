@@ -1,9 +1,10 @@
 {
- "updatedAt": "2026-12-24T18:43+09:00",
+ "updatedAt": "2026-12-25T00:38+09:00",
  "sources": {
   "LH": "ok 58건",
   "청약홈": "ok 0건",
-  "마이홈": "ok 7건"
+  "마이홈": "ok 7건",
+  "SH": "ok 25건"
  },
  "notices": [
   {
@@ -107,6 +108,23 @@
    }
   },
   {
+   "id": "SH-314821",
+   "source": "SH",
+   "agency": "SH",
+   "title": "동작구 신혼부부(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-14",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2027-01-04",
+   "winnerDate": "2027-03-15",
+   "units": 4,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314821&multi_itm_seq=2"
+  },
+  {
    "id": "LH-2015122300021142",
    "source": "LH",
    "agency": "LH",
@@ -134,7 +152,114 @@
      "rent": 126190,
      "units": 191
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "서울공릉 행복주택",
+      "units": [
+       {
+        "type": "16형",
+        "groups": [
+         "대학생",
+         "청년"
+        ],
+        "area": 16.77,
+        "count": 11,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "19형",
+        "groups": [
+         "대학생",
+         "청년"
+        ],
+        "area": 19.38,
+        "count": 6,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "29형",
+        "groups": [
+         "고령자"
+        ],
+        "area": 29.38,
+        "count": 3,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36형",
+        "groups": [
+         "신혼부부"
+        ],
+        "area": 36.48,
+        "count": 12,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "40형",
+        "groups": [
+         "신혼부부"
+        ],
+        "area": 40.32,
+        "count": 5,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "서울양원 S1BL 행복주택",
+      "units": [
+       {
+        "type": "14형 대학생/청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 14.96,
+        "count": 160,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26형 고령자",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 26.75,
+        "count": 7,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26형 대학생/청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.75,
+        "count": 7,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26형 주거급여수급자",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.75,
+        "count": 17,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "LH-2015122300021143",
@@ -228,6 +353,23 @@
      "units": 8
     }
    ]
+  },
+  {
+   "id": "SH-315160",
+   "source": "SH",
+   "agency": "SH",
+   "title": "제9차 장기전세주택2(미리내집) 입주자 모집 공고(2026. 12. 21.)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-21",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-06",
+   "winnerDate": "2027-05-31",
+   "units": 823,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315160&multi_itm_seq=2"
   },
   {
    "id": "LH-2015122300021238",
@@ -324,6 +466,57 @@
    }
   },
   {
+   "id": "SH-315316",
+   "source": "SH",
+   "agency": "SH",
+   "title": "2026년 3차 행복주택 입주자 모집공고(2026.12.23. 공고)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-23",
+   "applyStart": "2027-01-11",
+   "applyEnd": "2027-01-13",
+   "winnerDate": "2027-05-28",
+   "units": 486,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315316&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-315155",
+   "source": "SH",
+   "agency": "SH",
+   "title": "제52차 장기전세주택 입주자 모집공고(2026.12.21. 공고)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-21",
+   "applyStart": "2027-01-14",
+   "applyEnd": "2027-01-19",
+   "winnerDate": "2027-07-16",
+   "units": 1582,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315155&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-315491",
+   "source": "SH",
+   "agency": "SH",
+   "title": "2026년 제2차 일반주택형 미리내집 입주자 모집공고(2026.12.24.)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-24",
+   "applyStart": "2027-01-20",
+   "applyEnd": "2027-01-22",
+   "winnerDate": "2027-06-08",
+   "units": 86,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315491&multi_itm_seq=2"
+  },
+  {
    "id": "MH-21629",
    "source": "마이홈",
    "agency": "안양도시공사",
@@ -352,6 +545,125 @@
      "units": 8
     }
    ]
+  },
+  {
+   "id": "SH-312903",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-11-11",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=312903&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-313481",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 마을과집 협동조합)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-11-23",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=313481&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-313947",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-11-30",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=313947&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-313943",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택(구로구) 입주자 모집 공고(운영기관 : 사단법인 길가온복지회)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-11-30",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=313943&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-314336",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-04",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314336&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-314674",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-14",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314674&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-314905",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-15",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314905&multi_itm_seq=2"
   }
  ]
 }

@@ -99,12 +99,15 @@ def judge_detail(notice: dict, profile: dict | None, rules: dict) -> tuple[str, 
         ok("소득 기준 없음")
     elif cat == "income":
         pct = rule.get("pctDualIncome") if p.get("dualIncome") and rule.get("pctDualIncome") else rule.get("pct")
+        pct_max = (rule.get("pctMaxDual") if p.get("dualIncome") else rule.get("pctMax")) or pct
         if income <= 0:
             warn(f"소득 {pct}% 기준: 소득을 입력하면 판정")
         elif income <= table[str(size)] * pct / 100:
             ok(f"소득 {pct}% 이내")
+        elif income <= table[str(size)] * pct_max / 100:
+            warn(f"소득 {pct}% 초과: 넓은 면적({pct_max}% 이하)만 가능")
         else:
-            fail(f"소득 {pct}% 초과")
+            fail(f"소득 {pct_max}% 초과")
         parent = _num(p.get("parentIncome"))
         if is_youth and income > 0:
             if parent is None:
@@ -129,13 +132,17 @@ def judge_detail(notice: dict, profile: dict | None, rules: dict) -> tuple[str, 
 
     # 5) 거주지
     res = p.get("residence")
-    if rule.get("residence"):
+    if rule.get("residence") and rule["residence"] == notice.get("region"):  # 하남시 등 경기 공고에는 적용하지 않는다
         if not res:
             warn(f"{rule['residence']} 거주 요건 확인")
         elif res != rule["residence"]:
             fail(f"{rule['residence']} 거주자 대상")
         else:
             ok(f"{rule['residence']} 거주 요건")
+
+    # 6) 내 조건에 없는 요건
+    if rule.get("ask"):
+        warn(rule["ask"])
 
     if not p.get("monthlyIncome") and not p.get("age"):
         warn("'내 조건'을 입력하면 자동 판정")

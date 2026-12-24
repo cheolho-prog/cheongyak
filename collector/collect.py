@@ -27,7 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rules import judge, load_rules  # noqa: E402
 from pdf_rent import PARSER_VERSION, permanent_rental_supply  # noqa: E402
-from sources import SOURCES, fetch_lh_schedule, fetch_lh_supply  # noqa: E402
+from sh import fetch_sh  # noqa: E402
+from sources import SOURCES as API_SOURCES, fetch_lh_schedule, fetch_lh_supply  # noqa: E402
+
+SOURCES = {**API_SOURCES, "SH": fetch_sh}
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "docs" / "data" / "notices.json"
@@ -80,6 +83,7 @@ def lh_codes_from_url(url: str) -> dict | None:
 def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[list[dict], dict]:
     notices: dict[str, dict] = {}
     report: dict[str, str] = {}
+    prev = {p["id"]: p for p in (previous or {}).get("notices", [])}
     for name, fetch in SOURCES.items():
         try:
             items = fetch(key, today)
@@ -87,8 +91,14 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
         except Exception as exc:  # 한 출처가 실패해도 나머지는 계속
             report[name] = f"실패: {exc}"
             print(f"[{name}] 실패: {exc}")
-            continue
+            if name != "SH":
+                continue
+            # SH 홈페이지를 못 읽으면 지난번에 모은 SH 공고를 유지한다
+            items = [p for p in prev.values() if p["source"] == "SH"]
         for n in items:
+            if n["source"] == "SH":  # 상세 페이지만 실패했으면 지난번 일정으로 채운다
+                for field in ("applyStart", "applyEnd", "winnerDate", "units"):
+                    n[field] = n.get(field) or prev.get(n["id"], {}).get(field)
             # 마이홈에는 LH 공고도 들어 있다. 같은 LH 공고면 합치고, 마이홈의 접수 일정으로 채운다.
             pan = re.search(r"panId=(\w+)", n.get("url", ""))
             lh = notices.get(f"LH-{pan.group(1)}") if pan and n["source"] == "마이홈" else None
@@ -142,7 +152,7 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
     for n in notices.values():
         if not n.get("rents"):
             n.pop("rents", None)
-    ordered = sorted(notices.values(), key=lambda n: (n.get("applyEnd") or n.get("noticeDate") or "9999"))
+    ordered = sorted(notices.values(), key=lambda n: n.get("applyEnd") or "9999")  # 일정을 모르는 공고는 맨 뒤
     return ordered, report
 
 

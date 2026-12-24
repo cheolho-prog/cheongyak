@@ -112,9 +112,11 @@ function judge(n) {
   if (cat === "free") ok("소득 기준 없음");
   else if (cat === "income") {
     const pct = p.dualIncome && rule.pctDualIncome ? rule.pctDualIncome : rule.pct;
+    const pctMax = (p.dualIncome ? rule.pctMaxDual : rule.pctMax) || pct;
     if (income <= 0) warn(`소득 ${pct}% 기준: 소득을 입력하면 판정`);
     else if (income <= (table[String(size)] * pct) / 100) ok(`소득 ${pct}% 이내`);
-    else fail(`소득 ${pct}% 초과`);
+    else if (income <= (table[String(size)] * pctMax) / 100) warn(`소득 ${pct}% 초과: 넓은 면적(${pctMax}% 이하)만 가능`);
+    else fail(`소득 ${pctMax}% 초과`);
     const parent = num(p.parentIncome);
     if (isYouth && income > 0) {
       if (parent === null) warn("청년 공고: 부모 소득 합산 여부 확인");
@@ -134,11 +136,14 @@ function judge(n) {
   }
 
   // 5) 거주지
-  if (rule.residence) {
+  if (rule.residence && rule.residence === n.region) { // 하남시 등 경기 공고에는 적용하지 않는다
     if (!p.residence) warn(`${rule.residence} 거주 요건 확인`);
     else if (p.residence !== rule.residence) fail(`${rule.residence} 거주자 대상`);
     else ok(`${rule.residence} 거주 요건`);
   }
+
+  // 6) 내 조건에 없는 요건
+  if (rule.ask) warn(rule.ask);
 
   if (!p.monthlyIncome && !p.age) warn("'내 조건'을 입력하면 자동 판정");
   return { status, reasons };
@@ -276,8 +281,9 @@ function noticeCard(n) {
   }
   const rows = [
     ["공고", fmt(n.noticeDate)],
-    ["접수", n.applyStart ? `${fmt(n.applyStart)} ~ ${fmt(n.applyEnd)}` : n.applyEnd ? `~ ${fmt(n.applyEnd)}` : ""],
+    ["접수", n.applyStart ? `${fmt(n.applyStart)} ~ ${fmt(n.applyEnd)}` : n.applyEnd ? `~ ${fmt(n.applyEnd)}` : "일정은 공고문 확인"],
     ["발표", fmt(n.winnerDate)],
+    ["공급", n.units ? `${n.units.toLocaleString("ko-KR")}세대` : ""],
   ].filter((r) => r[1]);
   const homepage = safeUrl(n.homepage) !== "#" ? n.homepage : null;
   return `<article class="card notice">
@@ -409,7 +415,7 @@ function shortTitle(t) {
 // 달력 칸에 들어갈 아주 짧은 이름 (첫 단어, 최대 5자)
 function tinyTitle(t) {
   const words = shortTitle(t).split(/[\s,·]+/).filter((w) => w.length >= 2 && !/^\d/.test(w)
-    && !/^(서울특별시|경기도|서울시|년|차|일반)$/.test(w));
+    && !/^(서울특별시|경기도|서울시|년|차|일반|제\d+차)$/.test(w));
   const first = words[0] || shortTitle(t);
   return first.slice(0, 5);
 }
@@ -696,6 +702,9 @@ async function start() {
   } catch { /* 첫 수집 전 */ }
   const up = state.data.updatedAt;
   $("#updated").textContent = up ? `업데이트 ${up.slice(0, 16).replace("T", " ")} · 총 ${state.data.notices.length}건` : "아직 수집된 공고가 없습니다 (첫 자동 실행 후 표시).";
+  // 수집에 실패한 출처가 있으면 알린다 (공고가 조용히 빠지지 않도록)
+  const failed = Object.entries(state.data.sources || {}).filter(([, v]) => String(v).startsWith("실패")).map(([k]) => k);
+  if (failed.length) $("#updated").insertAdjacentHTML("afterend", `<p class="banner">⚠️ ${esc(failed.join("·"))} 공고 수집에 실패했습니다. 새 공고가 빠졌을 수 있으니 해당 홈페이지를 확인하세요.</p>`);
   if (state.data.sample) $("#updated").insertAdjacentHTML("afterend", `<p class="banner">예시 데이터입니다. 실제 공고가 아닙니다.</p>`);
   syncApplied();
   renderAll();
