@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-25T18:40+09:00",
+ "updatedAt": "2026-12-26T08:28+09:00",
  "sources": {
   "LH": "ok 58건",
   "청약홈": "ok 0건",
-  "마이홈": "실패: 서울: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')); 경기: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "마이홈": "ok 7건",
   "SH": "ok 25건"
  },
  "notices": [
@@ -15,11 +15,11 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "전국",
+   "address": "경기도 김포시",
    "noticeDate": "2026-12-15",
    "applyStart": "2026-12-23",
    "applyEnd": "2026-12-28",
-   "winnerDate": null,
+   "winnerDate": "2027-01-05",
    "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
   },
@@ -31,13 +31,21 @@
    "kind": "임대",
    "type": "공공분양(신혼희망) 행복주택(신혼희망)",
    "region": "경기",
-   "address": "경기도",
+   "address": "경기도 과천시 주암동 142 ",
    "noticeDate": "2026-12-16",
    "applyStart": "2026-12-28",
    "applyEnd": "2026-12-30",
    "winnerDate": "2027-04-27",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "rents": [
+    {
+     "complex": "과천주암 C2블록",
+     "deposit": 199600000,
+     "rent": 798400,
+     "units": 342
+    }
+   ],
    "supply": {
     "kind": "units",
     "complexes": [
@@ -124,13 +132,27 @@
    "kind": "임대",
    "type": "임대주택 행복주택",
    "region": "서울",
-   "address": "서울특별시",
+   "address": "서울특별시 노원구 공릉로51길 20 ",
    "noticeDate": "2026-12-22",
    "applyStart": "2027-01-04",
    "applyEnd": "2027-01-06",
    "winnerDate": "2027-05-27",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "rents": [
+    {
+     "complex": "서울공릉",
+     "deposit": 34000000,
+     "rent": 136000,
+     "units": 37
+    },
+    {
+     "complex": "서울양원S1BL",
+     "deposit": 33651000,
+     "rent": 126190,
+     "units": 191
+    }
+   ],
    "supply": {
     "kind": "units",
     "complexes": [
@@ -247,13 +269,90 @@
    "kind": "임대",
    "type": "공공분양(신혼희망) 행복주택(신혼희망)",
    "region": "서울",
-   "address": "서울특별시",
+   "address": "서울특별시 중랑구 양원역로10길 47 ",
    "noticeDate": "2026-12-22",
    "applyStart": "2027-01-04",
    "applyEnd": "2027-01-06",
    "winnerDate": "2027-05-27",
    "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "rents": [
+    {
+     "complex": "서울양원S2BL",
+     "deposit": 124089000,
+     "rent": 465330,
+     "units": 11
+    }
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "서울양원 S2BL 행복주택",
+      "units": [
+       {
+        "type": "46A",
+        "groups": [
+         "신혼부부",
+         "한부모"
+        ],
+        "area": 46.89,
+        "count": 6,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "46AHS",
+        "groups": [
+         "신혼부부",
+         "한부모",
+         "주거약자"
+        ],
+        "area": 46.89,
+        "count": 3,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55AH1S",
+        "groups": [
+         "신혼부부",
+         "한부모",
+         "주거약자"
+        ],
+        "area": 55.95,
+        "count": 2,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "MH-21700",
+   "source": "마이홈",
+   "agency": "광명도시공사",
+   "title": "광명소하 행복주택(일자리연계형 지원주택) 입주자 추가모집",
+   "kind": "임대",
+   "type": "행복주택 아파트",
+   "region": "경기",
+   "address": "경기도 광명시 소하동 1342-5 ",
+   "noticeDate": "2026-12-23",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-06",
+   "winnerDate": "2027-04-02",
+   "status": "일반공고",
+   "url": "https://house.gmuc.co.kr/?menu=notice",
+   "rents": [
+    {
+     "complex": "THE+광명",
+     "deposit": 45560000,
+     "rent": 104360,
+     "units": 8
+    }
+   ]
   },
   {
    "id": "SH-315160",
@@ -280,13 +379,21 @@
    "kind": "임대",
    "type": "공공분양(신혼희망) 행복주택(신혼희망)",
    "region": "경기",
-   "address": "경기도",
+   "address": "경기도 수원시 권선구 당수로 178 ",
    "noticeDate": "2026-12-23",
-   "applyStart": null,
+   "applyStart": "2027-01-05",
    "applyEnd": "2027-01-07",
-   "winnerDate": null,
+   "winnerDate": "2027-04-15",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "rents": [
+    {
+     "complex": "수원당수 A-5블록",
+     "deposit": 87600000,
+     "rent": 372300,
+     "units": 120
+    }
+   ],
    "supply": {
     "kind": "units",
     "complexes": [
@@ -408,6 +515,36 @@
    "units": 86,
    "status": "",
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315491&multi_itm_seq=2"
+  },
+  {
+   "id": "MH-21629",
+   "source": "마이홈",
+   "agency": "안양도시공사",
+   "title": "안양시 청년임대주택(행복주택) 예비입주자(우선공급) 모집공고(삼신6차,비산초교)",
+   "kind": "임대",
+   "type": "행복주택 아파트",
+   "region": "경기",
+   "address": "경기도 안양시 동안구 흥안대로58번길 14 ",
+   "noticeDate": "2026-11-30",
+   "applyStart": "2026-11-30",
+   "applyEnd": "2027-03-31",
+   "winnerDate": "2027-03-31",
+   "status": "일반공고",
+   "url": "https://auchome.auc.or.kr",
+   "rents": [
+    {
+     "complex": "평촌두산위브더프라임아파트",
+     "deposit": 135600000,
+     "rent": 553700,
+     "units": 5
+    },
+    {
+     "complex": "평촌엘프라우드 아파트",
+     "deposit": 180180000,
+     "rent": 720720,
+     "units": 8
+    }
+   ]
   },
   {
    "id": "SH-314905",
