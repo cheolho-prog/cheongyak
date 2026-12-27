@@ -1,7 +1,7 @@
 {
- "updatedAt": "2026-12-27T18:28+09:00",
+ "updatedAt": "2026-12-28T08:26+09:00",
  "sources": {
-  "LH": "ok 58건",
+  "LH": "ok 54건",
   "청약홈": "ok 0건",
   "마이홈": "ok 7건",
   "SH": "ok 25건"
@@ -45,7 +45,67 @@
      "rent": 798400,
      "units": 342
     }
-   ]
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "과천주암 C2블록 신혼희망타운 행복주택",
+      "units": [
+       {
+        "type": "46A",
+        "groups": [
+         "일반"
+        ],
+        "area": 46.79,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55A",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.98,
+        "count": 209,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55AS",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.96,
+        "count": 28,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55B",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.99,
+        "count": 51,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55C",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.99,
+        "count": 24,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "SH-314821",
@@ -485,6 +545,40 @@
      "units": 8
     }
    ]
+  },
+  {
+   "id": "SH-315392",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[토지지원 사회주택]유니버설디자인하우스_창동 입주자 모집 공고",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-28",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315392&multi_itm_seq=2"
+  },
+  {
+   "id": "SH-315262",
+   "source": "SH",
+   "agency": "SH",
+   "title": "[토지지원 사회주택]유니버설디자인하우스_장안 입주자 모집 공고",
+   "kind": "임대",
+   "type": "SH 임대주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-28",
+   "applyStart": null,
+   "applyEnd": null,
+   "winnerDate": null,
+   "units": null,
+   "status": "",
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315262&multi_itm_seq=2"
   },
   {
    "id": "SH-314905",
