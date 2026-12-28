@@ -1,12 +1,88 @@
 {
- "updatedAt": "2026-12-28T18:51+09:00",
+ "updatedAt": "2026-12-29T08:33+09:00",
  "sources": {
-  "LH": "실패: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1?serviceKey=d315c9bc51696a7a944a67840cdf0c737ee78b8ec096f7ae25fa25ae916a244a&PG_SZ=100&PAGE=1&UPP_AIS_TP_CD=06&PAN_NT_ST_DT=2026.10.29&CLSG_DT=2027.12.28 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x7f67bb2c4b30>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)'))",
+  "LH": "ok 54건",
   "청약홈": "ok 0건",
-  "마이홈": "실패: 서울: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1613000/HWSPR02/rsdtRcritNtcList?serviceKey=d315c9bc51696a7a944a67840cdf0c737ee78b8ec096f7ae25fa25ae916a244a&pageNo=1&numOfRows=500&brtcCode=11&yearMtBegin=202610&yearMtEnd=202701&_type=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x7f67ba950e60>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)')); 경기: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1613000/HWSPR02/rsdtRcritNtcList?serviceKey=d315c9bc51696a7a944a67840cdf0c737ee78b8ec096f7ae25fa25ae916a244a&pageNo=1&numOfRows=500&brtcCode=41&yearMtBegin=202610&yearMtEnd=202701&_type=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x7f67ba9520f0>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)'))",
+  "마이홈": "실패: 서울: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')); 경기: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
   "SH": "ok 27건"
  },
  "notices": [
+  {
+   "id": "LH-2015122300021178",
+   "source": "LH",
+   "agency": "LH",
+   "title": "과천주암 C2블록 신혼희망타운 행복주택 입주자 모집공고",
+   "kind": "임대",
+   "type": "공공분양(신혼희망) 행복주택(신혼희망)",
+   "region": "경기",
+   "address": "경기도",
+   "noticeDate": "2026-12-16",
+   "applyStart": "2026-12-28",
+   "applyEnd": "2026-12-30",
+   "winnerDate": "2027-04-27",
+   "status": "접수중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "과천주암 C2블록 신혼희망타운 행복주택",
+      "units": [
+       {
+        "type": "46A",
+        "groups": [
+         "일반"
+        ],
+        "area": 46.79,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55A",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.98,
+        "count": 209,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55AS",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.96,
+        "count": 28,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55B",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.99,
+        "count": 51,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55C",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.99,
+        "count": 24,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "SH-314821",
    "source": "SH",
@@ -25,6 +101,145 @@
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=314821&multi_itm_seq=2"
   },
   {
+   "id": "LH-2015122300021142",
+   "source": "LH",
+   "agency": "LH",
+   "title": "서울공릉, 서울양원S1BL 행복주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "임대주택 행복주택",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-22",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-06",
+   "winnerDate": "2027-05-27",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "서울공릉 행복주택",
+      "units": [
+       {
+        "type": "16형",
+        "groups": [
+         "대학생",
+         "청년"
+        ],
+        "area": 16.77,
+        "count": 11,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "19형",
+        "groups": [
+         "대학생",
+         "청년"
+        ],
+        "area": 19.38,
+        "count": 6,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "29형",
+        "groups": [
+         "고령자"
+        ],
+        "area": 29.38,
+        "count": 3,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "36형",
+        "groups": [
+         "신혼부부"
+        ],
+        "area": 36.48,
+        "count": 12,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "40형",
+        "groups": [
+         "신혼부부"
+        ],
+        "area": 40.32,
+        "count": 5,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     },
+     {
+      "name": "서울양원 S1BL 행복주택",
+      "units": [
+       {
+        "type": "14형 대학생/청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 14.96,
+        "count": 160,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26형 고령자",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 26.75,
+        "count": 7,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26형 대학생/청년",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.75,
+        "count": 7,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "26형 주거급여수급자",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.75,
+        "count": 17,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "LH-2015122300021143",
+   "source": "LH",
+   "agency": "LH",
+   "title": "서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "공공분양(신혼희망) 행복주택(신혼희망)",
+   "region": "서울",
+   "address": "서울특별시",
+   "noticeDate": "2026-12-22",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-06",
+   "winnerDate": "2027-05-27",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026"
+  },
+  {
    "id": "SH-315160",
    "source": "SH",
    "agency": "SH",
@@ -40,6 +255,92 @@
    "units": 823,
    "status": "",
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315160&multi_itm_seq=2"
+  },
+  {
+   "id": "LH-2015122300021238",
+   "source": "LH",
+   "agency": "LH",
+   "title": "수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집공고",
+   "kind": "임대",
+   "type": "공공분양(신혼희망) 행복주택(신혼희망)",
+   "region": "경기",
+   "address": "경기도",
+   "noticeDate": "2026-12-23",
+   "applyStart": null,
+   "applyEnd": "2027-01-07",
+   "winnerDate": null,
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "수원당수 A-5블록 신혼희망타운 행복주택",
+      "units": [
+       {
+        "type": "46A-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 46.9,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "46B",
+        "groups": [
+         "일반"
+        ],
+        "area": 46.75,
+        "count": 10,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55A-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.87,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55B-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.91,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55D",
+        "groups": [
+         "일반"
+        ],
+        "area": 55.75,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       },
+       {
+        "type": "55D-s",
+        "groups": [
+         "주거약자"
+        ],
+        "area": 55.75,
+        "count": 20,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "SH-315316",
@@ -125,6 +426,88 @@
    "units": 1609,
    "status": "",
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315688&multi_itm_seq=2"
+  },
+  {
+   "id": "LH-2015122300021242",
+   "source": "LH",
+   "agency": "LH",
+   "title": "군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+   "kind": "임대",
+   "type": "임대주택 영구임대",
+   "region": "경기",
+   "address": "경기도",
+   "noticeDate": "2026-12-28",
+   "applyStart": null,
+   "applyEnd": "2027-01-29",
+   "winnerDate": null,
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "supply": {
+    "kind": "units",
+    "rentBasis": "수급자 외",
+    "pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145500",
+    "parser": 3,
+    "complexes": [
+     {
+      "name": "산본매화1",
+      "units": [
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.0,
+        "count": null,
+        "deposit": 10295000,
+        "rent": 149070,
+        "depositRecipient": 2801000,
+        "rentRecipient": 55750
+       },
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 31.0,
+        "count": null,
+        "deposit": 11909000,
+        "rent": 167550,
+        "depositRecipient": 3328000,
+        "rentRecipient": 66210
+       }
+      ]
+     },
+     {
+      "name": "산본가야2",
+      "units": [
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 26.0,
+        "count": null,
+        "deposit": 6500000,
+        "rent": 89810,
+        "depositRecipient": 2808000,
+        "rentRecipient": 55850
+       },
+       {
+        "type": "",
+        "groups": [
+         "일반"
+        ],
+        "area": 31.0,
+        "count": null,
+        "deposit": 7772000,
+        "rent": 107380,
+        "depositRecipient": 3356000,
+        "rentRecipient": 66780
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "SH-315392",
