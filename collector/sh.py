@@ -13,6 +13,8 @@ import time
 
 import requests
 
+from net import safe_error
+
 BOARD = "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/"
 HEADERS = {"User-Agent": "cheongyak-alert/1.0"}
 TIMEOUT = 25
@@ -112,8 +114,14 @@ def parse_list(page: str) -> list[dict]:
 
 
 def _get(session: requests.Session, path: str, **params) -> str:
-    time.sleep(DELAY)
-    resp = session.get(BOARD + path, params={**params, "multi_itm_seq": 2}, timeout=TIMEOUT)
+    for wait in (DELAY, 5, 15):  # 끊기면 두 번 더 시도
+        time.sleep(wait)
+        try:
+            resp = session.get(BOARD + path, params={**params, "multi_itm_seq": 2}, timeout=TIMEOUT)
+            break
+        except requests.RequestException:
+            if wait == 15:
+                raise
     resp.raise_for_status()
     resp.encoding = "utf-8"
     return resp.text
@@ -141,7 +149,7 @@ def fetch_sh(key: str, today: dt.date, raw_log: list | None = None) -> list[dict
             body = page[max(page.find('class="detailTable'), 0):]
             info = parse_schedule(_lines(body), dt.date.fromisoformat(r["date"]))
         except (requests.RequestException, ValueError) as exc:
-            print(f"[SH] {r['title'][:30]} 상세 실패: {exc}")
+            print(f"[SH] {r['title'][:30]} 상세 실패: {safe_error(exc)}")
         if raw_log is not None and not out:
             raw_log.append(("SH", {**r, **info}))
         out.append({

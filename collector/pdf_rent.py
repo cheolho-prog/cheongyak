@@ -9,11 +9,10 @@ import io
 import re
 import urllib.parse
 
-import requests
+from net import get
 
 PARSER_VERSION = 3  # 표 읽는 방식을 바꾸면 올린다 (이전 결과 재사용 안 함)
 LH_DETAIL_URL ="https://apis.data.go.kr/B552555/lhLeaseNoticeDtlInfo1/getLeaseNoticeDtlInfo1"
-HEADERS = {"User-Agent": "cheongyak-alert/1.0"}
 
 
 def _clean(cell) -> str:
@@ -27,7 +26,7 @@ def _int(cell) -> int | None:
 
 def notice_pdf_url(key: str, codes: dict) -> str | None:
     params = {"serviceKey": urllib.parse.unquote(key.strip()), **{k: v for k, v in codes.items() if v}}
-    data = requests.get(LH_DETAIL_URL, params=params, headers=HEADERS, timeout=30).json()
+    data = get(LH_DETAIL_URL, params, retries=1).json()
     files = [f for part in data if isinstance(part, dict) for f in part.get("dsAhflInfo", [])] if isinstance(data, list) else []
     pdf = next((f for f in files if "PDF" in (f.get("SL_PAN_AHFL_DS_CD_NM") or "")), None)
     return pdf.get("AHFL_URL") if pdf else None
@@ -122,8 +121,7 @@ def permanent_rental_supply(key: str, codes: dict, default_name: str = "") -> di
     url = notice_pdf_url(key, codes)
     if not url:
         return None
-    resp = requests.get(url, headers=HEADERS, timeout=60)
-    resp.raise_for_status()
+    resp = get(url, retries=1)
     if not resp.content.startswith(b"%PDF"):
         return None
     units = parse_rent_tables(resp.content)

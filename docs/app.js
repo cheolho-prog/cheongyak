@@ -704,7 +704,7 @@ async function start() {
   $("#updated").textContent = up ? `업데이트 ${up.slice(0, 16).replace("T", " ")} · 총 ${state.data.notices.length}건` : "아직 수집된 공고가 없습니다 (첫 자동 실행 후 표시).";
   // 수집에 실패한 출처가 있으면 알린다 (공고가 조용히 빠지지 않도록)
   const failed = Object.entries(state.data.sources || {}).filter(([, v]) => String(v).startsWith("실패")).map(([k]) => k);
-  if (failed.length) $("#updated").insertAdjacentHTML("afterend", `<p class="banner">⚠️ ${esc(failed.join("·"))} 공고 수집에 실패했습니다. 새 공고가 빠졌을 수 있으니 해당 홈페이지를 확인하세요.</p>`);
+  if (failed.length) $("#updated").insertAdjacentHTML("afterend", `<p class="banner">⚠️ ${esc(failed.join("·"))} 서버가 응답하지 않아 이번에는 새 공고를 확인하지 못했습니다. 지난번에 모은 공고는 그대로 보이고, 다음 자동 확인(매일 8시·18시경) 때 다시 시도합니다.</p>`);
   if (state.data.sample) $("#updated").insertAdjacentHTML("afterend", `<p class="banner">예시 데이터입니다. 실제 공고가 아닙니다.</p>`);
   syncApplied();
   renderAll();

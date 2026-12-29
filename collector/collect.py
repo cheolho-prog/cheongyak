@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rules import judge, load_rules  # noqa: E402
+from net import PartialFailure, safe_error, scrub  # noqa: E402
 from pdf_rent import PARSER_VERSION, permanent_rental_supply  # noqa: E402
 from sh import fetch_sh  # noqa: E402
 from sources import SOURCES as API_SOURCES, fetch_lh_schedule, fetch_lh_supply  # noqa: E402
@@ -84,17 +85,27 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
     notices: dict[str, dict] = {}
     report: dict[str, str] = {}
     prev = {p["id"]: p for p in (previous or {}).get("notices", [])}
+    kept: set[str] = set()  # 이번에 못 읽어 지난번 내용을 그대로 쓰는 공고
     for name, fetch in SOURCES.items():
         try:
             items = fetch(key, today)
             report[name] = f"ok {len(items)}건"
         except Exception as exc:  # 한 출처가 실패해도 나머지는 계속
-            report[name] = f"실패: {exc}"
-            print(f"[{name}] 실패: {exc}")
-            if name != "SH":
-                continue
-            # SH 홈페이지를 못 읽으면 지난번에 모은 SH 공고를 유지한다
-            items = [p for p in prev.values() if p["source"] == "SH"]
+            report[name] = f"실패: {safe_error(exc)}"
+            print(f"[{name}] {report[name]}")
+            # 못 읽은 출처는 지난번에 모은 공고를 유지한다 (사라졌다가 '새 공고'로 다시 알리는 것도 막는다)
+            items = exc.items if isinstance(exc, PartialFailure) else []
+            got = {n["id"] for n in items}
+            old = [dict(p) for p in prev.values() if p["source"] == name and p["id"] not in got]
+            kept |= {p["id"] for p in old}
+            items = items + old
+            if name == "마이홈":  # 마이홈에서 가져오던 LH 공고의 일정·주소·임대료도 지난번 값으로 채운다
+                for n in notices.values():
+                    for field in ("applyStart", "winnerDate", "rents"):
+                        if not n.get(field) and prev.get(n["id"], {}).get(field):
+                            n[field] = prev[n["id"]][field]
+                    if len(prev.get(n["id"], {}).get("address", "")) > len(n.get("address", "")):
+                        n["address"] = prev[n["id"]]["address"]
         for n in items:
             if n["source"] == "SH":  # 상세 페이지만 실패했으면 지난번 일정으로 채운다
                 for field in ("applyStart", "applyEnd", "winnerDate", "units"):
@@ -125,6 +136,8 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
     # LH 공고는 단지·주택형별 공급 정보를 붙인다 (실패해도 공고는 그대로 둔다)
     prev_supply = {p["id"]: p.get("supply") for p in (previous or {}).get("notices", [])}
     for n in notices.values():
+        if n["id"] in kept:
+            continue
         codes = n.pop("lhCodes", None) or lh_codes_from_url(n.get("url", ""))
         if not codes:
             continue
@@ -140,7 +153,9 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
             if supply:
                 n["supply"] = supply
         except Exception as exc:
-            print(f"[LH 공급정보] {n['title'][:30]} 실패: {exc}")
+            print(f"[LH 공급정보] {n['title'][:30]} 실패: {safe_error(exc)}")
+            if prev_supply.get(n["id"]):
+                n["supply"] = prev_supply[n["id"]]
         # 접수 시작일이나 당첨자 발표일이 비어 있으면 LH 상세정보 일정으로 채운다
         if not n.get("winnerDate") or not n.get("applyStart"):
             try:
@@ -148,9 +163,10 @@ def collect(key: str, today: dt.date, previous: dict | None = None) -> tuple[lis
                     if value and not n.get(field):
                         n[field] = value
             except Exception as exc:
-                print(f"[LH 일정] {n['title'][:30]} 실패: {exc}")
+                print(f"[LH 일정] {n['title'][:30]} 실패: {safe_error(exc)}")
     for n in notices.values():
-        if not n.get("rents"):
+        # LH 영구임대의 마이홈 금액은 수급자 기준이라 쓰지 않는다
+        if not n.get("rents") or (n["source"] == "LH" and "영구임대" in n.get("type", "")):
             n.pop("rents", None)
     ordered = sorted(notices.values(), key=lambda n: n.get("applyEnd") or "9999")  # 일정을 모르는 공고는 맨 뒤
     return ordered, report
@@ -218,7 +234,7 @@ def probe(key: str, today: dt.date) -> None:
             items = fetch(key, today, raw_log=log)
             print(f"서울·경기 공고 {len(items)}건")
         except Exception as exc:
-            print(f"실패: {exc}")
+            print(f"실패: {safe_error(exc)}")
         for label, sample in log:
             text = json.dumps(sample, ensure_ascii=False, indent=1)
             print(f"--- {label} 응답 첫 항목 ---\n{text[:1500]}")
@@ -248,11 +264,11 @@ def main() -> int:
         print("수집 결과가 0건이라 기존 데이터를 유지합니다.", report)
         return 1
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    DATA_PATH.write_text(json.dumps({
+    DATA_PATH.write_text(scrub(json.dumps({
         "updatedAt": now.isoformat(timespec="minutes"),
         "sources": report,
         "notices": notices,
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    }, ensure_ascii=False, indent=1)), encoding="utf-8")  # 공개되는 파일이라 마지막에 한 번 더 키를 지운다
     print(f"저장: {len(notices)}건 {report}")
     if not args.no_push:
         if os.environ.get("TEST_PUSH", "").lower() == "true":

@@ -9,11 +9,9 @@ import datetime as dt
 import re
 import urllib.parse
 
-import requests
+from net import PartialFailure, get, safe_error, scrub
 
-TIMEOUT = 30
 REGIONS = ("서울", "경기")
-HEADERS = {"User-Agent": "cheongyak-alert/1.0"}
 
 
 # ---------- 공통 도우미 ----------
@@ -71,14 +69,15 @@ def _region(*texts) -> str | None:
     return None
 
 
-def _get_json(url: str, params: dict) -> object:
-    resp = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
-    resp.raise_for_status()
-    try:
-        return resp.json()
-    except ValueError as exc:
-        snippet = resp.text[:300].replace("\n", " ")
-        raise RuntimeError(f"JSON이 아닌 응답: {snippet}") from exc
+def _get_json(url: str, params: dict, retries: int = 3) -> object:
+    def check(resp):
+        try:
+            resp.json()
+        except ValueError as exc:
+            snippet = re.sub(r"<[^>]+>|\s+", " ", scrub(resp.text[:300])).strip()
+            raise ValueError(f"예상과 다른 응답: {snippet}") from exc
+
+    return get(url, params, retries=retries, check=check).json()
 
 
 def _kind(text: str) -> str:
@@ -230,7 +229,7 @@ def fetch_myhome(key: str, today: dt.date, raw_log: list | None = None) -> list[
         try:
             data = _get_json(MYHOME_URL, params)
         except Exception as exc:
-            errors.append(f"{region}: {exc}")
+            errors.append(f"{region} {safe_error(exc)}")
             continue
         items = _find_items(data, "pblancNm")
         if raw_log is not None:
@@ -261,9 +260,9 @@ def fetch_myhome(key: str, today: dt.date, raw_log: list | None = None) -> list[
                 "rents": [rent] if rent else [],
             }
     if errors and len(errors) == len(MYHOME_BRTC):
-        raise RuntimeError("; ".join(errors))
-    for e in errors:
-        print(f"[마이홈] 일부 실패 - {e}")
+        raise RuntimeError(", ".join(errors))
+    if errors:
+        raise PartialFailure(", ".join(errors), list(by_id.values()))
     return list(by_id.values())
 
 
@@ -294,7 +293,7 @@ LH_DETAIL_URL = "https://apis.data.go.kr/B552555/lhLeaseNoticeDtlInfo1/getLeaseN
 def fetch_lh_schedule(key: str, codes: dict) -> dict:
     """LH 상세정보 API의 단지별 일정에서 접수 시작·마감, 당첨자 발표일을 가져온다 (여러 단지면 가장 이른 날)."""
     params = {"serviceKey": _norm_key(key), **{k: v for k, v in codes.items() if v}}
-    data = _get_json(LH_DETAIL_URL, params)
+    data = _get_json(LH_DETAIL_URL, params, retries=1)
     rows = [r for part in data if isinstance(part, dict) for r in part.get("dsSplScdl", [])] if isinstance(data, list) else []
     def earliest(field):
         dates = sorted(d for d in (_date(r.get(field)) for r in rows) if d)
@@ -305,7 +304,7 @@ def fetch_lh_schedule(key: str, codes: dict) -> dict:
 
 def fetch_lh_supply(key: str, codes: dict) -> dict | None:
     params = {"serviceKey": _norm_key(key), **{k: v for k, v in codes.items() if v}}
-    data = _get_json(LH_SUPPLY_URL, params)
+    data = _get_json(LH_SUPPLY_URL, params, retries=1)
     rows = [r for part in data if isinstance(part, dict) for r in part.get("dsList01", [])] if isinstance(data, list) else []
     if not rows:
         return None
