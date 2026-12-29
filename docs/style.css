@@ -189,6 +189,11 @@ table.mini .nowrap { white-space: nowrap; }
 .inline-num { width: 80px; margin-left: 6px; }
 .memo { width: 100%; margin-top: 4px; resize: vertical; }
 
+/* 예비신혼부부로도 보기 */
+.badge.b-couple { background: transparent; border: 1px solid var(--line); color: var(--text); font-weight: 500; }
+.couple-box { border: 1px dashed var(--line); border-radius: 10px; padding: 4px 10px 6px; margin: 4px 0 8px; }
+.couple-box[hidden], #couple-toggle[hidden] { display: none; }
+
 /* 내 조건 입력 진행도 */
 .progress-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 8px 0 2px; }

@@ -78,6 +78,22 @@
             <input name="children" type="number" inputmode="numeric" min="0" max="10" placeholder="0">
           </label>
         </div>
+        <label class="check" id="couple-toggle"><input type="checkbox" name="alsoCouple"> 💍 예비신혼부부 자격 공고도 함께 보기</label>
+        <div id="couple-box" class="couple-box" hidden>
+          <p class="muted small">결혼할 상대방의 정보입니다. 신혼부부 공고는 두 사람의 소득·자산을 합쳐 2인 가구로 판정하고, 청년·일반 공고는 지금처럼 본인만으로 판정합니다.</p>
+          <div class="grid2">
+            <label>상대방 월소득 (세전, 만원)
+              <input name="partnerIncome" type="number" inputmode="numeric" min="0" step="1" placeholder="없으면 0">
+            </label>
+            <label>상대방 총자산 (만원)
+              <input name="partnerAssets" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 5000">
+            </label>
+            <label>상대방 자동차가액 (만원)
+              <input name="partnerCar" type="number" inputmode="numeric" min="0" step="100" placeholder="없으면 0">
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="partnerHomeless"> 상대방도 무주택</label>
+        </div>
         <label class="check"><input type="checkbox" name="newborn"> 2세 미만 자녀 있음 (신생아 가구)</label>
         <label class="check"><input type="checkbox" name="homeless"> 세대원 모두 무주택</label>
         <label class="check"><input type="checkbox" name="recipient"> 기초생활수급자·차상위 가구</label>

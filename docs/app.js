@@ -9,6 +9,8 @@ const DEFAULT_PROFILE = {
   age: null, residence: "", marital: "미혼", children: 0, newborn: false, homeless: true, recipient: false,
   householdSize: 1, monthlyIncome: 0, assets: null, carValue: null, parentIncome: null,
   dualIncome: false, onlyEligible: false,
+  // 미혼이면서 예비신혼부부 자격으로도 볼 때 (금액은 만원)
+  alsoCouple: false, partnerIncome: null, partnerAssets: null, partnerCar: null, partnerHomeless: true,
 };
 // 이 키들만 GitHub Secret(PROFILE_JSON)에 넣는다
 const PROFILE_KEYS = Object.keys(DEFAULT_PROFILE);
@@ -70,8 +72,33 @@ function matchRule(n) {
 const num = (v) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v));
 
 // 결과: { status: "ok" | "check" | "no", reasons: [[kind, text], ...] }
+// 미혼인 사람이 예비신혼부부로 신청할 때의 조건: 결혼 후 세대(2인+자녀), 두 사람 소득·자산 합산
+function coupleProfile(p) {
+  const add = (a, b) => (a === null || b === null ? null : a + b);
+  const mine = num(p.monthlyIncome) || 0, partner = num(p.partnerIncome);
+  const known = mine > 0 && partner !== null;
+  return { ...p, marital: "예비신혼", householdSize: 2 + (num(p.children) || 0),
+    monthlyIncome: known ? mine + partner * 10000 : 0, dualIncome: known && partner > 0,
+    assets: add(num(p.assets), num(p.partnerAssets)), carValue: add(num(p.carValue), num(p.partnerCar)),
+    homeless: p.homeless !== false && p.partnerHomeless !== false, parentIncome: 0, recipient: false };
+}
+
+// 미혼 자격으로 판정하고, '예비신혼부부로도 보기'를 켰으면 둘 중 유리한 쪽을 쓴다
+// as: "" | "couple"(예비신혼부부 자격으로 판정) | "both"(두 자격 모두 가능)
 function judge(n) {
-  const p = state.profile, rules = state.rules, rule = matchRule(n);
+  const p = state.profile, single = judgeOne(n, p);
+  if (!p.alsoCouple || p.marital !== "미혼") return { ...single, as: "" };
+  const text = `${n.type || ""} ${n.title || ""}`;
+  const newlywed = state.rules.targets.some((t) => t.need === "newlywed" && t.match.some((w) => text.includes(w)));
+  if (!newlywed && !matchRule(n).couple) return { ...single, as: "" };
+  const couple = judgeOne(n, coupleProfile(p));
+  const rank = { no: 0, check: 1, ok: 2 };
+  if (rank[couple.status] > rank[single.status] || (newlywed && single.status === "no")) return { ...couple, as: "couple" };
+  return { ...single, as: couple.status === "no" ? "" : "both" };
+}
+
+function judgeOne(n, p) {
+  const rules = state.rules, rule = matchRule(n);
   const text = `${n.type || ""} ${n.title || ""}`;
   const reasons = [];
   let status = "ok";
@@ -153,7 +180,7 @@ function judge(n) {
 function judgeAll() {
   for (const n of state.data.notices) {
     const j = judge(n);
-    n._st = j.status; n._reasons = j.reasons; n._rule = matchRule(n);
+    n._st = j.status; n._reasons = j.reasons; n._as = j.as; n._rule = matchRule(n);
   }
 }
 
@@ -289,6 +316,7 @@ function noticeCard(n) {
   return `<article class="card notice">
     <div class="head">
       <span class="badge ${st.cls}">${st.label}</span>
+      ${n._as ? `<span class="badge b-couple">💍 ${n._as === "couple" ? "예비신혼 자격" : "미혼·예비신혼"}</span>` : ""}
       <span class="tag">${esc(n.kind)} · ${esc(n.region)} · ${esc(n.agency || n.source)}</span>
       ${ddayHtml}
     </div>
@@ -492,10 +520,11 @@ function renderProfile() {
   const p = state.profile, f = $("#profile-form");
   f.householdSize.value = String(p.householdSize);
   f.monthlyIncomeMan.value = p.monthlyIncome ? Math.round(p.monthlyIncome / 10000) : "";
-  for (const k of ["age", "children", "assets", "carValue", "parentIncome"]) f[k].value = p[k] ?? "";
+  for (const k of ["age", "children", "assets", "carValue", "parentIncome", "partnerIncome", "partnerAssets", "partnerCar"]) f[k].value = p[k] ?? "";
   f.residence.value = p.residence || "";
   f.marital.value = p.marital || "미혼";
-  for (const k of ["newborn", "homeless", "recipient", "dualIncome", "onlyEligible"]) f[k].checked = !!p[k];
+  for (const k of ["newborn", "homeless", "recipient", "dualIncome", "onlyEligible", "alsoCouple", "partnerHomeless"]) f[k].checked = !!p[k];
+  showCoupleBox();
   const base = state.rules.incomeTable.values[String(p.householdSize)];
   const pcts = [50, 70, 100, 120, 130, 150];
   $("#thresholds").innerHTML = `<table><tr><th>기준</th><th>월소득 상한</th><th></th></tr>${pcts.map((pct) => {
@@ -507,7 +536,8 @@ function renderProfile() {
 
   // 판정에 쓰는 선택 입력 항목 중 비어 있는 것 안내
   const fields = [["age", "나이"], ["residence", "거주지"], ["monthlyIncome", "가구 월소득"], ["assets", "총자산"],
-    ["carValue", "자동차가액"], ["parentIncome", "부모 월소득"]];
+    ["carValue", "자동차가액"], ["parentIncome", "부모 월소득"],
+    ...(p.alsoCouple && p.marital === "미혼" ? [["partnerIncome", "상대방 월소득"], ["partnerAssets", "상대방 총자산"], ["partnerCar", "상대방 자동차가액"]] : [])];
   const missing = fields.filter(([k]) => p[k] === null || p[k] === "" || p[k] === undefined || (k === "monthlyIncome" && !p[k]));
   const done = fields.length - missing.length;
   $("#profile-progress").innerHTML = `
@@ -664,6 +694,13 @@ $("#applied-form").addEventListener("submit", (e) => {
 });
 $("#btn-subscribe").addEventListener("click", subscribe);
 $("#btn-test").addEventListener("click", testNotify);
+// '예비신혼부부로도 보기'는 미혼일 때만, 상대방 입력칸은 켰을 때만 보인다
+function showCoupleBox() {
+  const f = $("#profile-form"), single = f.marital.value === "미혼";
+  $("#couple-toggle").hidden = !single;
+  $("#couple-box").hidden = !single || !f.alsoCouple.checked;
+}
+$("#profile-form").addEventListener("change", showCoupleBox);
 $("#profile-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
@@ -682,6 +719,11 @@ $("#profile-form").addEventListener("submit", (e) => {
     carValue: optNum(f.carValue),
     parentIncome: optNum(f.parentIncome),
     dualIncome: f.dualIncome.checked,
+    alsoCouple: f.alsoCouple.checked,
+    partnerIncome: optNum(f.partnerIncome),
+    partnerAssets: optNum(f.partnerAssets),
+    partnerCar: optNum(f.partnerCar),
+    partnerHomeless: f.partnerHomeless.checked,
     onlyEligible: f.onlyEligible.checked,
   });
   renderAll();

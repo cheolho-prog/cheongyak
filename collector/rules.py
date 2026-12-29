@@ -30,8 +30,41 @@ def _num(v):
         return None
 
 
+def couple_profile(p: dict) -> dict:
+    """미혼인 사람이 예비신혼부부로 신청할 때의 조건: 결혼 후 세대(2인+자녀), 두 사람 소득·자산 합산."""
+    def add(a, b):
+        return None if a is None or b is None else a + b
+
+    mine = _num(p.get("monthlyIncome")) or 0
+    partner = _num(p.get("partnerIncome"))  # 만원
+    known = mine > 0 and partner is not None
+    return {**p, "marital": "예비신혼", "householdSize": 2 + int(_num(p.get("children")) or 0),
+            "monthlyIncome": mine + partner * 10000 if known else 0, "dualIncome": bool(known and partner > 0),
+            "assets": add(_num(p.get("assets")), _num(p.get("partnerAssets"))),
+            "carValue": add(_num(p.get("carValue")), _num(p.get("partnerCar"))),
+            "homeless": p.get("homeless") is not False and p.get("partnerHomeless") is not False,
+            "parentIncome": 0, "recipient": False}
+
+
+RANK = {"no": 0, "check": 1, "ok": 2}
+
+
 def judge_detail(notice: dict, profile: dict | None, rules: dict) -> tuple[str, list[tuple[str, str]]]:
+    """미혼 자격으로 판정하고, '예비신혼부부로도 보기'를 켰으면 둘 중 유리한 쪽을 쓴다 (app.js의 judge와 같은 규칙)."""
     p = profile or {}
+    single = _judge_one(notice, p, rules)
+    if not p.get("alsoCouple") or p.get("marital") != "미혼":
+        return single
+    text = f"{notice.get('type', '')} {notice.get('title', '')}"
+    newlywed = any(t["need"] == "newlywed" and any(w in text for w in t["match"]) for t in rules["targets"])
+    if not newlywed and not match_rule(notice, rules).get("couple"):
+        return single
+    couple = _judge_one(notice, couple_profile(p), rules)
+    use_couple = RANK[couple[0]] > RANK[single[0]] or (newlywed and single[0] == "no")
+    return couple if use_couple else single
+
+
+def _judge_one(notice: dict, p: dict, rules: dict) -> tuple[str, list[tuple[str, str]]]:
     rule = match_rule(notice, rules)
     text = f"{notice.get('type', '')} {notice.get('title', '')}"
     reasons: list[tuple[str, str]] = []

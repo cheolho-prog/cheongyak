@@ -37,7 +37,7 @@
       "note": "신혼희망타운 행복주택: 소득 130% (맞벌이 140%) 이하, 총자산 기준 있음" },
     { "match": ["통합공공임대"], "category": "income", "pct": 150, "homeless": true, "asset": 34500, "car": 3803,
       "note": "통합공공임대: 소득 150% 이하 (1인 가구 가산 있음), 자산 기준 있음" },
-    { "match": ["행복주택"], "category": "income", "pct": 100, "pctDualIncome": 120, "homeless": true, "asset": 34500, "car": 3803,
+    { "match": ["행복주택"], "couple": true, "category": "income", "pct": 100, "pctDualIncome": 120, "homeless": true, "asset": 34500, "car": 3803,
       "note": "행복주택: 계층별 소득 100~120%, 자산 기준 (청년은 더 낮음)" },
     { "match": ["국민임대"], "category": "income", "pct": 70, "homeless": true, "asset": 34500, "car": 3803,
       "note": "국민임대: 소득 70% 이하 (1·2인 가구 가산 있음), 자산 기준 있음" },
