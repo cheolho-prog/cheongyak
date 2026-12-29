@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-29T09:58+09:00",
+ "updatedAt": "2026-12-29T18:44+09:00",
  "sources": {
-  "LH": "ok 54건",
+  "LH": "ok 55건",
   "청약홈": "ok 0건",
-  "마이홈": "ok 7건",
+  "마이홈": "ok 8건",
   "SH": "ok 28건"
  },
  "notices": [
@@ -467,6 +467,50 @@
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315316&multi_itm_seq=2"
   },
   {
+   "id": "LH-2015122300021232",
+   "source": "LH",
+   "agency": "LH",
+   "title": "문산당동1_(공임50년)예비입주자모집",
+   "kind": "임대",
+   "type": "임대주택 공공임대",
+   "region": "경기",
+   "address": "경기도 파주시 문산읍 방촌로 1660 ",
+   "noticeDate": "2026-12-29",
+   "applyStart": "2027-01-13",
+   "applyEnd": "2027-01-14",
+   "winnerDate": "2027-03-15",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
+   "rents": [
+    {
+     "complex": "문산당동1단지",
+     "deposit": 26744000,
+     "rent": 68100,
+     "units": 30
+    }
+   ],
+   "supply": {
+    "kind": "units",
+    "complexes": [
+     {
+      "name": "문산당동1단지",
+      "units": [
+       {
+        "type": "39",
+        "groups": [
+         "일반"
+        ],
+        "area": 39.64,
+        "count": 30,
+        "deposit": null,
+        "rent": null
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "SH-315155",
    "source": "SH",
    "agency": "SH",
@@ -518,7 +562,7 @@
    "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315491&multi_itm_seq=2"
   },
   {
-   "id": "SH-315688",
+   "id": "SH-315784",
    "source": "SH",
    "agency": "SH",
    "title": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
@@ -532,7 +576,7 @@
    "winnerDate": "2027-05-21",
    "units": 1609,
    "status": "",
-   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315688&multi_itm_seq=2"
+   "url": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?seq=315784&multi_itm_seq=2"
   },
   {
    "id": "LH-2015122300021242",
