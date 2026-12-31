@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T01:50+09:00",
+ "updatedAt": "2026-12-31T12:27+09:00",
  "sources": {
   "LH": "ok 65건",
   "청약홈": "ok 0건",
@@ -531,9 +531,9 @@
    "region": "경기",
    "address": "경기도",
    "noticeDate": "2026-12-30",
-   "applyStart": "2027-01-11",
+   "applyStart": null,
    "applyEnd": "2027-01-13",
-   "winnerDate": "2027-03-31",
+   "winnerDate": null,
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
