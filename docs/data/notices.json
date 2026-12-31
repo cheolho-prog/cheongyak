@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-31T12:27+09:00",
+ "updatedAt": "2027-01-01T01:58+09:00",
  "sources": {
   "LH": "ok 65건",
   "청약홈": "ok 0건",
-  "마이홈": "ok 10건",
+  "마이홈": "ok 14건",
   "SH": "ok 28건"
  },
  "notices": [
@@ -477,7 +477,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도",
+   "address": "경기도 군포시",
    "noticeDate": "2026-12-30",
    "applyStart": "2027-01-11",
    "applyEnd": "2027-01-13",
@@ -529,11 +529,11 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도",
+   "address": "경기도 오산시",
    "noticeDate": "2026-12-30",
-   "applyStart": null,
+   "applyStart": "2027-01-11",
    "applyEnd": "2027-01-13",
-   "winnerDate": null,
+   "winnerDate": "2027-03-31",
    "status": "공고중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
    "supply": {
@@ -560,7 +560,7 @@
    "kind": "임대",
    "type": "주거복지 매입임대",
    "region": "경기",
-   "address": "경기도",
+   "address": "경기도 수원시 권선구",
    "noticeDate": "2026-12-30",
    "applyStart": "2027-01-11",
    "applyEnd": "2027-01-13",
